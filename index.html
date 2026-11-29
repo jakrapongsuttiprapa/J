@@ -9107,6 +9107,46 @@
         html body #sec-deadline .fb-card .fb-row:not(.fb-next) .fb-kv-r { width: auto !important; flex: none !important; justify-content: flex-start !important; }
         html body .swal2-container .swal2-popup.qh-pop .qh-admin b { font-weight: 900 !important; color: #fde68a !important; }
         html body #sec-deadline .fb-card .fb-row:not(.fb-next) .fb-kv { flex-direction: row !important; align-items: center !important; }
+        /* ★ (29 พ.ย. เย็น) ① ปุ่มปิดทุกหน้าต่างเป็นแบบเดียว = เหรียญทองขอบไม้ กากบาทสีน้ำตาลเข้ม (เดิมมีทั้งวงขาว/วงเขียว/สี่เหลี่ยมไม้)
+             ② กล่องงานในการ์ดคะแนน: ชื่องานยาวไม่หักทีละคำ (ชื่อเต็มบรรทัดบน · คะแนน+ป้ายสถานะบรรทัดล่าง) + แถบสีตามสถานะด้านซ้าย + หูกระดาษสี
+             ③ กล่องกลางภาค/ปลายภาค (มือถือ) ไม่ตัดคำ "กลางภ..." ④ การ์ดสรุปเกรด: แสงทองกวาดผ่านทุก 5 วิ
+             ⑤ หน้าใส่รหัส: ของบนรางชอล์ก 🍎📚 + ช่องรหัสเรืองทองตอนพิมพ์ + ดาวทองวิ้ง */
+        html body .swal2-container.swal2-container .swal2-popup.swal2-popup.swal2-popup .swal2-close.swal2-close.swal2-close { width: 40px !important; height: 40px !important; min-width: 40px; padding: 0 !important; border-radius: 50% !important; border: 2.5px solid #000 !important;
+            background: radial-gradient(circle at 35% 28%, #fffbe6 0 14%, #fde047 45%, #f59e0b 80%, #b45309 100%) !important; color: #5e2d0d !important;
+            box-shadow: 0 0 0 3px #8b4513, 0 0 0 4.5px #000, 0 3px 0 4.5px rgba(0,0,0,.45) !important; text-shadow: 0 1px 0 rgba(255,255,255,.6) !important;
+            font-family: Arial, sans-serif !important; font-size: 1.7rem !important; font-weight: 900 !important; line-height: 1 !important; outline: 0 !important; transition: transform .18s cubic-bezier(.3,1.6,.5,1) !important; }
+        @media (hover: hover) { html body .swal2-container.swal2-container .swal2-popup.swal2-popup.swal2-popup .swal2-close.swal2-close.swal2-close:hover { transform: rotate(90deg) scale(1.06) !important; color: #b91c1c !important; } }
+        html body .swal2-container.swal2-container .swal2-popup.swal2-popup.swal2-popup .swal2-close.swal2-close.swal2-close:focus-visible { box-shadow: 0 0 0 3px #8b4513, 0 0 0 4.5px #000, 0 0 0 8px #fde047 !important; }
+        @media (max-width: 599px) { html body .swal2-container.swal2-container .swal2-popup.swal2-popup.swal2-popup .swal2-close.swal2-close.swal2-close { width: 36px !important; height: 36px !important; min-width: 36px; font-size: 1.5rem !important; } }
+        /* ② กล่องงาน */
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-list:not(.dt-grid) .dt-row:not(.exam) { display: grid !important; grid-template-columns: auto minmax(0,1fr) auto; grid-template-areas: "dot main main" "dot got stat"; column-gap: 10px; row-gap: 4px; align-items: center;
+            padding: 10px 12px 13px 16px !important; }
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-list:not(.dt-grid) .dt-row:not(.exam) .dt-dot { grid-area: dot; align-self: start; margin-top: 2px; }
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-list:not(.dt-grid) .dt-row:not(.exam) .dt-rmain { grid-area: main; }
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-list:not(.dt-grid) .dt-row:not(.exam) .dt-got { grid-area: got; justify-self: start; text-align: left; }
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-list:not(.dt-grid) .dt-row:not(.exam) .dt-stat { grid-area: stat; justify-self: end; align-self: center; margin: 0 !important; max-width: 60vw; white-space: normal; }
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-list:not(.dt-grid) .dt-row:not(.exam) .dt-rname { font-size: 1rem; line-height: 1.25; word-break: normal; overflow-wrap: anywhere; }
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-row { --tn: #f59e0b; } html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-row.ok { --tn: #22c55e; } html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-row.bad { --tn: #ef4444; }
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-list:not(.dt-grid) .dt-row::before { content: '' !important; display: block !important; position: absolute; left: -2.5px; top: -2.5px; bottom: -2.5px; width: 8px; border-radius: 4px 0 0 4px; background: var(--tn) !important; border: 2.5px solid #000; border-right: 0; box-shadow: none !important; transform: none !important; opacity: 1 !important; }
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-list:not(.dt-grid) .dt-row::after { content: '' !important; display: block !important; position: absolute; right: 18px; top: -9px; width: 34px; height: 10px; border: 2px solid #000; border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--tn) !important; box-shadow: none !important; }
+        /* ③ กล่องสอบที่ยังล็อก */
+        @media (max-width: 599px) { html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-lock .dt-lock-t b, html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-lock .dt-lock-t i { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+            html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-lock .dt-lock-t b { font-size: .95rem !important; } html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-lock .dt-lock-t i { font-size: .62rem !important; } html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-lock .dt-lock-ico { width: 34px !important; height: 34px !important; } }
+        /* ④ แสงทองกวาดการ์ดสรุป */
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-hero { position: relative; overflow: hidden; }
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-hero::after { content: '' !important; position: absolute; top: 0; bottom: 0; left: 0; width: 80px; pointer-events: none; z-index: 5; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,244,200,.55), rgba(255,255,255,0)) !important;
+            transform: translateX(-120px) skewX(-18deg); animation: dtSweep 5s ease-in-out 1.5s infinite; border: 0 !important; box-shadow: none !important; }
+        @keyframes dtSweep { 0% { transform: translateX(-120px) skewX(-18deg); } 30%, 100% { transform: translateX(800px) skewX(-18deg); } }
+        /* ⑤ หน้าใส่รหัส */
+        html body .swal2-container .swal2-popup:has(.lock-badge):not(.sw-login) .swal2-actions::before, html body .swal2-container .swal2-popup:has(.lock-badge):not(.sw-login) .swal2-actions::after { position: absolute; bottom: 20px; z-index: 3; font-size: 22px; line-height: 1; filter: drop-shadow(1px 2px 0 rgba(0,0,0,.45)); pointer-events: none; }
+        html body .swal2-container .swal2-popup:has(.lock-badge):not(.sw-login) .swal2-actions::before { content: '🍎'; left: 13%; } html body .swal2-container .swal2-popup:has(.lock-badge):not(.sw-login) .swal2-actions::after { content: '📚'; right: 13%; }
+        html body .swal2-container .swal2-popup:has(.lock-badge):not(.sw-login) .swal2-actions { position: static !important; }
+        html body .swal2-container .swal2-popup:has(.lock-badge):not(.sw-login) .swal2-input:focus { box-shadow: 0 0 0 3px #fde047, 0 0 18px rgba(253,224,71,.55) !important; }
+        html body .swal2-container .swal2-popup:has(.lock-badge):not(.sw-login) .lock-badge { animation: dtGlow 2.6s ease-in-out infinite; }
+        @keyframes dtGlow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(253,224,71,0)); } 50% { filter: drop-shadow(0 0 14px rgba(253,224,71,.75)); } }
+        @media (prefers-reduced-motion: reduce) { html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-hero::after, html body .swal2-container .swal2-popup:has(.lock-badge):not(.sw-login) .lock-badge { animation: none !important; } }
+        html.lite body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-hero::after, html.lite body .swal2-container .swal2-popup:has(.lock-badge):not(.sw-login) .lock-badge { animation: none !important; }
+        html body .swal2-container .swal2-popup.sw-pop.dt-pop .dt-hero::after { animation: none !important; display: none !important; }   /* แสงกวาดทำการ์ดคะแนนกระตุก (58→46fps) → เอาออก */
 </style>
     <!-- ★ Tailwind CSS สำเร็จรูป (3.4.19) แทนตัวคอมไพล์สดแบบ CDN: ไม่ต้องคอมไพล์ในเบราว์เซอร์ทุกครั้งที่เปิดเว็บ/เปิดป๊อปอัป
          และไม่พึ่งเซิร์ฟเวอร์ภายนอก (เดิมถ้า cdn.tailwindcss.com ล่ม ทั้งหน้าจะไม่มีสไตล์)
