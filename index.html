@@ -10019,6 +10019,156 @@
                 radial-gradient(2px 2px at 284px 352px, rgba(255,255,255,0.85) 50%, transparent 50%),
                 radial-gradient(2px 2px at 164px 388px, var(--crt-gold) 50%, transparent 50%);
             background-size: 400px 400px; background-repeat: repeat; }
+        /* ★ (3 ธ.ค.) STUDENT HUB ตกแต่งเพิ่ม + UI สวยขึ้น (คงธีมป้ายนิเทศห้องเรียน)
+           · การ์ด 5 ใบ = กระดาษสแครปบุ๊กมีลายของตัวเอง (จุด / ทางม้าลาย / ตารางกราฟ / ลายสก็อต / ดาว) · มุมกระดาษพับ · สติกเกอร์กลมมุมบัตรคำ
+             · แถบปุ่มมีรอยเย็บประ
+           · หัวบอร์ด: เช็กลิสต์ "TO-DO วันนี้" ติดหมุด (ซ้าย) · รูปโพลารอยด์ English Class (ขวา) · ลูกศรปากกา "เลือกเลย!" · สติกเกอร์ GOOD JOB!
+           · ล่าง: คลิปหนีบกระดาษ 2 ตัว · ไม้บรรทัด + ยางลบวางขอบบอร์ด (คู่กับดินสอเดิม)
+           · ลูกเล่น: เลื่อนมาเจอครั้งแรกเล่นเข้าฉากครั้งเดียว · ชี้เมาส์ = โพลารอยด์ตั้งตรง / สติกเกอร์หมุน — ไม่มีแอนิเมชันวนซ้ำเพิ่ม */
+        #sec-links.bb-wall .bb-card.c1 { --pat: radial-gradient(circle, rgba(255,255,255,.2) 0 2.6px, rgba(255,255,255,0) 3.2px) 0 0 / 15px 15px; --sk: #facc15; --sy: '★'; }
+        #sec-links.bb-wall .bb-card.c2 { --pat: repeating-linear-gradient(-45deg, rgba(255,255,255,.14) 0 7px, rgba(255,255,255,0) 7px 16px); --sk: #f9a8d4; --sy: '♥'; }
+        #sec-links.bb-wall .bb-card.c3 { --pat: linear-gradient(rgba(255,255,255,.15) 1.5px, rgba(255,255,255,0) 1.5px) 0 0 / 14px 14px, linear-gradient(90deg, rgba(255,255,255,.15) 1.5px, rgba(255,255,255,0) 1.5px) 0 0 / 14px 14px; --sk: #86efac; --sy: '✓'; }
+        #sec-links.bb-wall .bb-card.c4 { --pat: linear-gradient(90deg, rgba(255,255,255,.13) 50%, rgba(255,255,255,0) 50%) 0 0 / 16px 16px, linear-gradient(rgba(255,255,255,.13) 50%, rgba(255,255,255,0) 50%) 0 0 / 16px 16px; --sk: #fde047; --sy: '☺'; }
+        #sec-links.bb-wall .bb-card.c5 { --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 4.5l2.1 4.6 5 .5-3.8 3.4 1.1 4.9L12 15.4 7.6 17.9l1.1-4.9L4.9 9.6l5-.5z' fill='white' fill-opacity='.2'/%3E%3C/svg%3E") 0 0 / 22px 22px; --sk: #7dd3fc; --sy: '✈'; }
+        #sec-links.bb-wall .bb-card { background: linear-gradient(160deg, rgba(255,255,255,.3), rgba(255,255,255,0) 38%), radial-gradient(ellipse at 100% 100%, rgba(0,0,0,.14), rgba(0,0,0,0) 60%), var(--pat), var(--pc); }
+        #sec-links.bb-wall .bb-in::before { content: ''; position: absolute; top: -2px; right: -2px; width: 20px; height: 20px; border-radius: 0 0 0 5px; pointer-events: none;
+            background: linear-gradient(225deg, var(--pc) 0 47%, rgba(0,0,0,.85) 47% 53%, #ece3cb 53% 100%); }
+        #sec-links.bb-wall .bb-in::after { content: var(--sy); position: absolute; top: -11px; left: -11px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; pointer-events: none;
+            font-size: 14px; font-weight: 900; line-height: 1; color: #1f2937; background: radial-gradient(circle at 35% 30%, #fff 0 18%, var(--sk) 45%); border: 2px solid #000;
+            box-shadow: 0 0 0 2.5px #fff, 1px 3px 0 2px rgba(0,0,0,.45); transform: rotate(-12deg); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+        @media (hover: hover) { #sec-links.bb-wall .bb-card:hover .bb-in::after { transform: rotate(18deg) scale(1.18); } }
+        #sec-links.bb-wall .bb-cta { outline: 1.5px dashed rgba(255,255,255,.5); outline-offset: -5px; }
+        /* ของตกแต่งหัวบอร์ด */
+        #sec-links.bb-wall .hb2 { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+        #sec-links.bb-wall .hb2 > * { position: absolute; }
+        #sec-links.bb-wall .hb2-todo { left: 104px; top: 90px; width: 150px; display: flex; flex-direction: column; gap: 3px; padding: 14px 10px 9px 22px; color: #1f2937; transform: rotate(-5deg);
+            background: linear-gradient(90deg, rgba(248,113,113,0) 13px, rgba(248,113,113,.8) 13px 15px, rgba(248,113,113,0) 15px), repeating-linear-gradient(180deg, rgba(147,197,253,0) 0 21px, rgba(147,197,253,.6) 21px 22px) 0 6px, #fffdf5;
+            border: 2px solid #000; border-radius: 3px; box-shadow: 3px 4px 0 0 #000; pointer-events: auto; transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+        #sec-links.bb-wall .hb2-todo::before { content: ''; position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; border: 2px solid #000;
+            background: radial-gradient(circle at 35% 30%, #fff 0 18%, rgba(255,255,255,0) 30%), #22c55e; box-shadow: 2px 3px 0 rgba(0,0,0,.45); }
+        #sec-links.bb-wall .hb2-todo b { font-size: .74rem; font-weight: 900; letter-spacing: .02em; margin-bottom: 1px; }
+        #sec-links.bb-wall .hb2-todo i { position: relative; font-style: normal; font-size: .72rem; font-weight: 800; line-height: 1.35; }
+        #sec-links.bb-wall .hb2-todo i::before { content: ''; position: absolute; left: -16px; top: 3px; width: 11px; height: 11px; border: 2px solid #1f2937; border-radius: 3px; background: #fff; }
+        #sec-links.bb-wall .hb2-todo i.ok { color: #64748b; text-decoration: line-through 2px rgba(34,197,94,.75); }
+        #sec-links.bb-wall .hb2-todo i.ok::after { content: '✓'; position: absolute; left: -16px; top: -4px; font-size: 1.05rem; font-weight: 900; color: #16a34a; transform-origin: 30% 70%; }
+        @media (hover: hover) { #sec-links.bb-wall .hb2-todo:hover { transform: rotate(-1deg) translateY(-3px); } }
+        #sec-links.bb-wall .hb2-pola { left: calc(50% + 330px); top: 82px; width: 116px; padding: 7px 7px 6px; text-align: center; background: #fffefa; border: 2px solid #000; border-radius: 3px;
+            box-shadow: 3px 5px 0 0 #000; transform: rotate(6deg); pointer-events: auto; transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+        #sec-links.bb-wall .hb2-pola::before { content: ''; position: absolute; top: -10px; left: 50%; width: 54px; height: 18px; margin-left: -27px; transform: rotate(-5deg);
+            background: repeating-linear-gradient(135deg, rgba(249,168,212,.9) 0 6px, rgba(252,231,243,.9) 6px 12px); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+        #sec-links.bb-wall .hb2-ph { position: relative; display: block; height: 78px; overflow: hidden; border: 1.5px solid rgba(0,0,0,.6); background: #f4f1e8; }
+        #sec-links.bb-wall .hb2-ph::before { content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 78% 26%, #fde047 0 9px, rgba(253,224,71,0) 10px), radial-gradient(ellipse 80% 40% at 30% 100%, #4ade80 0 60%, rgba(74,222,128,0) 61%),
+                radial-gradient(ellipse 70% 34% at 85% 100%, #22c55e 0 60%, rgba(34,197,94,0) 61%), linear-gradient(180deg, #7dd3fc, #e0f2fe 85%); }
+        #sec-links.bb-wall .hb2-ph i { position: absolute; left: 50%; bottom: 6px; margin-left: -15px; font-size: 30px; line-height: 1; font-style: normal; }
+        #sec-links.bb-wall .hb2-pola small { display: block; margin-top: 5px; font-size: .64rem; font-weight: 900; color: #be185d; letter-spacing: .02em; white-space: nowrap; }
+        @media (hover: hover) { #sec-links.bb-wall .hb2-pola:hover { transform: rotate(0deg) translateY(-4px) scale(1.06); } }
+        #sec-links.bb-wall .hb2-arw { left: calc(50% - 300px); top: 146px; width: 120px; height: 82px; }
+        #sec-links.bb-wall .hb2-arw em { position: absolute; left: 4px; top: 0; font-style: normal; font-weight: 900; font-size: .86rem; color: #fff; transform: rotate(-6deg);
+            text-shadow: 0 0 1px #fff, 1.5px 2px 0 rgba(0,0,0,.55); }
+        #sec-links.bb-wall .hb2-arw svg { position: absolute; left: 0; top: 12px; width: 120px; height: 70px; overflow: visible; }
+        #sec-links.bb-wall .hb2-arw path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 130; stroke-dashoffset: 0; }
+        #sec-links.bb-wall .hb2-arw path.h { stroke-dasharray: 40; }
+        #sec-links.bb-wall .hb2-wow { left: calc(50% + 172px); top: 140px; width: 66px; height: 66px; background: #000; clip-path: polygon(50% 0, 59% 17%, 77% 7%, 78% 26%, 97% 25%, 87% 42%, 100% 55%, 82% 63%, 89% 82%, 70% 80%, 63% 98%, 50% 86%, 37% 98%, 30% 80%, 11% 82%, 18% 63%, 0 55%, 13% 42%, 3% 25%, 22% 26%, 23% 7%, 41% 17%); transform: rotate(12deg); }
+        #sec-links.bb-wall .hb2-wow::before { content: ''; position: absolute; inset: 3.5px; background: radial-gradient(circle at 40% 35%, #fefce8 0 20%, #fde047 60%, #facc15); clip-path: polygon(50% 0, 59% 17%, 77% 7%, 78% 26%, 97% 25%, 87% 42%, 100% 55%, 82% 63%, 89% 82%, 70% 80%, 63% 98%, 50% 86%, 37% 98%, 30% 80%, 11% 82%, 18% 63%, 0 55%, 13% 42%, 3% 25%, 22% 26%, 23% 7%, 41% 17%); }
+        #sec-links.bb-wall .hb2-wow b { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: .6rem; font-weight: 900; line-height: 1.05; color: #9a3412; letter-spacing: .03em; }
+        #sec-links.bb-wall .hb2-clip { bottom: 4px; width: 15px; height: 38px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 40'%3E%3Cpath d='M11 10 V30 a4 4 0 0 1 -8 0 V7 a5.5 5.5 0 0 1 11 0 V29' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M11 10 V30 a4 4 0 0 1 -8 0 V7 a5.5 5.5 0 0 1 11 0 V29' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+        #sec-links.bb-wall .hb2-clip.p1 { left: 32%; transform: rotate(-24deg); } #sec-links.bb-wall .hb2-clip.p2 { right: 31%; bottom: 7px; transform: rotate(18deg); }
+        /* ไม้บรรทัด + ยางลบ ขอบล่างบอร์ด (คู่กับดินสอฝั่งซ้าย) */
+        #sec-links.bb-wall .hb2-ruler { position: absolute; z-index: 3; right: 66px; bottom: -13px; width: 178px; height: 22px; transform: rotate(3deg); border: 2.5px solid #000; border-radius: 3px; pointer-events: none;
+            background: repeating-linear-gradient(90deg, #1f2937 0 1.5px, rgba(0,0,0,0) 1.5px 10px) 6px 0 / calc(100% - 12px) 8px no-repeat,
+                repeating-linear-gradient(90deg, #1f2937 0 1px, rgba(0,0,0,0) 1px 5px) 6px 0 / calc(100% - 12px) 4px no-repeat, linear-gradient(180deg, #fde68a, #fbbf24 70%, #f59e0b); box-shadow: 2px 3px 0 rgba(0,0,0,.4); }
+        #sec-links.bb-wall .hb2-eraser { position: absolute; z-index: 3; right: 262px; bottom: -11px; width: 44px; height: 20px; transform: rotate(-8deg); border: 2.5px solid #000; border-radius: 4px; pointer-events: none;
+            background: linear-gradient(180deg, rgba(255,255,255,.45) 0 25%, rgba(255,255,255,0) 25%), linear-gradient(90deg, #f472b6 0 56%, #60a5fa 56%); box-shadow: 2px 3px 0 rgba(0,0,0,.4); }
+        /* เข้าฉากครั้งเดียว */
+        #sec-links.bb-wall.hb2-go .hb2-todo { animation: hbDrop .6s cubic-bezier(.3,1.4,.5,1) .1s backwards; }
+        #sec-links.bb-wall.hb2-go .hb2-todo i.ok::after { animation: hbTick .4s cubic-bezier(.3,1.7,.5,1) .75s backwards; }
+        #sec-links.bb-wall.hb2-go .hb2-todo i.ok + i.ok::after { animation-delay: 1.05s; }
+        #sec-links.bb-wall.hb2-go .hb2-pola { animation: hbDrop .6s cubic-bezier(.3,1.4,.5,1) .25s backwards; }
+        #sec-links.bb-wall.hb2-go .hb2-ph::before, #sec-links.bb-wall.hb2-go .hb2-ph i { animation: hbDev 1.8s ease-out .5s backwards; }
+        #sec-links.bb-wall.hb2-go .hb2-arw path.a { animation: hbDraw .7s ease-out .6s backwards; }
+        #sec-links.bb-wall.hb2-go .hb2-arw path.h { animation: hbDraw2 .3s ease-out 1.25s backwards; }
+        #sec-links.bb-wall.hb2-go .hb2-arw em { animation: hbFade .4s ease-out .45s backwards; }
+        #sec-links.bb-wall.hb2-go .hb2-wow { animation: hbPop .5s cubic-bezier(.3,1.6,.5,1) 1.35s backwards; }
+        #sec-links.bb-wall.hb2-go .bb-in::after { animation: hbPop .45s cubic-bezier(.3,1.7,.5,1) backwards; }
+        #sec-links.bb-wall.hb2-go .bb-card.c1 .bb-in::after { animation-delay: .9s; } #sec-links.bb-wall.hb2-go .bb-card.c2 .bb-in::after { animation-delay: 1s; } #sec-links.bb-wall.hb2-go .bb-card.c3 .bb-in::after { animation-delay: 1.1s; }
+        #sec-links.bb-wall.hb2-go .bb-card.c4 .bb-in::after { animation-delay: 1.2s; } #sec-links.bb-wall.hb2-go .bb-card.c5 .bb-in::after { animation-delay: 1.3s; }
+        @keyframes hbDrop { from { opacity: 0; transform: translateY(-22px) rotate(-14deg); } }
+        @keyframes hbTick { from { opacity: 0; transform: scale(2.4) rotate(-20deg); } }
+        @keyframes hbDev { from { opacity: 0; } }
+        @keyframes hbDraw { from { stroke-dashoffset: 130; } }
+        @keyframes hbDraw2 { from { stroke-dashoffset: 40; } }
+        @keyframes hbFade { from { opacity: 0; transform: translateY(6px) rotate(-6deg); } }
+        @keyframes hbPop { from { opacity: 0; transform: rotate(-40deg) scale(0); } }
+        /* ขนาดจอ: ของตกแต่งหัวบอร์ดใช้ที่ว่างข้างชื่อ — จอกว้างพอเท่านั้น */
+        @media (max-width: 1279px) { #sec-links.bb-wall .hb2-todo { left: 98px; width: 138px; } #sec-links.bb-wall .hb2-pola { left: calc(50% + 306px); top: 88px; width: 98px; } #sec-links.bb-wall .hb2-ph { height: 64px; } #sec-links.bb-wall .hb2-ph i { font-size: 25px; margin-left: -13px; } #sec-links.bb-wall .hb2-pola small { font-size: .56rem; letter-spacing: 0; } }
+        @media (max-width: 1159px) and (min-width: 1100px) { #sec-links.bb-wall .hb2-pola { display: none; } }
+        @media (max-width: 1099px) { #sec-links.bb-wall .hb2-arw, #sec-links.bb-wall .hb2-wow { display: none; }
+            /* แท็บเล็ต: การ์ดแถวล่างมี 2 ใบ เหลือที่ว่างสองข้าง → ย้ายเช็กลิสต์ไปมุมล่างซ้าย · โพลารอยด์มุมล่างขวา */
+            #sec-links.bb-wall .hb2-todo { left: 28px; top: auto; bottom: 86px; width: 132px; transform: rotate(-6deg); }
+            #sec-links.bb-wall .hb2-pola { left: auto; right: 30px; top: auto; bottom: 96px; width: 98px; transform: rotate(5deg); } }
+        @media (max-width: 899px) { #sec-links.bb-wall .hb2-todo { left: 22px; width: 112px; padding: 12px 6px 7px 19px; } #sec-links.bb-wall .hb2-todo b { font-size: .64rem; } #sec-links.bb-wall .hb2-todo i { font-size: .62rem; }
+            #sec-links.bb-wall .hb2-todo i::before, #sec-links.bb-wall .hb2-todo i.ok::after { left: -14px; } #sec-links.bb-wall .hb2-todo i::before { width: 9px; height: 9px; }
+            #sec-links.bb-wall .hb2-pola { right: 22px; width: 88px; } #sec-links.bb-wall .hb2-ph { height: 56px; } #sec-links.bb-wall .hb2-ph i { font-size: 22px; margin-left: -11px; } }
+        #sec-links.bb-wall .hb2-hi { display: none; }
+        @media (max-width: 767px) { #sec-links.bb-wall .hb2-todo, #sec-links.bb-wall .hb2-pola { display: none; }
+            /* มือถือ: สติกเกอร์ GOOD JOB! ขวาของคำ HUB · โน้ต Let's go! ซ้าย */
+            #sec-links.bb-wall .hb2-wow { display: block; left: auto; right: 20px; top: 120px; width: 52px; height: 52px; } #sec-links.bb-wall .hb2-wow b { font-size: .48rem; }
+            #sec-links.bb-wall .hb2-hi { display: block; left: 18px; top: 126px; width: 72px; padding: 6px 3px 7px; text-align: center; font-size: .6rem; font-weight: 900; color: #065f46; line-height: 1.1;
+                background: linear-gradient(180deg, #6ee7b7 0 16%, #a7f3d0 16%); border: 2px solid #000; border-radius: 2px 2px 12px 2px; box-shadow: 2px 3px 0 0 #000; transform: rotate(-6deg); } }
+        #sec-links.bb-wall.hb2-go .hb2-hi { animation: hbDrop .6s cubic-bezier(.3,1.4,.5,1) .3s backwards; }
+        @media (max-width: 767px) {
+            #sec-links.bb-wall .hb2-clip { display: none; }
+            #sec-links.bb-wall .hb2-ruler { right: 30px; bottom: -12px; width: 112px; height: 18px; }
+            #sec-links.bb-wall .hb2-eraser { display: none; }
+            #sec-links.bb-wall .bb-in::after { top: -9px; left: -9px; width: 22px; height: 22px; font-size: 12px; }
+            #sec-links.bb-wall .bb-in::before { width: 16px; height: 16px; }
+        }
+        /* ★ (3 ธ.ค.) การ์ดสถิติ 4 ใบใต้ชื่อครู = "บัตรคำติดกระดานดำ" (ครูขอให้สวยและเข้าธีมกว่าโน้ตสีพาสเทลเดิม)
+           กระดาษครีมเส้นบรรทัดฟ้า · แถบหัวสีประจำใบ · ติดเทปกาว (ใบ 1,3) / แม่เหล็กกลม (ใบ 2,4) · มุมกระดาษพับ
+           · ไอคอน = สติกเกอร์ไดคัทขอบขาว · ตัวเลขสีเข้มของใบ + ปากกาไฮไลต์ทับ · LV.MAX = แถบพลังเป็นดินสอ (ยางลบ–ตัวดินสอ–ไส้)
+           ภาพนิ่งทั้งหมด (คงแสงวิ่งบนดินสอเดิม) · ชี้เมาส์ยกตัวแบบเดิม */
+        html body .hero-card.ai-hero .ai-st { --band: #facc15; --tape: rgba(253,224,71,.85); --ink: #92400e; --hl: rgba(253,224,71,.7); --tint: #fef3c7; overflow: visible !important;
+            padding-top: 12px !important; border: 2.5px solid #000 !important; border-radius: 3px !important; box-shadow: 3px 4px 0 0 rgba(0,0,0,.55) !important;
+ }
+        html body .hero-card.ai-hero .ai-st.c1, html body .hero-card.ai-hero .ai-st.c2, html body .hero-card.ai-hero .ai-st.c3, html body .hero-card.ai-hero .ai-st.c4 {
+            background: linear-gradient(var(--band) 0 6px, #000 6px 7.5px, rgba(0,0,0,0) 7.5px),
+                repeating-linear-gradient(180deg, rgba(147,197,253,0) 0 11px, rgba(147,197,253,.5) 11px 12px) 0 8px / 100% calc(100% - 8px) no-repeat, var(--paper, #fffbea) !important; }
+        html body .hero-card.ai-hero .ai-st.c2 { --paper: #fff0f6; } html body .hero-card.ai-hero .ai-st.c3 { --paper: #eff8ff; } html body .hero-card.ai-hero .ai-st.c4 { --paper: #effdf3; }
+        html body .hero-card.ai-hero .ai-st.c2 { --band: #f472b6; --tape: rgba(249,168,212,.9); --ink: #9d174d; --hl: rgba(249,168,212,.6); --tint: #fce7f3; }
+        html body .hero-card.ai-hero .ai-st.c3 { --band: #38bdf8; --tape: rgba(125,211,252,.9); --ink: #075985; --hl: rgba(125,211,252,.6); --tint: #e0f2fe; }
+        html body .hero-card.ai-hero .ai-st.c4 { --band: #4ade80; --tape: rgba(134,239,172,.9); --ink: #166534; --hl: rgba(134,239,172,.65); --tint: #dcfce7; }
+        html body .hero-card.ai-hero .ai-st::before { content: ''; position: absolute; z-index: 2; top: -8px; left: 50%; width: 42px; height: 13px; margin-left: -21px; transform: rotate(-4deg); pointer-events: none;
+            background: repeating-linear-gradient(135deg, rgba(255,255,255,.8) 0 4px, var(--tape) 4px 8px); box-shadow: 0 1px 1px rgba(0,0,0,.35); }
+        html body .hero-card.ai-hero .ai-st.c2::before, html body .hero-card.ai-hero .ai-st.c4::before { top: -8px; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; transform: none; border: 2px solid #000;
+            background: radial-gradient(circle at 35% 30%, #fff 0 18%, rgba(255,255,255,0) 32%), var(--band); box-shadow: 1px 2px 0 rgba(0,0,0,.45); }
+        html body .hero-card.ai-hero .ai-st::after { content: ''; position: absolute; right: -2.5px; bottom: -2.5px; width: 13px; height: 13px; border-radius: 0 0 3px 0; pointer-events: none;
+            background: linear-gradient(315deg, #1d3f2c 0 46%, #000 46% 54%, #ece3cb 54%); }
+        html body .hero-card.ai-hero .ai-st i { border-radius: 50% !important; border: 2px solid #000 !important; transform: rotate(-8deg);
+            background: radial-gradient(circle at 35% 30%, #fff 0 32%, var(--tint) 100%) !important; box-shadow: 0 0 0 2px #fff, 1px 3px 0 2px rgba(0,0,0,.4) !important; }
+        html body .hero-card.ai-hero .ai-st b { justify-self: start; padding: 0 3px; margin-left: -3px; color: var(--ink) !important; border-radius: 2px;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 56%, var(--hl) 56% 92%, rgba(0,0,0,0) 92%); }
+        html body .hero-card.ai-hero .ai-st small { color: #475569 !important; }
+        /* LV.MAX: แถบพลัง = ดินสอ */
+        html body .hero-card.ai-hero .ai-xp { height: 10px !important; margin-right: 11px; overflow: visible !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+        html body .hero-card.ai-hero .ai-xp::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; border: 1.5px solid #000; border-right: 0; border-radius: 3px 0 0 3px;
+            background: linear-gradient(90deg, #f9a8d4 0 4.5px, #94a3b8 4.5px 6px, #cbd5e1 6px); }
+        html body .hero-card.ai-hero .ai-xp em { left: 10px !important; right: 0 !important; overflow: hidden; border-top: 1.5px solid #000; border-bottom: 1.5px solid #000;
+            background: linear-gradient(180deg, #fef08a 0 35%, #facc15 35% 70%, #eab308 70%) !important; }
+        html body .hero-card.ai-hero .ai-xp::after { content: ''; position: absolute; right: -11px; top: 0; bottom: 0; width: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10' preserveAspectRatio='none'%3E%3Cpath d='M.8 .8 L11.2 5 L.8 9.2 Z' fill='%23fcd9a8' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M7.4 3.5 L11.2 5 L7.4 6.5 Z' fill='%231f2937'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+        @media (max-width: 767px) {
+            html body .hero-card.ai-hero .ai-st { padding-top: 10px !important; padding-bottom: 7px !important; border-width: 2px !important; }
+            html body .hero-card.ai-hero .ai-st i { width: 24px; height: 24px; font-size: .78rem; display: grid; place-items: center; margin-bottom: 2px; }
+            html body .hero-card.ai-hero .ai-st b { justify-self: center; margin-left: 0; }
+            html body .hero-card.ai-hero .ai-st::before { width: 32px; height: 11px; margin-left: -16px; top: -7px; }
+            html body .hero-card.ai-hero .ai-st.c2::before, html body .hero-card.ai-hero .ai-st.c4::before { width: 12px; height: 12px; margin-left: -6px; top: -7px; }
+            html body .hero-card.ai-hero .ai-st::after { width: 10px; height: 10px; }
+            html body .hero-card.ai-hero .ai-xp { height: 8px !important; margin-right: 9px; } html body .hero-card.ai-hero .ai-xp::before { width: 8px; } html body .hero-card.ai-hero .ai-xp em { left: 8px !important; } html body .hero-card.ai-hero .ai-xp::after { right: -9px; width: 10px; }
+        }
+        @media (min-width: 480px) and (max-width: 767px) { html body .hero-card.ai-hero .ai-st b { font-size: 1.02rem; } html body .hero-card.ai-hero .ai-st small { font-size: .54rem; letter-spacing: .05em; }
+            html body .hero-card.ai-hero .ai-st i { width: 28px; height: 28px; font-size: .92rem; } html body .hero-card.ai-hero .ai-xp { width: 80%; height: 9px !important; } }
+        /* การ์ดสูงขึ้น 4px (แถบหัว) → ดึงขอบล่างกลับ 4px ให้ความสูงการ์ด HERO เท่าเดิมเป๊ะ (กันเลย์เอาต์ขยับไปทับของที่ขยับอยู่ → เครื่องต้องแยกชั้นภาพเพิ่ม) */
+        html body .hero-card.ai-hero .ai-stats { margin-bottom: -4px; }
 </style>
     <!-- ★ Tailwind CSS สำเร็จรูป (3.4.19) แทนตัวคอมไพล์สดแบบ CDN: ไม่ต้องคอมไพล์ในเบราว์เซอร์ทุกครั้งที่เปิดเว็บ/เปิดป๊อปอัป
          และไม่พึ่งเซิร์ฟเวอร์ภายนอก (เดิมถ้า cdn.tailwindcss.com ล่ม ทั้งหน้าจะไม่มีสไตล์)
@@ -10483,6 +10633,14 @@
                 <i class="bb-aplus" aria-hidden="true">A+</i>
                 <span class="bb-note" aria-hidden="true">You can<br>do it! <em>💪</em></span>
                 <i class="bb-tack k1" aria-hidden="true"></i><i class="bb-tack k2" aria-hidden="true"></i><span class="bh-fx" aria-hidden="true"><i class="bh-bunt"></i><i class="bh-hang h1">⭐</i><i class="bh-hang h2">🌟</i><i class="bh-hang h3">⭐</i><i class="bh-plane">✈️</i><i class="bh-tw t1">✦</i><i class="bh-tw t2">✦</i><i class="bh-tw t3">✦</i><i class="bh-tw t4">✦</i><i class="bh-light l1"></i><i class="bh-light l2"></i></span>
+                <span class="hb2" aria-hidden="true">
+                    <span class="hb2-todo"><b>✏️ TO-DO วันนี้</b><i class="ok">เช็กงานค้าง</i><i class="ok">ส่งงานให้ทัน</i><i>ทบทวนบทเรียน</i></span>
+                    <span class="hb2-pola"><span class="hb2-ph"><i>🏫</i></span><small>English Class ♡</small></span>
+                    <span class="hb2-arw"><em>เลือกเลย!</em><svg viewBox="0 0 120 70"><path class="a" d="M100 14 C 70 8, 34 18, 22 56"/><path class="h" d="M12 44 L22 58 L34 46"/></svg></span>
+                    <span class="hb2-wow"><b>GOOD<br>JOB!</b></span>
+                    <span class="hb2-hi">Let's go! ✨</span>
+                    <i class="hb2-clip p1"></i><i class="hb2-clip p2"></i>
+                </span>
                 <div class="bb-head">
                     <p class="bb-kick">★ QUICK ACCESS ★</p>
                     <h2 class="bb-title font-black"><span class="bb-sr">STUDENT HUB</span><span class="bb-word" aria-hidden="true"><b>S</b><b>T</b><b>U</b><b>D</b><b>E</b><b>N</b><b>T</b></span><span class="bb-word" aria-hidden="true"><b>H</b><b>U</b><b>B</b></span></h2>
@@ -10541,7 +10699,7 @@
                 </a>
                 </div>
             </div>
-            <i class="bb-pencil" aria-hidden="true"></i>
+            <i class="bb-pencil" aria-hidden="true"></i><i class="hb2-ruler" aria-hidden="true"></i><i class="hb2-eraser" aria-hidden="true"></i>
         </section>
 
         <!-- Upload & Admin (ซ่อนบนมือถือ ใช้เมนู 🛠️ มุมขวาบนแทน) — (11 ต.ค.) รวมเป็นแผง TEACHER TOOLS แผงเดียว
@@ -12130,10 +12288,10 @@
             if (o.rFlag) { note1 = o.gradeMsg; note2 = ''; }
             else if (prog) {
                 note1 = 'ถ้ารักษาระดับนี้ <b>' + pctR + '%</b> จะได้เกรด <b>' + gNum + '</b>';
-                note2 = (next ? 'อีก ' + (next[0] - pctR) + '% ถึงเกรด ' + next[1] : 'ระดับสูงสุดแล้ว รักษาไว้!') + (missing ? ' · ' + missing : '');
+                note2 = (next ? 'เหลืออีก ' + (next[0] - pctR) + '% ถึงเกรด ' + next[1] : 'ระดับสูงสุดแล้ว รักษาไว้!') + (missing ? ' · ' + missing : '');
             } else {
                 note1 = o.gradeMsg;
-                note2 = next ? 'อีก ' + (next[0] - o.total) + ' คะแนน ถึงเกรด ' + next[1] : 'ได้เกรดสูงสุดแล้ว 🏆';
+                note2 = next ? 'เหลืออีก ' + (next[0] - o.total) + ' คะแนน ถึงเกรด ' + next[1] : 'ได้เกรดสูงสุดแล้ว 🏆';
             }
             var ringN = o.rFlag ? 'ร' : (prog ? o.soFar : o.total), ringMax = prog ? o.soFarMax : 100;
             var ringP = o.rFlag ? 100 : (prog ? (o.soFarMax > 0 ? Math.min(100, o.soFar / o.soFarMax * 100) : 0) : Math.min(100, o.total));
@@ -13556,9 +13714,9 @@
                 if (days === null)  { tier = 'u-none';  urgencyText = 'ไม่ระบุวัน';                  top = '';    big = 'TBA';   bot = 'รอวัน'; stEn = 'TBA';        stTh = 'ยังไม่ระบุวันส่ง'; }
                 else if (days < 0)  { tier = 'u-over';  urgencyText = 'เกิน ' + Math.abs(days) + ' วัน'; overdueN++; top = 'เลย'; big = String(Math.abs(days)); bot = 'วัน'; stEn = 'DELAYED'; stTh = 'เลยกำหนดแล้ว'; }
                 else if (days === 0){ tier = 'u-today'; urgencyText = 'ส่งวันนี้ 🔥'; todayN++;          top = 'ส่ง'; big = 'วันนี้'; bot = '';    stEn = 'FINAL CALL'; stTh = 'ส่งวันนี้!'; }
-                else if (days <= 3) { tier = 'u-soon';  urgencyText = 'อีก ' + days + ' วัน'; soonN++;     top = 'อีก'; big = String(days); bot = 'วัน'; stEn = 'BOARDING';   stTh = 'ภายใน 3 วัน'; }
-                else if (days <= 7) { tier = 'u-week';  urgencyText = 'อีก ' + days + ' วัน';             top = 'อีก'; big = String(days); bot = 'วัน'; stEn = 'ON TIME';    stTh = 'ภายใน 7 วัน'; }
-                else                { tier = 'u-later'; urgencyText = 'อีก ' + days + ' วัน';             top = 'อีก'; big = String(days); bot = 'วัน'; stEn = 'SCHEDULED';  stTh = 'ยังมีเวลา'; }
+                else if (days <= 3) { tier = 'u-soon';  urgencyText = 'เหลืออีก ' + days + ' วัน'; soonN++;     top = 'เหลืออีก'; big = String(days); bot = 'วัน'; stEn = 'BOARDING';   stTh = 'ภายใน 3 วัน'; }
+                else if (days <= 7) { tier = 'u-week';  urgencyText = 'เหลืออีก ' + days + ' วัน';             top = 'เหลืออีก'; big = String(days); bot = 'วัน'; stEn = 'ON TIME';    stTh = 'ภายใน 7 วัน'; }
+                else                { tier = 'u-later'; urgencyText = 'เหลืออีก ' + days + ' วัน';             top = 'เหลืออีก'; big = String(days); bot = 'วัน'; stEn = 'SCHEDULED';  stTh = 'ยังมีเวลา'; }
 
                 const displayDate = dueDate
                     ? FB_DAY_[dueDate.getDay()] + ' ' + dueDate.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' })
@@ -13697,7 +13855,7 @@
                 if (!school) {
                     label = 'วันหยุด 😎'; range = 'เจอกันวันจันทร์ · เข้าแถว ' + hm(START) + ' น.';
                 } else if (now < START) {
-                    label = 'ยังไม่ถึงเวลาเรียน'; range = 'เข้าแถว ' + hm(START) + ' น. · อีก ' + dur(START - now); next = 'คาบแรกเริ่ม ' + hm(BELL_[2][0]) + ' น.';
+                    label = 'ยังไม่ถึงเวลาเรียน'; range = 'เข้าแถว ' + hm(START) + ' น. · เหลืออีก ' + dur(START - now); next = 'คาบแรกเริ่ม ' + hm(BELL_[2][0]) + ' น.';
                 } else if (now >= END) {
                     label = 'เลิกเรียนแล้ว 🎉'; range = (dow === 5 ? 'เจอกันวันจันทร์' : 'พรุ่งนี้') + ' · เข้าแถว ' + hm(START) + ' น.';
                 } else {
@@ -13849,8 +14007,8 @@
                     if (days === null)   { tone = 'none';  dayBadge = 'ไม่ระบุวัน'; }
                     else if (days < 0)   { tone = 'over';  dayBadge = 'เกินกำหนด'; }
                     else if (days === 0) { tone = 'today'; dayBadge = 'วันนี้! 🔥'; }
-                    else if (days <= 3)  { tone = 'soon';  dayBadge = 'อีก ' + days + ' วัน'; }
-                    else                 { tone = 'ok';    dayBadge = 'อีก ' + days + ' วัน'; }
+                    else if (days <= 3)  { tone = 'soon';  dayBadge = 'เหลืออีก ' + days + ' วัน'; }
+                    else                 { tone = 'ok';    dayBadge = 'เหลืออีก ' + days + ' วัน'; }
                     html += '<div class="ta-row dl ' + tone + (d.visible ? '' : ' off') + '">' +
                         '<div class="ta-main"><p class="ta-name"><b>' + escapeHtml(d.title) + '</b>' + (d.visible ? '' : '<span class="ta-tag hide">ซ่อน</span>') + '</p>' +
                             '<p class="ta-meta">📅 ' + displayDate + ' · 🏫 ' + escapeHtml(d.rooms === 'ทุกห้อง' ? 'ทุกห้อง' : 'ม.' + d.rooms) + '</p>' +
@@ -14819,6 +14977,19 @@
                 }, { threshold: 0.6 });
                 document.querySelectorAll('.cb-sky, .ft-slate').forEach(function (el) { once.observe(el); });
             }
+            // ★ (3 ธ.ค.) STUDENT HUB: เลื่อนมาเจอครั้งแรก → ของตกแต่งเล่นเข้าฉากครั้งเดียว (ติ๊กเช็กลิสต์ · รูปโพลารอยด์ค่อยๆ ขึ้นภาพ
+            //   · ลูกศรเขียนเอง · สติกเกอร์แปะ) แล้วถอดคลาสออกใน 3.6 วิ — ไม่มีแอนิเมชันวนซ้ำเพิ่ม · โหมดเบา/ลดการเคลื่อนไหว = นิ่งตั้งแต่แรก
+            (function () {
+                var hub = document.getElementById('sec-links');
+                if (!hub || !('IntersectionObserver' in window)) return;
+                if (root.classList.contains('lite') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+                var io2 = new IntersectionObserver(function (es) {
+                    if (!es.some(function (e) { return e.isIntersecting; })) return;
+                    io2.disconnect(); hub.classList.add('hb2-go');
+                    setTimeout(function () { hub.classList.remove('hb2-go'); }, 3600);
+                }, { threshold: 0.3 });
+                io2.observe(hub);
+            })();
             if ('IntersectionObserver' in window) {
                 var io = new IntersectionObserver(function (entries) {
                     entries.forEach(function (e) { e.target.classList.toggle('anim-off', !e.isIntersecting); });
