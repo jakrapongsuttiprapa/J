@@ -9263,6 +9263,195 @@
         html body #sec-deadline .fb-board .fb-sum > * { background: rgba(0,0,0,.2) !important; border-color: rgba(255,255,255,.3) !important; color: #fff !important; }
         html body #sec-deadline .fb-rooms { background: rgba(0,0,0,.15); border-color: rgba(253,230,138,.45); }
         @media (min-width: 768px) { html body #sec-deadline .fb-rooms { flex-wrap: wrap; overflow: visible; } }
+        /* ★ (3 ธ.ค.) งานเลยกำหนด = เด่นชัด (ครูขอ): แผ่นแดงลายเตือน ขอบแดงหนา + ตรายาง "เลยกำหนด" + ป้ายนับแดงทึบ + แถบหัวกะพริบไฟไซเรนดวงเล็ก (opacity เท่านั้น) */
+        html body #sec-deadline .fb-board .fb-row.u-over:not(.fb-next) { position: relative; overflow: hidden; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.06) 0 10px, rgba(255,255,255,0) 10px 20px), linear-gradient(100deg, #991b1b 0%, #7f1d1d 100%) !important;
+            border: 3px solid #ef4444 !important; box-shadow: 0 0 0 2px #000, 0 4px 0 2px #000, 0 0 14px rgba(239,68,68,.55) !important; }
+        html body #sec-deadline .fb-board .fb-row.u-over:not(.fb-next) .fb-rtitle { color: #fff !important; text-shadow: 1.5px 1.5px 0 #7f1d1d, 0 0 6px rgba(0,0,0,.4) !important; }
+        html body #sec-deadline .fb-board .fb-row.u-over:not(.fb-next) .fb-due { color: #fecaca !important; --dc: #fecaca; font-weight: 900; }
+        html body #sec-deadline .fb-board .fb-row.u-over:not(.fb-next) .fb-date { background: #b91c1c !important; border-color: #000 !important; }
+        html body #sec-deadline .fb-board .fb-row.u-over:not(.fb-next) .fb-date i { background: #000 !important; color: #fecaca !important; }
+        html body #sec-deadline .fb-board .fb-row.u-over:not(.fb-next) .fb-date b, html body #sec-deadline .fb-board .fb-row.u-over:not(.fb-next) .fb-date small { color: #fff !important; }
+        html body #sec-deadline .fb-board .fb-row.u-over:not(.fb-next) > .fb-d { background: #dc2626 !important; border: 3px solid #000 !important; box-shadow: 0 3px 0 #000, inset 0 0 0 2px #fca5a5 !important; }
+        html body #sec-deadline .fb-board .fb-row.u-over:not(.fb-next) > .fb-d b, html body #sec-deadline .fb-board .fb-row.u-over:not(.fb-next) > .fb-d small { color: #fff !important; text-shadow: 1px 1px 0 #7f1d1d; }
+        html body #sec-deadline .fb-stamp { position: absolute; right: 92px; top: 50%; z-index: 2; pointer-events: none; display: grid; place-items: center; line-height: 1.05;
+            padding: 3px 11px 4px; border: 2.5px solid #fff; outline: 2px solid #000; border-radius: 8px; color: #fff; font-weight: 900; font-size: .95rem; letter-spacing: .04em;
+            transform: translateY(-50%) rotate(-8deg); background: #ef4444; box-shadow: 0 3px 0 #000; }
+        html body #sec-deadline .fb-stamp small { font-size: .58rem; letter-spacing: .12em; color: #fff; }
+        @media (max-width: 560px) { html body #sec-deadline .fb-stamp { display: none; } }
+        html body #sec-deadline .fb-sep-over::before, html body #sec-deadline .fb-sep-over::after { background: repeating-linear-gradient(-45deg, #ef4444 0 6px, #000 6px 12px) !important; }
+        html body #sec-deadline .fb-sep-over span { display: inline-flex; align-items: center; gap: 6px; background: #dc2626 !important; color: #fff !important; font-size: .74rem !important; padding: 3px 12px !important; box-shadow: 0 3px 0 #000; }
+        html body #sec-deadline .fb-sir { width: 9px; height: 9px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 6px #fef08a; animation: fbSir .9s steps(2, jump-none) infinite; }
+        @keyframes fbSir { 0% { opacity: 1; } 100% { opacity: .15; } }
+        html body #sec-deadline .fb-board .sum-chip.s-over { background: #dc2626 !important; color: #fff !important; border-color: #000 !important; }
+        html.lite body #sec-deadline .fb-sir { animation: none; }
+        @media (prefers-reduced-motion: reduce) { html body #sec-deadline .fb-sir { animation: none; } }
+        html body #sec-deadline .fb-board button.sum-chip.s-over { font: inherit; font-weight: 900; cursor: pointer; box-shadow: 0 2px 0 #000; }
+        /* ★ (3 ธ.ค. รอบ 2) ป้ายรายห้องแบบใหม่: แผ่นกระดาษโน้ตติดเทปสีประจำชั้น 3 คอลัมน์เท่ากัน · ห้อง = ป้ายเลขโต๊ะ ตัวเลขงานเป็นเหรียญมุมขวาบน */
+        html body #sec-deadline .fb-gates .fb-rooms { flex: 1 1 100% !important; display: grid !important; grid-template-columns: repeat(var(--gn, 3), minmax(0, 1fr)); gap: 10px; overflow: visible !important;
+            margin-top: 4px; padding: 26px 10px 10px !important; position: relative; background: rgba(0,0,0,.16) !important; border: 2px dashed rgba(253,230,138,.5) !important; border-radius: 14px; }
+        html body #sec-deadline .fb-rooms-k { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px; padding: 3px 12px 3px 8px;
+            background: #fde047; color: #1f2937 !important; border: 2px solid #000; border-radius: 999px; box-shadow: 0 2px 0 #000; font-size: .74rem !important; letter-spacing: .02em !important; }
+        html body #sec-deadline .fb-rooms-k i { font-style: normal; }
+        html body #sec-deadline .fb-rooms-k small { font-size: .62rem; font-weight: 700; opacity: .7; }
+        html body #sec-deadline .fb-rgrp { --gc: #fdba74; --gd: #c2410c; position: relative; min-width: 0; padding: 18px 8px 9px; border-radius: 10px;
+            background: #fffdf5; border: 2px solid #000; box-shadow: 0 3px 0 #000; }
+        html body #sec-deadline .fb-rgrp.g5 { --gc: #86efac; --gd: #15803d; } html body #sec-deadline .fb-rgrp.g6 { --gc: #f9a8d4; --gd: #be185d; }
+        html body #sec-deadline .fb-rgrp::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 7px; border-radius: 8px 8px 0 0; background: var(--gc); border-bottom: 2px solid #000; }
+        html body #sec-deadline .fb-rgrp-h { position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; padding: 1px 10px;
+            background: var(--gc); color: #1f2937; border: 2px solid #000; border-radius: 6px; font-size: .72rem; font-weight: 900; box-shadow: 0 2px 0 #000; }
+        html body #sec-deadline .fb-rgrp-b { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px 7px; }
+        html body #sec-deadline .fb-rgate { position: relative; flex: 0 0 auto; min-width: 54px; min-height: 34px !important; padding: 2px 10px !important; border-radius: 9px !important;
+            background: #fff !important; color: var(--gd) !important; border: 2px solid #000 !important; box-shadow: 0 3px 0 #000 !important; font-size: .92rem !important; font-weight: 900 !important;
+            transition: transform .15s, background-color .15s !important; }
+        html body #sec-deadline .fb-rgate .fb-rn { position: relative; z-index: 1; }
+        html body #sec-deadline .fb-rgate b { position: absolute; top: -8px; right: -8px; min-width: 19px !important; height: 19px !important; padding: 0 4px; border-radius: 999px !important;
+            background: var(--gd) !important; color: #fff !important; border: 2px solid #000 !important; font-size: .64rem !important; display: grid !important; place-items: center; box-shadow: 0 1px 0 #000; }
+        @media (hover: hover) { html body #sec-deadline .fb-rgate:hover { background: var(--gc) !important; color: #1f2937 !important; } }
+        html body #sec-deadline .fb-rgate[aria-pressed="true"] { background: var(--gc) !important; color: #1f2937 !important; transform: translateY(-2px);
+            box-shadow: 0 0 0 3px #fde047, 0 5px 0 2px #000 !important; }
+        html body #sec-deadline .fb-rgate[aria-pressed="true"] b { background: #1f2937 !important; color: #fde047 !important; }
+        html body #sec-deadline .fb-rgate:active { transform: translateY(1px); box-shadow: 0 1px 0 #000 !important; }
+        @media (max-width: 560px) {
+            html body #sec-deadline .fb-gates .fb-rooms { gap: 7px; padding: 22px 6px 8px !important; }
+            html body #sec-deadline .fb-rooms-k small { display: none; }
+            /* มือถือ: ชั้นละ 1 แถวแนวนอน ป้ายชั้นอยู่ซ้าย ห้องเรียงขวา — เตี้ย กระชับ ไม่กินที่กระดาน */
+            html body #sec-deadline .fb-gates .fb-rooms { grid-template-columns: 1fr; gap: 8px; padding: 18px 7px 8px !important; }
+            html body #sec-deadline .fb-rgrp { display: flex; align-items: center; gap: 8px; padding: 9px 8px 7px 6px; }
+            html body #sec-deadline .fb-rgrp::before { inset: 0 auto 0 0; width: 7px; height: auto; border-radius: 8px 0 0 8px; border-bottom: 0; border-right: 2px solid #000; }
+            html body #sec-deadline .fb-rgrp-h { position: static; transform: rotate(-3deg); flex: 0 0 auto; margin-left: 6px; font-size: .68rem; padding: 1px 7px; }
+            html body #sec-deadline .fb-rgrp-b { flex: 1 1 auto; justify-content: flex-start; gap: 9px 12px; }
+            html body #sec-deadline .fb-rgate { min-width: 38px; min-height: 28px !important; padding: 0 4px !important; font-size: .74rem !important; border-radius: 7px !important; }
+            html body #sec-deadline .fb-rgate b { top: -7px; right: -6px; min-width: 16px !important; height: 16px !important; font-size: .56rem !important; padding: 0 3px; }
+        }
+        html body #sec-deadline .fb-rgate::before, html body #sec-deadline .fb-rgate::after { content: none !important; display: none !important; }
+        /* ★ (3 ธ.ค. รอบ 3) ป้ายรายห้องไม่ขาวโล่ง: แผ่นชั้นเป็นกระจกสีประจำชั้นบนกระดานดำ · ห้อง = ป้ายเงาสีสด ตัวหนังสือเข้ม · ที่เลือก = ทองเรืองแสง */
+        html body #sec-deadline .fb-rgrp { --gc: #fdba74; --gd: #c2410c; --g1: #fed7aa; --g2: #fb923c; --gt: rgba(251,146,60,.22); }
+        html body #sec-deadline .fb-rgrp.g5 { --gc: #86efac; --gd: #15803d; --g1: #bbf7d0; --g2: #4ade80; --gt: rgba(74,222,128,.2); }
+        html body #sec-deadline .fb-rgrp.g6 { --gc: #f9a8d4; --gd: #be185d; --g1: #fbcfe8; --g2: #f472b6; --gt: rgba(244,114,182,.22); }
+        html body #sec-deadline .fb-rgrp { background: linear-gradient(180deg, var(--gt), rgba(0,0,0,.22)) !important; border: 2px solid var(--gc) !important; box-shadow: 0 3px 0 #000, inset 0 0 0 1px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18) !important; }
+        html body #sec-deadline .fb-rgrp::before { background: repeating-linear-gradient(-45deg, var(--gc) 0 6px, var(--g2) 6px 12px) !important; border-color: rgba(0,0,0,.6) !important; }
+        html body #sec-deadline .fb-rgrp-h { background: linear-gradient(180deg, var(--g1), var(--gc)) !important; box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255,255,255,.7) !important; }
+        html body #sec-deadline .fb-rgate { background: linear-gradient(180deg, var(--g1) 0%, var(--gc) 55%, var(--g2) 100%) !important; color: #1f2937 !important;
+            box-shadow: 0 3px 0 #000, inset 0 2px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(0,0,0,.12) !important; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
+        html body #sec-deadline .fb-rgate b { background: #1f2937 !important; color: var(--g1) !important; }
+        @media (hover: hover) { html body #sec-deadline .fb-rgate:hover { background: linear-gradient(180deg, #fff 0%, var(--g1) 60%, var(--gc) 100%) !important; } }
+        html body #sec-deadline .fb-rgate[aria-pressed="true"] { background: linear-gradient(180deg, #fef9c3 0%, #fde047 55%, #facc15 100%) !important; color: #1f2937 !important;
+            box-shadow: 0 0 0 2.5px #fff, 0 0 14px 2px rgba(253,224,71,.75), 0 5px 0 2px #000 !important; }
+        html body #sec-deadline .fb-rgate[aria-pressed="true"] b { background: var(--gd) !important; color: #fff !important; }
+        html body #sec-deadline .fb-gates .fb-rooms { background: linear-gradient(180deg, rgba(0,0,0,.24), rgba(0,0,0,.1)) !important; }
+        /* ★ (3 ธ.ค. รอบ 4) มุมรายห้อง = มุมกระดานห้องเรียน: ตารางชอล์กจางๆ + ดูเดิล A+/แอปเปิล/ดาว · ป้ายหัวไม้ตอกตะปู · หมุดปักกระดานบนแผ่นชั้น
+           · รางชอล์กไม้ใต้กรอบ (มีแท่งชอล์ก 4 สี) · ห้องที่เลือก = ดาวทองหมุนดวงเล็ก (transform อย่างเดียว) — ทั้งหมดเป็นพื้นหลังนิ่ง ไม่กิน GPU */
+        html body #sec-deadline .fb-gates .fb-rooms { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='.16'%3E%3Cpath d='M14 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3Cpath d='M226 18c-6-6-16-2-14 8 2 9 9 13 14 13s12-4 14-13c2-10-8-14-14-8zM226 18c0-4 2-7 5-8'/%3E%3Ctext x='96' y='30' font-family='Georgia' font-size='16' fill='%23fff' stroke='none'%3EA%2B%3C/text%3E%3Cpath d='M60 96c8-8 16 8 24 0s16 8 24 0'/%3E%3Cpath d='M170 92h30M185 77v30'/%3E%3Ccircle cx='240' cy='98' r='7'/%3E%3Cpath d='M126 78l10 18h-20z'/%3E%3Ctext x='20' y='104' font-family='Georgia' font-size='13' fill='%23fff' stroke='none'%3Eabc%3C/text%3E%3C/svg%3E") 0 0 / 260px 120px,
+            linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 22px 100%,
+            linear-gradient(180deg, rgba(0,0,0,.26), rgba(0,0,0,.1)) !important; border: 2px dashed rgba(255,255,255,.4) !important; margin-bottom: 12px; }
+        html body #sec-deadline .fb-gates .fb-rooms::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: -11px; height: 9px; border: 2px solid #000; border-radius: 3px 3px 6px 6px; pointer-events: none;
+            background: linear-gradient(#fff, #e5e7eb) 18% 0 / 22px 4px no-repeat, linear-gradient(#fef08a, #facc15) 30% 0 / 16px 4px no-repeat, linear-gradient(#fbcfe8, #f472b6) 72% 0 / 20px 4px no-repeat,
+                linear-gradient(#bae6fd, #38bdf8) 84% 0 / 12px 4px no-repeat, linear-gradient(180deg, #c98f55 0%, #8b4513 100%); box-shadow: 0 2px 0 #000; }
+        html body #sec-deadline .fb-rooms-k { background: radial-gradient(circle at 8px 50%, #fde68a 0 2px, #78350f 2.5px 3.5px, transparent 4px), radial-gradient(circle at calc(100% - 8px) 50%, #fde68a 0 2px, #78350f 2.5px 3.5px, transparent 4px),
+            repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 2px, transparent 2px 9px), linear-gradient(180deg, #d9a066 0%, #a0522d 100%) !important;
+            color: #fef3c7 !important; padding: 3px 18px !important; border-radius: 7px !important; text-shadow: 1px 1px 0 #3b1a06; box-shadow: 0 3px 0 #000, inset 0 1px 0 rgba(255,255,255,.35) !important; }
+        html body #sec-deadline .fb-rooms-k small { color: #fde68a; opacity: .9 !important; }
+        html body #sec-deadline .fb-rgrp::after { content: ''; position: absolute; top: -6px; right: 10px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #000; z-index: 2;
+            background: radial-gradient(circle at 35% 30%, #fff 0 2px, var(--g2) 3px, var(--gd) 100%); box-shadow: 1px 2px 0 rgba(0,0,0,.6); }
+        html body #sec-deadline .fb-rgrp-b { background: linear-gradient(transparent calc(100% - 2px), rgba(255,255,255,.14) 0) 0 0 / 100% 41px; }
+        html body #sec-deadline .fb-rooms .fb-rgate[aria-pressed="true"]::after { content: '✦' !important; display: block !important; position: absolute; top: -10px; left: -8px; width: 16px; height: 16px; line-height: 16px; text-align: center;
+            font-size: 15px; color: #fde047; text-shadow: 0 0 1px #000, 1px 1px 0 #000; animation: fbStar 3s linear infinite; pointer-events: none; }
+        @keyframes fbStar { to { transform: rotate(360deg); } }
+        html.lite body #sec-deadline .fb-rooms .fb-rgate[aria-pressed="true"]::after { animation: none; }
+        @media (prefers-reduced-motion: reduce) { html body #sec-deadline .fb-rooms .fb-rgate[aria-pressed="true"]::after { animation: none; } }
+        @media (max-width: 560px) { html body #sec-deadline .fb-rgrp::after { top: -6px; right: 12px; width: 11px; height: 11px; } html body #sec-deadline .fb-rgrp-b { background: none; } }
+        /* ★ (3 ธ.ค. รอบ 5) กรอบมุมรายห้องอลังการขึ้น: กรอบไม้ 3 ชั้น (ไม้อ่อน/ไม้เข้ม/เส้นทอง) แทนเส้นประ · ธงราว 7 สีพาดบน · มุมทองฉาก 4 มุม · หัวมุมนอกเป็นหมุดทอง
+           · ทั้งหมดเป็น background/box-shadow นิ่ง ไม่มีแอนิเมชันเพิ่ม */
+        html body #sec-deadline .fb-gates .fb-rooms { border: 0 !important; border-radius: 14px !important; padding: 46px 14px 14px !important;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 52' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q600 22 1200 6' fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='2.5'/%3E%3Cpath d='M3 5.3 L47 5.3 L25 33.3Z' fill='%23ef4444' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M53 7.8 L97 7.8 L75 35.8Z' fill='%23f59e0b' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M103 10.0 L147 10.0 L125 38.0Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M153 12.0 L197 12.0 L175 40.0Z' fill='%2322c55e' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M203 13.8 L247 13.8 L225 41.8Z' fill='%233b82f6' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M253 15.3 L297 15.3 L275 43.3Z' fill='%23a855f7' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M303 16.6 L347 16.6 L325 44.6Z' fill='%23ec4899' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M353 17.8 L397 17.8 L375 45.8Z' fill='%23ef4444' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M403 18.6 L447 18.6 L425 46.6Z' fill='%23f59e0b' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M453 19.3 L497 19.3 L475 47.3Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M503 19.8 L547 19.8 L525 47.8Z' fill='%2322c55e' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M553 20.0 L597 20.0 L575 48.0Z' fill='%233b82f6' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M603 20.0 L647 20.0 L625 48.0Z' fill='%23a855f7' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M653 19.8 L697 19.8 L675 47.8Z' fill='%23ec4899' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M703 19.3 L747 19.3 L725 47.3Z' fill='%23ef4444' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M753 18.6 L797 18.6 L775 46.6Z' fill='%23f59e0b' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M803 17.8 L847 17.8 L825 45.8Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M853 16.6 L897 16.6 L875 44.6Z' fill='%2322c55e' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M903 15.3 L947 15.3 L925 43.3Z' fill='%233b82f6' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M953 13.8 L997 13.8 L975 41.8Z' fill='%23a855f7' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M1003 12.0 L1047 12.0 L1025 40.0Z' fill='%23ec4899' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M1053 10.0 L1097 10.0 L1075 38.0Z' fill='%23ef4444' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M1103 7.8 L1147 7.8 L1125 35.8Z' fill='%23f59e0b' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M1153 5.3 L1197 5.3 L1175 33.3Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 11px / calc(100% - 40px) 22px no-repeat, linear-gradient(#fbbf24,#fbbf24) 7px 7px / 18px 3px no-repeat, linear-gradient(#fbbf24,#fbbf24) 7px 7px / 3px 18px no-repeat, linear-gradient(#fbbf24,#fbbf24) right 7px top 7px / 18px 3px no-repeat, linear-gradient(#fbbf24,#fbbf24) right 7px top 7px / 3px 18px no-repeat, linear-gradient(#fbbf24,#fbbf24) left 7px bottom 7px / 18px 3px no-repeat, linear-gradient(#fbbf24,#fbbf24) left 7px bottom 7px / 3px 18px no-repeat, linear-gradient(#fbbf24,#fbbf24) right 7px bottom 7px / 18px 3px no-repeat, linear-gradient(#fbbf24,#fbbf24) right 7px bottom 7px / 3px 18px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='.16'%3E%3Cpath d='M14 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3Cpath d='M226 18c-6-6-16-2-14 8 2 9 9 13 14 13s12-4 14-13c2-10-8-14-14-8zM226 18c0-4 2-7 5-8'/%3E%3Ctext x='96' y='30' font-family='Georgia' font-size='16' fill='%23fff' stroke='none'%3EA%2B%3C/text%3E%3Cpath d='M60 96c8-8 16 8 24 0s16 8 24 0'/%3E%3Cpath d='M170 92h30M185 77v30'/%3E%3Ccircle cx='240' cy='98' r='7'/%3E%3Cpath d='M126 78l10 18h-20z'/%3E%3Ctext x='20' y='104' font-family='Georgia' font-size='13' fill='%23fff' stroke='none'%3Eabc%3C/text%3E%3C/svg%3E") 0 0 / 260px 120px,
+                linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 22px 100%,
+                radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255,236,170,.12), transparent 70%), linear-gradient(170deg, #2f5e44 0%, #1f4630 100%) !important;
+            box-shadow: 0 0 0 3px #c98f55, 0 0 0 6px #8b4513, 0 0 0 7.5px #fbbf24, 0 0 0 9.5px #000, 0 6px 0 9px #000, inset 0 0 0 2px rgba(0,0,0,.45), inset 0 3px 10px rgba(0,0,0,.35) !important;
+            margin: 14px 10px 18px !important; }
+        html body #sec-deadline .fb-gates .fb-rooms::before { content: ''; position: absolute; inset: -9px; pointer-events: none; border-radius: 22px;
+            background: radial-gradient(circle, #fef3c7 0 1.5px, #f59e0b 2px 3.5px, #78350f 4px 4.8px, transparent 5.3px) 0 0 / 18px 18px no-repeat,
+                radial-gradient(circle, #fef3c7 0 1.5px, #f59e0b 2px 3.5px, #78350f 4px 4.8px, transparent 5.3px) 100% 0 / 18px 18px no-repeat,
+                radial-gradient(circle, #fef3c7 0 1.5px, #f59e0b 2px 3.5px, #78350f 4px 4.8px, transparent 5.3px) 0 100% / 18px 18px no-repeat,
+                radial-gradient(circle, #fef3c7 0 1.5px, #f59e0b 2px 3.5px, #78350f 4px 4.8px, transparent 5.3px) 100% 100% / 18px 18px no-repeat; }
+        html body #sec-deadline .fb-rooms-k { top: -16px !important; font-size: .8rem !important; padding: 4px 22px !important; z-index: 3; }
+        html body #sec-deadline .fb-gates .fb-rooms::after { bottom: -19px !important; z-index: 2; }
+        @media (max-width: 560px) {
+            html body #sec-deadline .fb-gates .fb-rooms { padding: 38px 9px 11px !important; margin: 14px 8px 18px !important;
+                background-size: calc(100% - 28px) 17px, 14px 3px, 3px 14px, 14px 3px, 3px 14px, 14px 3px, 3px 14px, 14px 3px, 3px 14px, 260px 120px, 100% 22px, 22px 100%, auto, auto !important; background-position: 50% 9px, 6px 6px, 6px 6px, right 6px top 6px, right 6px top 6px, left 6px bottom 6px, left 6px bottom 6px, right 6px bottom 6px, right 6px bottom 6px, 0 0, 0 0, 0 0, 50% 0, 0 0 !important; }
+            html body #sec-deadline .fb-rooms-k { font-size: .72rem !important; padding: 3px 16px !important; }
+        }
+        /* ★ (3 ธ.ค. รอบ 6) กรอบแผ่น ม.4/5/6 อลังการ: กรอบไม้เล็กคาดเส้นทอง + ขอบในสีประจำชั้น · มุมฉากสีชั้น 4 มุม · ลายทแยงสีชั้นจางๆ + แสงบน
+           · ป้ายชั้นเป็นริบบิ้นมีหางสองข้าง · หมุดเดิมย้ายมาปักกลางป้าย — ทั้งหมดนิ่ง */
+        html body #sec-deadline .fb-gates .fb-rooms { gap: 20px !important; padding-top: 62px !important; padding-bottom: 20px !important; }
+        html body #sec-deadline .fb-rooms .fb-rgrp { border: 0 !important; border-radius: 10px !important; padding: 22px 10px 12px !important;
+            background: linear-gradient(var(--gc),var(--gc)) left 6px top 6px / 14px 2.5px no-repeat, linear-gradient(var(--gc),var(--gc)) left 6px top 6px / 2.5px 14px no-repeat, linear-gradient(var(--gc),var(--gc)) right 6px top 6px / 14px 2.5px no-repeat, linear-gradient(var(--gc),var(--gc)) right 6px top 6px / 2.5px 14px no-repeat, linear-gradient(var(--gc),var(--gc)) left 6px bottom 6px / 14px 2.5px no-repeat, linear-gradient(var(--gc),var(--gc)) left 6px bottom 6px / 2.5px 14px no-repeat, linear-gradient(var(--gc),var(--gc)) right 6px bottom 6px / 14px 2.5px no-repeat, linear-gradient(var(--gc),var(--gc)) right 6px bottom 6px / 2.5px 14px no-repeat,
+                radial-gradient(ellipse 80% 55% at 50% 0%, var(--gt), transparent 75%),
+                repeating-linear-gradient(-45deg, rgba(255,255,255,.035) 0 7px, transparent 7px 14px),
+                linear-gradient(180deg, var(--gt), rgba(255,255,255,.04)) !important;
+            box-shadow: inset 0 0 0 2px var(--gc), inset 0 0 0 4px rgba(0,0,0,.55), inset 0 0 14px var(--gt),
+                0 0 0 2px #c98f55, 0 0 0 4px #8b4513, 0 0 0 5.5px #fbbf24, 0 0 0 7.5px #000, 0 5px 0 7px #000 !important; }
+        html body #sec-deadline .fb-rooms .fb-rgrp::before { display: none !important; }
+        html body #sec-deadline .fb-rooms .fb-rgrp-h { top: -15px !important; z-index: 3; padding: 2px 16px !important; border-radius: 4px !important; font-size: .76rem !important; transform: translateX(-50%) !important; }
+        html body #sec-deadline .fb-rooms .fb-rgrp-h::before, html body #sec-deadline .fb-rooms .fb-rgrp-h::after { content: ''; position: absolute; top: 5px; width: 12px; height: 15px; z-index: -1; background: var(--g2); border: 2px solid #000; }
+        html body #sec-deadline .fb-rooms .fb-rgrp-h::before { left: -9px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); border-right: 0; }
+        html body #sec-deadline .fb-rooms .fb-rgrp-h::after { right: -9px; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); border-left: 0; }
+        html body #sec-deadline .fb-rooms .fb-rgrp::after { top: -22px !important; right: auto !important; left: 50% !important; margin-left: -6px; width: 12px !important; height: 12px !important; z-index: 4; }
+        @media (max-width: 560px) {
+            html body #sec-deadline .fb-gates .fb-rooms { gap: 16px !important; padding-top: 44px !important; padding-bottom: 14px !important; }
+            html body #sec-deadline .fb-rooms .fb-rgrp { padding: 10px 10px 9px 8px !important; background: linear-gradient(var(--gc),var(--gc)) left 5px top 5px / 10px 2.5px no-repeat, linear-gradient(var(--gc),var(--gc)) left 5px top 5px / 2.5px 10px no-repeat, linear-gradient(var(--gc),var(--gc)) right 5px top 5px / 10px 2.5px no-repeat, linear-gradient(var(--gc),var(--gc)) right 5px top 5px / 2.5px 10px no-repeat, linear-gradient(var(--gc),var(--gc)) left 5px bottom 5px / 10px 2.5px no-repeat, linear-gradient(var(--gc),var(--gc)) left 5px bottom 5px / 2.5px 10px no-repeat, linear-gradient(var(--gc),var(--gc)) right 5px bottom 5px / 10px 2.5px no-repeat, linear-gradient(var(--gc),var(--gc)) right 5px bottom 5px / 2.5px 10px no-repeat, radial-gradient(ellipse 60% 90% at 0% 50%, var(--gt), transparent 75%),
+                repeating-linear-gradient(-45deg, rgba(255,255,255,.035) 0 7px, transparent 7px 14px), linear-gradient(90deg, var(--gt), rgba(255,255,255,.04)) !important; }
+            html body #sec-deadline .fb-rooms .fb-rgrp-h { top: auto !important; transform: rotate(-3deg) !important; padding: 2px 9px !important; font-size: .68rem !important; margin-left: 4px; }
+            html body #sec-deadline .fb-rooms .fb-rgrp-h::before, html body #sec-deadline .fb-rooms .fb-rgrp-h::after { display: none; }
+            html body #sec-deadline .fb-rooms .fb-rgrp::after { top: -7px !important; left: auto !important; right: 12px !important; margin-left: 0; width: 11px !important; height: 11px !important; }
+        }
+        /* ★ (3 ธ.ค. รอบ 7) แผ่น ม.4/5/6 เลิกกรอบไม้ (ครูว่าทึบ) → ขอบสีประจำชั้นเส้นเดียว + เรืองแสงสีชั้นนุ่มๆ · พื้นโปร่งอมสีชั้น เห็นกระดานด้านหลัง (มุมฉาก/ริบบิ้น/หมุดคงไว้) */
+        html body #sec-deadline .fb-rooms .fb-rgrp { box-shadow: 0 0 0 2.5px var(--gc), 0 0 0 4.5px rgba(0,0,0,.85), 0 4px 0 4px rgba(0,0,0,.85), 0 0 18px var(--gt), inset 0 1px 0 rgba(255,255,255,.18) !important; }
+        html body #sec-deadline .fb-rooms .fb-rgrp { background-color: transparent !important; }
+        html body #sec-deadline .fb-gates .fb-rooms { gap: 16px !important; }
+        /* ★ (3 ธ.ค. รอบ 8) ของตกแต่งมุมรายห้อง: เครื่องบินกระดาษ (ธีม DEPARTURES) บินเฉียดมุมขวาบน · แปรงลบกระดานวางบนรางชอล์ก · แอปเปิลบนป้ายไม้
+           · ดาวชอล์กกะพริบ 3 ดวงเล็ก (opacity อย่างเดียว) — ชิ้นเล็กทั้งหมด pointer-events:none */
+        html body #sec-deadline .fb-rooms .fb-rd { position: absolute; pointer-events: none; font-style: normal; z-index: 3; }
+        html body #sec-deadline .fb-rd-plane { top: -15px; right: 26px; width: 74px; height: 32px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 40'%3E%3Cpath d='M2 34 Q26 30 40 20' fill='none' stroke='%23fff' stroke-width='2' stroke-dasharray='4 4' stroke-linecap='round' opacity='.85'/%3E%3Cpath d='M44 22 L88 4 L66 36 L58 26Z' fill='%23fff' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M58 26 L88 4 L54 30Z' fill='%23bae6fd' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M44 22 L58 26 L88 4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(-6deg); }
+        html body #sec-deadline .fb-rd-eraser { bottom: -17px; left: 50%; width: 38px; height: 13px; margin-left: -19px; z-index: 4 !important; border: 2px solid #000; border-radius: 3px;
+            background: linear-gradient(180deg, #60a5fa 0 55%, #1e3a8a 55% 62%, #e5e7eb 62% 100%); box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255,255,255,.5); transform: rotate(-4deg); }
+        html body #sec-deadline .fb-rd-tw { color: #fef08a; font-size: 13px; line-height: 1; text-shadow: 0 0 6px rgba(254,240,138,.8); animation: fbTw 2.4s ease-in-out infinite; }
+        html body #sec-deadline .fb-rd-tw.t1 { top: 36px; left: 12px; }
+        html body #sec-deadline .fb-rd-tw.t2 { top: 38px; right: 14px; font-size: 11px; animation-delay: -1.2s; }
+        html body #sec-deadline .fb-rd-tw.t3 { bottom: 8px; left: 10px; font-size: 12px; color: #fbcfe8; animation-delay: -.6s; }
+        @keyframes fbTw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+        html body #sec-deadline .fb-rooms-k::after { content: '🍎'; position: absolute; top: -13px; right: -8px; font-size: 16px; line-height: 1; transform: rotate(14deg); filter: none; }
+        html body #sec-deadline .fb-rooms-k::before { content: '✏️'; position: absolute; bottom: -9px; left: -14px; font-size: 15px; line-height: 1; transform: rotate(-20deg); }
+        html.lite body #sec-deadline .fb-rd-tw { animation: none; opacity: .7; }
+        @media (prefers-reduced-motion: reduce) { html body #sec-deadline .fb-rd-tw { animation: none; opacity: .7; } }
+        @media (max-width: 560px) { html body #sec-deadline .fb-rd-plane { width: 58px; height: 26px; top: -16px; right: 16px; } html body #sec-deadline .fb-rd-tw.t1, html body #sec-deadline .fb-rd-tw.t2 { top: 30px; } }
+        /* ★ (3 ธ.ค. รอบ 9) ของตกแต่งเพิ่ม 10 ชิ้น วางสมดุลซ้าย-ขวา: นาฬิกาแขวน (ซ้าย) ↔ ปฏิทินวันนี้ (ขวา) · กองหนังสือ (ล่างซ้าย) ↔ ลูกโลก (ล่างขวา)
+           · สติกเกอร์ประจำชั้น ⭐ ม.4 / 🌱 ม.5 / 🚀 ม.6 · ชอล์ก "You can do it!" กลางล่าง · ดาวกะพริบเพิ่ม 2 ดวง · หมวกบัณฑิตแทนแอปเปิลบนป้าย — นิ่งทั้งหมด ยกเว้นดาว */
+        html body #sec-deadline .fb-rd-clock { left: -15px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; border: 2.5px solid #000;
+            background: radial-gradient(circle, #1f2937 0 2px, transparent 2.5px), conic-gradient(from 0deg, #000 0 2deg, transparent 2deg 88deg, #000 88deg 92deg, transparent 92deg 178deg, #000 178deg 182deg, transparent 182deg 268deg, #000 268deg 272deg, transparent 272deg 358deg, #000 358deg) center / 22px 22px no-repeat,
+                radial-gradient(circle, #fff 0 60%, #fde68a 61%); box-shadow: 0 0 0 2.5px #ef4444, 0 3px 0 2px #000; }
+        html body #sec-deadline .fb-rd-clock::before, html body #sec-deadline .fb-rd-clock::after { content: ''; position: absolute; left: 50%; bottom: 50%; width: 2px; margin-left: -1px; background: #111; border-radius: 2px; transform-origin: 50% 100%; }
+        html body #sec-deadline .fb-rd-clock::before { height: 7px; transform: rotate(-60deg); } html body #sec-deadline .fb-rd-clock::after { height: 10px; background: #ef4444; transform: rotate(20deg); }
+        html body #sec-deadline .fb-rd-cal { right: -14px; top: 50%; width: 30px; margin-top: -17px; padding-bottom: 2px; border: 2px solid #000; border-radius: 5px; background: #fff; color: #111; font-weight: 900; font-size: 13px; line-height: 1.05;
+            text-align: center; box-shadow: 0 3px 0 #000; transform: rotate(6deg); overflow: hidden; }
+        html body #sec-deadline .fb-rd-cal small { display: block; background: #ef4444; color: #fff; font-size: 8px; line-height: 11px; border-bottom: 1.5px solid #000; margin-bottom: 1px; }
+        html body #sec-deadline .fb-rd-emo { font-size: 20px; line-height: 1; filter: none; }
+        html body #sec-deadline .fb-rd-books { left: -12px; bottom: -12px; transform: rotate(-8deg); }
+        html body #sec-deadline .fb-rd-globe { right: -12px; bottom: -12px; transform: rotate(8deg); }
+        html body #sec-deadline .fb-rd-chalk { left: 0; right: 0; bottom: 3px; text-align: center; font-family: inherit; font-style: italic; font-size: 10px; font-weight: 800; letter-spacing: .06em; color: rgba(255,255,255,.55); z-index: 1 !important; }
+        html body #sec-deadline .fb-rd-tw.t4 { top: 50%; left: 6px; font-size: 10px; color: #a5f3fc; animation-delay: -1.8s; margin-top: 22px; }
+        html body #sec-deadline .fb-rd-tw.t5 { bottom: 8px; right: 12px; font-size: 12px; animation-delay: -.3s; }
+        html body #sec-deadline .fb-rooms .fb-rstk { position: absolute; right: 8px; bottom: -10px; z-index: 3; font-style: normal; font-size: 15px; line-height: 1; transform: rotate(10deg); pointer-events: none; }
+        html body #sec-deadline .fb-rooms-k::after { content: '🎓' !important; top: -14px !important; right: -10px !important; }
+        html body #sec-deadline .fb-rooms .fb-rgrp-b { position: relative; z-index: 2; }
+        @media (max-width: 560px) {
+            html body #sec-deadline .fb-rd-clock { width: 24px; height: 24px; margin-top: -12px; left: -12px; background-size: auto, 17px 17px, auto; }
+            html body #sec-deadline .fb-rd-clock::before { height: 5px; } html body #sec-deadline .fb-rd-clock::after { height: 8px; }
+            html body #sec-deadline .fb-rd-cal { width: 25px; right: -11px; font-size: 11px; }
+            html body #sec-deadline .fb-rd-emo { font-size: 17px; }
+            html body #sec-deadline .fb-rd-chalk { bottom: 1px; font-size: 9px; }
+            html body #sec-deadline .fb-rd-tw.t4 { display: none; }
+            html body #sec-deadline .fb-rooms .fb-rstk { bottom: -9px; right: 30px; font-size: 13px; }
+        }
 </style>
     <!-- ★ Tailwind CSS สำเร็จรูป (3.4.19) แทนตัวคอมไพล์สดแบบ CDN: ไม่ต้องคอมไพล์ในเบราว์เซอร์ทุกครั้งที่เปิดเว็บ/เปิดป๊อปอัป
          และไม่พึ่งเซิร์ฟเวอร์ภายนอก (เดิมถ้า cdn.tailwindcss.com ล่ม ทั้งหน้าจะไม่มีสไตล์)
@@ -12350,16 +12539,36 @@
             fbData_.forEach(function (d) { (fbRoomSet_(d) || []).forEach(function (r) { if (rooms.indexOf(r) === -1) rooms.push(r); }); });
             rooms.sort(function (a, b) { var x = a.split('/'), y = b.split('/'); return (x[0] - y[0]) || (x[1] - y[1]); });
             if (rooms.length) {
-                h += '<div class="fb-rooms" role="group" aria-label="เลือกดูกำหนดส่งรายห้อง"><span class="fb-rooms-k" aria-hidden="true">🏫 รายห้อง</span>';
-                rooms.forEach(function (r) {
-                    var n = fbData_.filter(function (d) { return fbHasLevel_(d, 'r' + r); }).length;
-                    h += '<button type="button" class="fb-gate fb-rgate g' + r.charAt(0) + '" data-lv="r' + r + '" aria-pressed="' + (fbLevel_ === 'r' + r) + '" aria-label="ห้อง ม.' + r + ' ' + n + ' งาน">' + r + ' <b>' + n + '</b></button>';
+                // ★ (3 ธ.ค.) จัดเป็นกลุ่มตามชั้น: ม.4 | ม.5 | ม.6 วางเท่ากันเป็นคอลัมน์ ดูสมดุล (ชั้นไหนไม่มีห้องที่มีงาน = ไม่โชว์)
+                var ico = { '4': '🔥', '5': '🍀', '6': '💎' }, grp = {};
+                rooms.forEach(function (r) { (grp[r.charAt(0)] = grp[r.charAt(0)] || []).push(r); });
+                var gs = ['4', '5', '6'].filter(function (g) { return grp[g]; });
+                h += '<div class="fb-rooms" role="group" aria-label="เลือกดูกำหนดส่งรายห้อง" style="--gn:' + gs.length + '">' +
+                     '<span class="fb-rooms-k" aria-hidden="true"><i>🏫</i> เลือกดูรายห้อง <small>แตะห้องของตัวเอง</small></span>' +
+                     '<i class="fb-rd fb-rd-plane" aria-hidden="true"></i><i class="fb-rd fb-rd-eraser" aria-hidden="true"></i><i class="fb-rd fb-rd-tw t1" aria-hidden="true">✦</i><i class="fb-rd fb-rd-tw t2" aria-hidden="true">✦</i><i class="fb-rd fb-rd-tw t3" aria-hidden="true">✧</i>' +
+                     '<i class="fb-rd fb-rd-clock" aria-hidden="true"></i>' +
+                     '<i class="fb-rd fb-rd-cal" aria-hidden="true"><small>' + new Date().toLocaleDateString('th-TH', { month: 'short' }) + '</small>' + new Date().getDate() + '</i>' +
+                     '<i class="fb-rd fb-rd-emo fb-rd-books" aria-hidden="true">📚</i><i class="fb-rd fb-rd-emo fb-rd-globe" aria-hidden="true">🌏</i>' +
+                     '<i class="fb-rd fb-rd-chalk" aria-hidden="true">♡ You can do it! ♡</i><i class="fb-rd fb-rd-tw t4" aria-hidden="true">✦</i><i class="fb-rd fb-rd-tw t5" aria-hidden="true">✧</i>';
+                gs.forEach(function (g) {
+                    h += '<div class="fb-rgrp g' + g + '"><span class="fb-rgrp-h" aria-hidden="true">' + ico[g] + ' ม.' + g + '</span><i class="fb-rstk" aria-hidden="true">' + ({ '4': '⭐', '5': '🌱', '6': '🚀' })[g] + '</i><div class="fb-rgrp-b">';
+                    grp[g].forEach(function (r) {
+                        var n = fbData_.filter(function (d) { return fbHasLevel_(d, 'r' + r); }).length;
+                        h += '<button type="button" class="fb-gate fb-rgate g' + g + '" data-lv="r' + r + '" aria-pressed="' + (fbLevel_ === 'r' + r) + '" aria-label="ห้อง ม.' + r + ' ' + n + ' งาน"><span class="fb-rn">' + r + '</span><b>' + n + '</b></button>';
+                    });
+                    h += '</div></div>';
                 });
                 h += '</div>';
             }
             box.innerHTML = h;
             box.hidden = false;
         }
+        // ★ (3 ธ.ค.) แตะป้าย "เกินกำหนด" ด้านบน → เลื่อนกระดานลงไปที่งานเลยกำหนดทันที
+        document.addEventListener('click', function (e) {
+            var c = e.target.closest && e.target.closest('[data-fb-jump="over"]'); if (!c) return;
+            var b = document.getElementById('deadlineBoard'), t = b && b.querySelector('.fb-sep-over'); if (!t) return;
+            b.scrollTo({ top: Math.max(0, t.offsetTop - b.offsetTop - 8), behavior: 'smooth' });
+        });
         window.fbSetLevel = function (lv) {
             fbLevel_ = (lv === '4' || lv === '5' || lv === '6' || /^r[456]\/\d{1,2}$/.test(lv || '')) ? lv : 'all';
             document.querySelectorAll('#fbGates .fb-gate').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lv') === fbLevel_)); });
@@ -12493,7 +12702,7 @@
                     overHeadDone = true;
                     // ไม่มีงานที่ยังไม่เลยกำหนดเลย → บอกให้ชัดก่อนว่าตอนนี้ไม่มีงานใหม่ แล้วค่อยตามด้วยรายการที่ต้องตามส่ง
                     if (!heroDone) rowsHtml += '<div class="fb-msg good slim"><b>✅ ตอนนี้ไม่มีงานใหม่</b><span>ตามส่งงานที่เลยกำหนดด้านล่างให้ครบนะ</span></div>';
-                    rowsHtml += '<div class="fb-sep" role="presentation"><span>⛔ DELAYED · เลยกำหนดแล้ว ' + overTotal + ' งาน</span></div>';
+                    rowsHtml += '<div class="fb-sep fb-sep-over" role="presentation"><span><i class="fb-sir" aria-hidden="true"></i>⛔ เลยกำหนดแล้ว ' + overTotal + ' งาน · รีบตามส่งด่วน!</span></div>';
                 }
                 if (!heroDone && tier !== 'u-over') {
                     heroDone = true;
@@ -12524,6 +12733,7 @@
                         '<p class="fb-kv-r"><span class="fb-k">⏰ หมดเขต</span><b class="fb-due">' + displayDate + '</b></p></div>' +
                         '<p class="fb-rmeta">' + status + '</p></div>' +
                     dTile((big.length >= 3 && isNaN(+big)) || big.length >= 4 ? ' long' : '') +
+                    (tier === 'u-over' ? '<span class="fb-stamp" aria-hidden="true">เลยกำหนด<small>LATE ' + Math.abs(days) + ' วัน</small></span>' : '') +
                 '</div>';
                 k++;
             });
@@ -12532,7 +12742,7 @@
             let sumHtml = '';
             if (todayN > 0)   sumHtml += '<span class="sum-chip s-today"><span class="sum-dot"></span>ส่งวันนี้ ' + todayN + '</span>';
             if (soonN > 0)    sumHtml += '<span class="sum-chip s-soon"><span class="sum-dot"></span>ใกล้ถึง ' + soonN + '</span>';
-            if (overdueN > 0) sumHtml += '<span class="sum-chip s-over"><span class="sum-dot"></span>เกินกำหนด ' + overdueN + '</span>';
+            if (overdueN > 0) sumHtml += '<button type="button" class="sum-chip s-over" data-fb-jump="over" title="แตะเพื่อเลื่อนไปดูงานที่เลยกำหนด"><span class="sum-dot"></span>⛔ เกินกำหนด ' + overdueN + ' ↓</button>';
 
             // ท้ายกระดาน: บอกชัดๆ ว่าหมดรายการแล้ว (จอคอมงานน้อยจะไม่เหลือที่ดำโล่งเฉยๆ)
             rowsHtml += '<p class="fb-end" role="presentation">✈ END OF DEPARTURES · หมดรายการ ' + list.length + ' งาน</p>';
