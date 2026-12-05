@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>I AM OAT</title>
     <script>/* (14 พ.ย.) โหมดลื่น: ใส่ก่อนวาดหน้า กันแอนิเมชันเล่นแวบแรก */try{if(localStorage.getItem('oatFx')==='off')document.documentElement.classList.add('lite')}catch(e){}</script>
+    <script>/* (5 ธ.ค.) ธีมเทศกาลอัตโนมัติ 1 ธ.ค.–10 ม.ค. → html.xmas (ทดสอบได้ด้วย ?xmas=1 หรือ ?xmas=0) */try{(function(){var d=new Date(),m=d.getMonth(),q=/[?&]xmas=([01])/.exec(location.search),on=q?q[1]==='1':(m===11||(m===0&&d.getDate()<=10));if(on)document.documentElement.classList.add('xmas');})();}catch(e){}</script>
     <link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/rwtMK5zs/5884a6e1-a4e2-4ce7-bf96-9270c6a64cb4.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://i.postimg.cc/rwtMK5zs/5884a6e1-a4e2-4ce7-bf96-9270c6a64cb4.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/rwtMK5zs/5884a6e1-a4e2-4ce7-bf96-9270c6a64cb4.png">
@@ -10166,6 +10167,241 @@
             html body .hero-card.ai-hero .ai-st i { width: 28px; height: 28px; font-size: .92rem; } html body .hero-card.ai-hero .ai-xp { width: 80%; height: 9px !important; } }
         /* การ์ดสูงขึ้น 4px (แถบหัว) → ดึงขอบล่างกลับ 4px ให้ความสูงการ์ด HERO เท่าเดิมเป๊ะ (กันเลย์เอาต์ขยับไปทับของที่ขยับอยู่ → เครื่องต้องแยกชั้นภาพเพิ่ม) */
         html body .hero-card.ai-hero .ai-stats { margin-bottom: -4px; }
+        /* ════════ (5 ธ.ค.) ชุดเพิ่ม 5 อย่าง ════════
+           1) TEACHER TOOLS: ปากกาแดง · ตรายาง CHECKED · โพสต์อิทอย่าลืม (ทับวงกาแฟ ถูกคลิปหนีบ) · วันที่หัวกระดาษ · แท็บแฟ้มบนการ์ด
+           2) ธีมเทศกาล (html.xmas 1 ธ.ค.–10 ม.ค.): ไฟประดับ · หมวกซานต้า · ป้ายแขวนบน HERO · คำอวยพรชอล์กท้ายเว็บ
+           3) ตัวเลขงานด่วนบนปุ่ม DEADLINE   4) คำคมประจำวัน   5) หน้าเปิดชอล์กเขียน Hello!
+           ทั้งหมดเป็นภาพนิ่ง ยกเว้นไฟกะพริบ 1 ชั้น (ปิดในโหมดลื่น/ลดการเคลื่อนไหว) และแอนิเมชันเล่นครั้งเดียว */
+        /* 1) TEACHER TOOLS */
+        .tn-date { position: absolute; z-index: 2; top: 24px; right: 236px; color: #475569; font-weight: 700; font-size: .8rem; letter-spacing: .02em; pointer-events: none; }
+        .tn-date u { display: inline-block; min-width: 86px; padding: 0 6px; color: #1d4ed8; font-weight: 800; text-align: center; text-decoration: none; border-bottom: 2px dotted #64748b; transform: rotate(-2deg); }
+        .tn-post { position: absolute; z-index: 2; top: 30px; right: 40px; width: 150px; padding: 20px 10px 10px 30px; display: flex; flex-direction: column; gap: 3px; pointer-events: none;
+            background: linear-gradient(180deg, rgba(0,0,0,.05) 0 8px, rgba(0,0,0,0) 8px), #fef08a; border: 2px solid #000; border-radius: 2px 2px 14px 2px; box-shadow: 3px 4px 0 0 rgba(0,0,0,.75); transform: rotate(4deg); }
+        .tn-post b { margin-left: -18px; color: #b91c1c; font-size: .82rem; font-weight: 900; }
+        .tn-post i { position: relative; font-style: normal; font-size: .74rem; font-weight: 800; color: #1f2937; line-height: 1.4; }
+        .tn-post i::before { content: ''; position: absolute; left: -17px; top: 3px; width: 11px; height: 11px; border: 2px solid #1f2937; border-radius: 3px; background: #fff; }
+        .tn-post i.ok { color: #64748b; text-decoration: line-through 2px rgba(220,38,38,.7); }
+        .tn-post i.ok::after { content: '✓'; position: absolute; left: -16px; top: -5px; font-size: 1.05rem; font-weight: 900; color: #dc2626; }
+        #sec-teacher .tn-clip { z-index: 4; }
+        #sec-teacher .tn-doodle.d3 { display: none; }
+        .tn-stamp { display: inline-grid; place-items: center; margin-left: 4px; padding: 5px 12px 4px; color: #dc2626; font-size: .36em; font-weight: 900; letter-spacing: .16em; line-height: 1;
+            border: 3px solid #dc2626; border-radius: 6px; box-shadow: inset 0 0 0 2px #fffdf4, inset 0 0 0 3.5px #dc2626; transform: rotate(-9deg); opacity: .9; text-shadow: none; }
+        .tn-stamp small { margin-top: 3px; font-size: .55em; letter-spacing: .12em; }
+        .tn-pen { position: absolute; z-index: 3; right: 64px; bottom: -13px; width: 176px; height: 15px; pointer-events: none; transform: rotate(-7deg);
+            background: linear-gradient(180deg, #fca5a5 0 18%, #ef4444 18% 58%, #b91c1c 58%); border: 2px solid #000; border-radius: 3px 8px 8px 3px; box-shadow: 2px 3px 0 0 rgba(0,0,0,.5); }
+        .tn-pen::before { content: ''; position: absolute; left: -24px; top: -2px; width: 24px; height: 15px; background: linear-gradient(90deg, #111 0 22%, #cbd5e1 22% 60%, #94a3b8 60%);
+            clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+        .tn-pen::after { content: ''; position: absolute; right: 18px; top: -6px; width: 56px; height: 6px; background: #991b1b; border: 2px solid #000; border-radius: 3px; }
+        .tn-tab { position: absolute; top: -17px; left: 8px; padding: 2px 9px 3px; color: #1f2937; font-style: normal; font-size: .6rem; font-weight: 900; letter-spacing: .03em; line-height: 1.3;
+            background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.45)), var(--nc); border: 2.5px solid #000; border-bottom: 0; border-radius: 8px 8px 0 0; pointer-events: none; }
+        .tn-note.is-open .tn-tab { background: #bbf7d0; }
+        @media (max-width: 1279px) { .tn-post { right: 26px; width: 136px; padding-left: 28px; } .tn-date { right: 206px; } }
+        @media (max-width: 1099px) { .tn-post, .tn-date { display: none; } .tn-stamp { font-size: .32em; padding: 4px 9px 3px; } .tn-tab { font-size: .54rem; padding: 2px 6px 3px; } .tn-pen { width: 140px; right: 40px; } }
+
+        /* 3) แถบเมนู: ตัวเลขงานด่วนบนปุ่ม DEADLINE */
+        html body nav.top-nav .nav-pill .nav-link .nv-cnt { position: absolute; z-index: 3; left: -10px; top: -11px; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px;
+            color: #fff; font-style: normal; font-size: .74rem; font-weight: 900; line-height: 1; background: #ef4444; border: 2px solid #000; border-radius: 999px; box-shadow: 0 2px 0 #000; transform: rotate(-8deg); }
+        html body nav.top-nav .nav-pill .nav-link .nv-cnt[hidden] { display: none !important; }
+        html body nav.top-nav .nav-pill .nav-link .nv-cnt.nv-pop { animation: nvPop .55s cubic-bezier(.3,1.7,.5,1) 1 backwards; }
+        @keyframes nvPop { from { transform: rotate(-30deg) scale(0); } }
+
+        /* 4) คำคมประจำวัน (ชอล์กบนกระดานท้ายเว็บ) */
+        .ft-quote { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2px; width: fit-content; min-width: min(100%, 300px); max-width: 560px; margin: 16px 0 0; padding: 8px 14px 9px; border: 2px dashed rgba(255,255,255,.5); border-radius: 14px; transform: rotate(-.8deg); }
+        .ft-q-tag { color: #fde68a; font-size: .66rem; font-weight: 800; letter-spacing: .1em; }
+        .ft-q-en { color: #fff; font-size: 1.12rem; font-weight: 800; line-height: 1.3; text-shadow: 0 0 1px rgba(255,255,255,.6); }
+        .ft-q-th { color: #bbf7d0; font-size: .8rem; font-weight: 600; }
+        @media (max-width: 767px) { .ft-quote { margin-top: 12px; } .ft-q-en { font-size: 1rem; } }
+
+        /* 2) ธีมเทศกาล — ซ่อนไว้ทั้งหมด เปิดเฉพาะ html.xmas */
+        .xm-lights, .xm-sign, .xm-chalk { display: none; }
+        html.xmas .xm-lights { display: block; position: absolute; z-index: 2; left: 2%; right: 2%; top: -1px; height: 28px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 28'%3E%3Cpath d='M0 3 Q32 17 64 3 T128 3' fill='none' stroke='%231f2937' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='15.75' r='8' fill='%23ef4444' fill-opacity='.22'/%3E%3Crect x='13.8' y='6.75' width='4.4' height='4' rx='1' fill='%2314532d' stroke='%23000' stroke-width='.8'/%3E%3Cellipse cx='16' cy='15.85' rx='3.4' ry='5' fill='%23ef4444' stroke='%23000' stroke-width='.9'/%3E%3Cellipse cx='14.9' cy='14.05' rx='.9' ry='1.6' fill='%23fff' fill-opacity='.8'/%3E%3Ccircle cx='48' cy='15.75' r='8' fill='%23facc15' fill-opacity='.22'/%3E%3Crect x='45.8' y='6.75' width='4.4' height='4' rx='1' fill='%2314532d' stroke='%23000' stroke-width='.8'/%3E%3Cellipse cx='48' cy='15.85' rx='3.4' ry='5' fill='%23facc15' stroke='%23000' stroke-width='.9'/%3E%3Cellipse cx='46.9' cy='14.05' rx='.9' ry='1.6' fill='%23fff' fill-opacity='.8'/%3E%3Ccircle cx='80' cy='15.75' r='8' fill='%2322c55e' fill-opacity='.22'/%3E%3Crect x='77.8' y='6.75' width='4.4' height='4' rx='1' fill='%2314532d' stroke='%23000' stroke-width='.8'/%3E%3Cellipse cx='80' cy='15.85' rx='3.4' ry='5' fill='%2322c55e' stroke='%23000' stroke-width='.9'/%3E%3Cellipse cx='78.9' cy='14.05' rx='.9' ry='1.6' fill='%23fff' fill-opacity='.8'/%3E%3Ccircle cx='112' cy='15.75' r='8' fill='%233b82f6' fill-opacity='.22'/%3E%3Crect x='109.8' y='6.75' width='4.4' height='4' rx='1' fill='%2314532d' stroke='%23000' stroke-width='.8'/%3E%3Cellipse cx='112' cy='15.85' rx='3.4' ry='5' fill='%233b82f6' stroke='%23000' stroke-width='.9'/%3E%3Cellipse cx='110.9' cy='14.05' rx='.9' ry='1.6' fill='%23fff' fill-opacity='.8'/%3E%3C/svg%3E") 0 0 / 128px 28px repeat-x; }
+        html.xmas .xm-lights.xm-tw { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 28'%3E%3Ccircle cx='16' cy='15.75' r='9.5' fill='%23ef4444' fill-opacity='.55'/%3E%3Cellipse cx='16' cy='15.85' rx='2.6' ry='4' fill='%23fff' fill-opacity='.75'/%3E%3Ccircle cx='80' cy='15.75' r='9.5' fill='%2322c55e' fill-opacity='.55'/%3E%3Cellipse cx='80' cy='15.85' rx='2.6' ry='4' fill='%23fff' fill-opacity='.75'/%3E%3C/svg%3E"); opacity: 0; animation: xmTw 1.6s ease-in-out infinite alternate; }
+        html.xmas .ft-slate .xm-lights { left: 14px; right: 14px; top: 0; }
+        @keyframes xmTw { to { opacity: 1; } }
+        html.xmas #sec-links .bb-word b:first-child { position: relative; }
+        html.xmas #sec-links .bb-word b:first-child::before { content: ''; position: absolute; left: 34%; top: -.5em; width: .95em; height: .76em; pointer-events: none; transform: rotate(16deg);
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M6 24 C10 12 20 4 32 6 C30 12 31 18 33 24 Z' fill='%23ef4444' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M12 18 C16 12 22 9 28 9' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='3' y='21.5' width='32' height='8.5' rx='4.2' fill='%23fff' stroke='%23000' stroke-width='1.8'/%3E%3Ccircle cx='33' cy='7' r='4.6' fill='%23fff' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+        html.xmas .xm-chalk { display: block; position: relative; z-index: 2; margin: 0 0 10px; color: #fff; font-size: 1.05rem; font-weight: 900; letter-spacing: .02em; transform: rotate(-1.5deg); }
+        html.xmas .xm-chalk .xm-c1 { color: #fca5a5; } html.xmas .xm-chalk .xm-c2 { color: #bbf7d0; } html.xmas .xm-chalk u { text-decoration: none; color: #fde047; }
+        @media (min-width: 1024px) {
+            html.xmas .xm-sign { display: inline-flex; flex-direction: column; align-items: center; position: relative; margin-left: auto; padding: 6px 14px 6px; color: #fff7ed; line-height: 1.15; text-align: center;
+                background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 9px, rgba(0,0,0,.1) 9px 10px), linear-gradient(180deg, #b45309, #7c2d12); border: 2.5px solid #000; border-radius: 8px;
+                box-shadow: inset 0 0 0 2px rgba(255,255,255,.18), 3px 4px 0 0 #000; transform: rotate(3deg); }
+            html.xmas .xm-sign::before { content: '🎄'; position: absolute; left: -16px; top: -12px; font-size: 22px; transform: rotate(-12deg); }
+            html.xmas .xm-sign::after { content: '🎁'; position: absolute; right: -12px; bottom: -10px; font-size: 18px; transform: rotate(10deg); }
+            html.xmas .xm-sign b { display: block; white-space: nowrap; font-weight: 900; }
+            html.xmas .xm-sign .xm-l1 { font-size: .78rem; letter-spacing: .1em; color: #fde047; }
+            html.xmas .xm-sign .xm-l2 { font-size: .62rem; letter-spacing: .06em; }
+            html.xmas .xm-sign u { text-decoration: none; color: #86efac; }
+        }
+        html.lite body .xm-lights.xm-tw { display: none !important; }
+        @media (prefers-reduced-motion: reduce) { html.xmas .xm-lights.xm-tw { display: none; } }
+
+        /* 5) หน้าเปิดเว็บ "อลังการ" — ตู้กระดานดำ 2 บาน (เปิดออกตอนจบ) · ธงราว · ชอล์กเขียน Hello! มีแท่งชอล์กวิ่งตาม · ฝุ่นชอล์ก · ดาวเด้ง · ป้ายชื่อไม้
+           ทุกชิ้นเล่นครั้งเดียว ใช้แค่ transform/opacity/clip-path · หน้าเว็บด้านล่างกดได้ตลอด · ช่วงเทศกาลมีหมวกซานต้าบนตัว H + หิมะ */
+        .ci { display: none; }
+        .ci.ci-go { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
+        .ci-door { position: absolute; z-index: 0; top: 0; bottom: 0; width: 50.2%; font-style: normal;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 320'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.11' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M318 40 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z'/%3E%3Ccircle cx='372' cy='228' r='26'/%3E%3Cpath d='M362 222 v4 M382 222 v4 M360 236 q12 12 24 0'/%3E%3Cpath d='M190 176 C 220 150, 250 190, 286 150 M272 146 l15 3 -4 14'/%3E%3Cpath d='M40 270 q14 -20 28 0 t28 0 t28 0'/%3E%3Cpath d='M150 40 h40 M150 52 h28'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.09' font-family='Arial Black,Arial,sans-serif' font-weight='900'%3E%3Ctext x='36' y='92' font-size='54'%3EABC%3C/text%3E%3Ctext x='120' y='262' font-size='46'%3EA%2B%3C/text%3E%3Ctext x='232' y='306' font-size='30'%3EHi%21%3C/text%3E%3Ctext x='300' y='128' font-size='22'%3Ecat %C2%B7 dog%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 440px 320px, radial-gradient(ellipse at 100% 40%, rgba(255,255,255,.08), rgba(255,255,255,0) 70%), #234a35; }
+        .ci-door.l { left: 0; box-shadow: inset 14px 0 0 #8b5a2b, inset 0 14px 0 #8b5a2b, inset 0 -14px 0 #8b5a2b, inset 17px 0 0 #000, inset 0 17px 0 #000, inset 0 -17px 0 #000, inset -3px 0 0 rgba(0,0,0,.55), inset 0 0 80px rgba(0,0,0,.35);
+            animation: ciDoorL .7s cubic-bezier(.7,0,.25,1) 2.5s forwards; }
+        .ci-door.r { right: 0; background-position: -220px 0, 0 0, 0 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 320'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.11' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M318 40 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z'/%3E%3Ccircle cx='372' cy='228' r='26'/%3E%3Cpath d='M362 222 v4 M382 222 v4 M360 236 q12 12 24 0'/%3E%3Cpath d='M190 176 C 220 150, 250 190, 286 150 M272 146 l15 3 -4 14'/%3E%3Cpath d='M40 270 q14 -20 28 0 t28 0 t28 0'/%3E%3Cpath d='M150 40 h40 M150 52 h28'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.09' font-family='Arial Black,Arial,sans-serif' font-weight='900'%3E%3Ctext x='36' y='92' font-size='54'%3EABC%3C/text%3E%3Ctext x='120' y='262' font-size='46'%3EA%2B%3C/text%3E%3Ctext x='232' y='306' font-size='30'%3EHi%21%3C/text%3E%3Ctext x='300' y='128' font-size='22'%3Ecat %C2%B7 dog%3C/text%3E%3C/g%3E%3C/svg%3E"), radial-gradient(ellipse at 0% 40%, rgba(255,255,255,.08), rgba(255,255,255,0) 70%);
+            box-shadow: inset -14px 0 0 #8b5a2b, inset 0 14px 0 #8b5a2b, inset 0 -14px 0 #8b5a2b, inset -17px 0 0 #000, inset 0 17px 0 #000, inset 0 -17px 0 #000, inset 3px 0 0 rgba(0,0,0,.55), inset 0 0 80px rgba(0,0,0,.35);
+            animation: ciDoorR .7s cubic-bezier(.7,0,.25,1) 2.5s forwards; }
+        .ci-knob { position: absolute; top: 80%; width: 16px; height: 46px; margin-top: -23px; background: linear-gradient(90deg, #fde68a, #d97706); border: 2.5px solid #000; border-radius: 9px; box-shadow: 2px 3px 0 rgba(0,0,0,.45); }
+        .ci-door.l .ci-knob { right: 16px; } .ci-door.r .ci-knob { left: 16px; }
+        .ci-stage { position: relative; z-index: 2; width: 100%; text-align: center; animation: ciStageOut .3s ease-in 2.3s forwards; }
+        .ci-bunt { position: absolute; z-index: 2; top: 17px; left: 17px; right: 17px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40'%3E%3Cpath d='M0 4 H300' stroke='%23fff' stroke-opacity='.85' stroke-width='2.5'/%3E%3Cpath d='M3 4 H47 L25 34 Z' fill='%23ef4444' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M53 4 H97 L75 34 Z' fill='%23f59e0b' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M103 4 H147 L125 34 Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M153 4 H197 L175 34 Z' fill='%2322c55e' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M203 4 H247 L225 34 Z' fill='%233b82f6' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M253 4 H297 L275 34 Z' fill='%23a855f7' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 300px 40px repeat-x; animation: ciDrop .55s cubic-bezier(.3,1.5,.5,1) .05s backwards, ciStageOut .3s ease-in 2.3s forwards; }
+        .ci-kick { margin: 0 0 2px; color: #fde68a; font: 900 clamp(.9rem, 2.6vw, 1.35rem)/1 'Kanit', sans-serif; letter-spacing: .3em; animation: ciFade .35s ease-out .2s backwards; }
+        .ci-write { position: relative; width: min(90vw, 700px); margin: 0 auto; }
+        .ci-svg { display: block; width: 100%; height: auto; overflow: visible; animation: ciWrite 1s cubic-bezier(.45,0,.35,1) .35s backwards; }
+        .ci-tx { font-family: 'Kanit', sans-serif; font-weight: 800; font-size: 104px; fill: #fffdf2; stroke: #fffdf2; stroke-width: 1.5; }
+        .ci-grain { font-family: 'Kanit', sans-serif; font-weight: 800; font-size: 104px; fill: none; stroke: #234a35; stroke-opacity: .55; stroke-width: 2.2; stroke-dasharray: 1.5 5; }
+        .ci-ul { fill: none; stroke: #fde047; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 200; animation: ciLine .35s ease-out 1.35s backwards; }
+        .ci-hat { display: none; }
+        html.xmas .ci-hat { display: inline; transform-box: fill-box; transform-origin: 50% 100%; animation: ciPop .5s cubic-bezier(.3,1.8,.5,1) 1.45s backwards; }
+        .ci-pcw { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; animation: ciPcMove 1s cubic-bezier(.45,0,.35,1) .35s backwards; }
+        .ci-pc { position: absolute; left: -6px; top: 34%; width: 52px; height: 15px; background: linear-gradient(180deg, #fff, #e5e7eb); border: 2px solid #000; border-radius: 4px 8px 8px 4px;
+            box-shadow: 2px 3px 0 rgba(0,0,0,.35); transform-origin: 0 50%; opacity: 0; animation: ciPcVis 1.2s linear .3s, ciWig .11s ease-in-out .35s 9 alternate; }
+        .ci-dust { position: absolute; left: 88%; top: 42%; pointer-events: none; }
+        .ci-dust i { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.85); opacity: 0; animation: ciDust .75s ease-out 1.3s; }
+        .ci-dust i:nth-child(even) { width: 5px; height: 5px; background: rgba(253,224,71,.9); }
+        .ci-pop i { position: absolute; font-style: normal; font-weight: 900; line-height: 1; animation: ciPop .5s cubic-bezier(.3,1.8,.5,1) backwards; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+        .ci-pop .p1 { left: 2%; top: 6%; font-size: 30px; color: #fde047; animation-delay: 1.42s; } .ci-pop .p2 { left: 12%; top: 78%; font-size: 22px; color: #f9a8d4; animation-delay: 1.5s; }
+        .ci-pop .p3 { right: 3%; top: 2%; font-size: 26px; color: #86efac; animation-delay: 1.56s; } .ci-pop .p4 { right: 0; top: 66%; font-size: 30px; color: #fde047; animation-delay: 1.62s; }
+        .ci-pop .p5 { left: 46%; top: -12%; font-size: 20px; color: #fff; animation-delay: 1.68s; } .ci-pop .p6 { left: 30%; top: 96%; font-size: 18px; color: #7dd3fc; animation-delay: 1.74s; }
+        .ci-plate { display: inline-flex; flex-direction: column; align-items: center; margin: 14px 0 0; padding: 8px 26px 7px; border: 3px solid #000; border-radius: 12px;
+            background: repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 22px, rgba(0,0,0,.08) 22px 24px), linear-gradient(180deg, #b45309, #7c2d12); box-shadow: inset 0 0 0 2px rgba(255,255,255,.2), 4px 5px 0 #000;
+            animation: ciRise .5s cubic-bezier(.3,1.5,.5,1) 1.55s backwards; }
+        .ci-plate b { color: #fde047; font: 900 clamp(1.2rem, 3.6vw, 1.9rem)/1.1 'Kanit', sans-serif; letter-spacing: .16em; text-shadow: 0 2px 0 #000; }
+        .ci-plate small { color: #fff7ed; font: 800 clamp(.62rem, 1.7vw, .8rem)/1.3 'Kanit', sans-serif; letter-spacing: .14em; }
+        .ci-tag { margin: 12px 0 0; color: rgba(255,255,255,.88); font: 800 clamp(.85rem, 2.3vw, 1.1rem)/1.2 'Kanit', sans-serif; animation: ciFade .4s ease-out 1.8s backwards; }
+        .ci-tray { position: absolute; z-index: 2; left: 17px; right: 17px; bottom: 17px; height: 14px; animation: ciStageOut .3s ease-in 2.3s forwards;
+            background: linear-gradient(90deg, rgba(0,0,0,0) 18%, #fff 18% 22%, rgba(0,0,0,0) 22% 24%, #f9a8d4 24% 27%, rgba(0,0,0,0) 27% 70%, #facc15 70% 78%, rgba(0,0,0,0) 78%) 0 0 / 100% 6px no-repeat, linear-gradient(#7c4a1e, #5b3412) 0 6px / 100% 8px no-repeat; }
+        .ci-snow { display: none; }
+        html.xmas .ci-snow { display: block; position: absolute; z-index: 3; inset: 0; animation: ciStageOut .3s ease-in 2.3s forwards; }
+        html.xmas .ci-snow i { position: absolute; border-radius: 50%; background: #fff; opacity: .9; animation: ciFall 2.4s linear backwards; }
+        .ci-snow i:nth-child(1) { left: 11%; top: -4%; width: 4px; height: 4px; animation-delay: 0.00s; animation-duration: 2.6s; } .ci-snow i:nth-child(2) { left: 48%; top: -33%; width: 9px; height: 9px; animation-delay: 0.13s; animation-duration: 2.9s; } .ci-snow i:nth-child(3) { left: 85%; top: -7%; width: 8px; height: 8px; animation-delay: 0.26s; animation-duration: 3.2s; } .ci-snow i:nth-child(4) { left: 25%; top: -36%; width: 7px; height: 7px; animation-delay: 0.39s; animation-duration: 3.5s; } .ci-snow i:nth-child(5) { left: 62%; top: -10%; width: 6px; height: 6px; animation-delay: 0.52s; animation-duration: 3.8s; } .ci-snow i:nth-child(6) { left: 2%; top: -39%; width: 5px; height: 5px; animation-delay: 0.65s; animation-duration: 2.6s; } .ci-snow i:nth-child(7) { left: 39%; top: -13%; width: 4px; height: 4px; animation-delay: 0.78s; animation-duration: 2.9s; } .ci-snow i:nth-child(8) { left: 76%; top: -42%; width: 9px; height: 9px; animation-delay: 0.01s; animation-duration: 3.2s; } .ci-snow i:nth-child(9) { left: 16%; top: -16%; width: 8px; height: 8px; animation-delay: 0.14s; animation-duration: 3.5s; } .ci-snow i:nth-child(10) { left: 53%; top: -45%; width: 7px; height: 7px; animation-delay: 0.27s; animation-duration: 3.8s; } .ci-snow i:nth-child(11) { left: 90%; top: -19%; width: 6px; height: 6px; animation-delay: 0.40s; animation-duration: 2.6s; } .ci-snow i:nth-child(12) { left: 30%; top: -48%; width: 5px; height: 5px; animation-delay: 0.53s; animation-duration: 2.9s; } .ci-snow i:nth-child(13) { left: 67%; top: -22%; width: 4px; height: 4px; animation-delay: 0.66s; animation-duration: 3.2s; } .ci-snow i:nth-child(14) { left: 7%; top: -51%; width: 9px; height: 9px; animation-delay: 0.79s; animation-duration: 3.5s; } .ci-snow i:nth-child(15) { left: 44%; top: -25%; width: 8px; height: 8px; animation-delay: 0.02s; animation-duration: 3.8s; } .ci-snow i:nth-child(16) { left: 81%; top: -54%; width: 7px; height: 7px; animation-delay: 0.15s; animation-duration: 2.6s; } 
+        @keyframes ciWrite { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+        @keyframes ciPcMove { from { transform: translateX(0); } to { transform: translateX(100%); } }
+        @keyframes ciPcVis { 0% { opacity: 0; } 6%, 86% { opacity: 1; } 100% { opacity: 0; } }
+        @keyframes ciWig { from { transform: translateY(-8px) rotate(-28deg); } to { transform: translateY(10px) rotate(-38deg); } }
+        @keyframes ciDust { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3); } }
+        @keyframes ciPop { from { opacity: 0; transform: scale(0) rotate(-90deg); } }
+        @keyframes ciRise { from { opacity: 0; transform: translateY(26px) scale(.9); } }
+        @keyframes ciDrop { from { transform: translateY(-60px); } }
+        @keyframes ciLine { from { stroke-dashoffset: 200; } }
+        @keyframes ciFade { from { opacity: 0; transform: translateY(8px); } }
+        @keyframes ciFall { to { transform: translateY(150vh) translateX(24px); } }
+        @keyframes ciStageOut { to { opacity: 0; transform: scale(1.06); } }
+        @keyframes ciDoorL { to { transform: translateX(-102%); } }
+        @keyframes ciDoorR { to { transform: translateX(102%); } }
+        /* ════════ (5 ธ.ค.) รอบ "อลังการขึ้น" ════════ */
+        /* 1) TEACHER TOOLS: ปากกาเน้นข้อความ · เทปลายมุมสมุด · เครื่องบินกระดาษเส้นประ · สติกเกอร์มุมการ์ด */
+        .tn-hlr { position: absolute; z-index: 3; left: 150px; bottom: -11px; width: 124px; height: 18px; pointer-events: none; transform: rotate(4deg);
+            background: linear-gradient(180deg, #fef9c3 0 20%, #facc15 20% 62%, #ca8a04 62%); border: 2px solid #000; border-radius: 4px 10px 10px 4px; box-shadow: 2px 3px 0 rgba(0,0,0,.45); }
+        .tn-hlr::before { content: ''; position: absolute; right: -16px; top: 1px; width: 16px; height: 12px; background: #fde047; border: 2px solid #000; border-left: 0; clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 100%); }
+        .tn-hlr::after { content: ''; position: absolute; left: 10px; top: -2px; bottom: -2px; width: 34px; background: #a16207; border: 2px solid #000; border-radius: 3px; }
+        .tn-wt { position: absolute; z-index: 3; left: -18px; bottom: 30px; width: 96px; height: 24px; pointer-events: none; transform: rotate(-40deg); opacity: .92;
+            background: repeating-linear-gradient(90deg, rgba(244,114,182,.85) 0 8px, rgba(252,231,243,.9) 8px 16px); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+        .tn-wt.t2 { left: auto; bottom: auto; right: -20px; top: 150px; transform: rotate(-52deg); background: repeating-linear-gradient(90deg, rgba(125,211,252,.85) 0 8px, rgba(224,242,254,.9) 8px 16px); }
+        .tn-plane { position: absolute; z-index: 2; top: 86px; right: 330px; width: 150px; height: 60px; pointer-events: none; transform: rotate(-6deg); }
+        .tn-plane svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: #2563eb; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+        .tn-plane .tr { stroke-dasharray: 5 6; } .tn-plane .pl { fill: #dbeafe; }
+        .tn-stk { position: absolute; z-index: 2; left: -11px; bottom: 16px; display: grid; place-items: center; width: 30px; height: 30px; color: #1f2937; font-style: normal; font-size: .95rem; font-weight: 900;
+            background: var(--sc); border: 2px solid #000; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 2px 3px 0 2px rgba(0,0,0,.45); transform: rotate(-12deg); pointer-events: none; }
+        @media (max-width: 1279px) { .tn-plane { display: none; } }
+        @media (max-width: 1099px) { .tn-hlr { width: 100px; left: 110px; } .tn-wt.t2 { display: none; } .tn-stk { width: 26px; height: 26px; font-size: .8rem; } }
+
+        /* 2) เทศกาล: หิมะเกาะขอบกรอบ · ไฟบน HERO · หมวกเพิ่มตัว D · ตุ๊กตาหิมะชอล์ก + เกล็ดหิมะบนกระดานท้ายเว็บ · ป้ายแขวนมีขอบไฟ */
+        .xm-snow, .xm-sman, .xm-flk { display: none; }
+        html.xmas .xm-snow { display: block; position: absolute; z-index: 6; top: -9px; left: 26px; right: 26px; height: 22px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath d='M0 0 H120 V9 q-7 5 -14 1 q-3 12 -7 2 q-9 5 -17 0 q-6 4 -11 1 q-3 9 -6 1 q-9 5 -18 -1 q-8 6 -15 1 q-4 11 -8 2 q-7 4 -13 -1 q-6 4 -11 1 V0 Z' fill='%23fff'/%3E%3Cpath d='M120 9 q-7 5 -14 1 q-3 12 -7 2 q-9 5 -17 0 q-6 4 -11 1 q-3 9 -6 1 q-9 5 -18 -1 q-8 6 -15 1 q-4 11 -8 2 q-7 4 -13 -1 q-6 4 -11 1 L-2 10' fill='none' stroke='%231f2937' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M8 4 q20 -3 40 1 M70 3 q18 -2 36 1' fill='none' stroke='%23e0f2fe' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 120px 24px repeat-x; filter: none; }
+        html.xmas .xm-s-hero { top: -4px; left: 34px; right: 34px; }
+        html.xmas .xm-s-ft { top: -10px; left: 30px; right: 30px; }
+        html.xmas .xm-lights.xm-hl { left: 3%; right: 3%; top: 4px; z-index: 4; }
+        html.xmas #sec-links .bb-title .bb-sr + .bb-word b:nth-child(4) { position: relative; }
+        html.xmas #sec-links .bb-title .bb-sr + .bb-word b:nth-child(4)::before { content: ''; position: absolute; left: 30%; top: -.5em; width: .95em; height: .76em; pointer-events: none; transform: rotate(-14deg) scaleX(-1);
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M6 24 C10 12 20 4 32 6 C30 12 31 18 33 24 Z' fill='%23ef4444' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3Crect x='3' y='21.5' width='32' height='8.5' rx='4.2' fill='%23fff' stroke='%23000' stroke-width='1.8'/%3E%3Ccircle cx='33' cy='7' r='4.6' fill='%23fff' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+        @media (min-width: 768px) {
+            html.xmas .xm-sman { display: block; position: absolute; z-index: 0; bottom: 10px; right: 360px; width: 66px; pointer-events: none; fill: none; stroke: rgba(255,255,255,.5); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+            html.xmas .ft-doodle.dd2 { display: none; }
+            html.xmas .xm-flk { display: block; position: absolute; z-index: 0; color: rgba(255,255,255,.32); font-style: normal; line-height: 1; pointer-events: none; }
+            html.xmas .xm-flk.f1 { top: 120px; right: 470px; font-size: 26px; } html.xmas .xm-flk.f2 { top: 210px; right: 352px; font-size: 18px; }
+            html.xmas .xm-flk.f3 { bottom: 120px; right: 452px; font-size: 22px; } html.xmas .xm-flk.f4 { top: 100px; right: 26px; font-size: 20px; }
+        }
+        @media (min-width: 1024px) { html.xmas .xm-sign { outline: 2px dashed rgba(253,224,71,.85); outline-offset: -6px; } }
+
+        /* 3) แถบเมนู: มีงานด่วน → ปุ่ม DEADLINE สั่นทักทาย 1 ครั้ง + วงแดงกระเพื่อมจากป้ายตัวเลข 1 ครั้ง */
+        html body nav.top-nav .nav-pill .nav-link.nv-urg { animation: nvWig .8s ease-in-out .9s 1; }
+        html body nav.top-nav .nav-pill .nav-link .nv-cnt::after { content: ''; position: absolute; inset: -3px; border: 3px solid #ef4444; border-radius: 999px; opacity: 0; pointer-events: none; }
+        html body nav.top-nav .nav-pill .nav-link .nv-cnt.nv-pop::after { animation: nvRing .9s ease-out .5s 2; }
+        @keyframes nvWig { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-5deg) scale(1.06); } 40% { transform: rotate(4deg) scale(1.06); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+        @keyframes nvRing { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
+
+        /* 4) คำคมประจำวัน: เครื่องหมายคำพูดตัวใหญ่ · หลอดไฟชอล์ก · ปุ่มสุ่มคำคม */
+        .ft-quote { padding: 10px 16px 10px 46px; }
+        .ft-quote::before { content: '“'; position: absolute; left: 8px; top: -8px; color: #fde047; font-family: Georgia, 'Times New Roman', serif; font-size: 3.8rem; font-weight: 700; line-height: 1; transform: rotate(-8deg); }
+        .ft-quote::after { content: '💡'; position: absolute; right: -14px; top: -16px; font-size: 26px; transform: rotate(14deg); }
+        .ft-q-btn { align-self: flex-start; margin-top: 6px; padding: 3px 12px 4px; color: #1f2937; font-size: .72rem; font-weight: 900; background: #fde68a; border: 2px solid #000; border-radius: 999px; box-shadow: 2px 3px 0 #000; cursor: pointer; transition: transform .15s; }
+        .ft-q-btn:hover { transform: translateY(-2px) rotate(-2deg); } .ft-q-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #000; }
+        .ft-q-btn:focus-visible { outline: 3px solid #fde047; outline-offset: 3px; }
+        .ft-quote.q-new .ft-q-en, .ft-quote.q-new .ft-q-th { animation: qNew .45s ease-out; }
+        @keyframes qNew { from { opacity: 0; transform: translateY(6px); } }
+        /* ════════ (5 ธ.ค.) ธีมคริสต์มาสทั้งเว็บ (html.xmas เท่านั้น · 1 ธ.ค.–10 ม.ค.) ════════
+           สี: ธงราวแดง-ทอง-เขียว-ขาว ทุกจุด · ขอบ Student Hub ลายไม้เท้าลูกกวาด · เทปบนปุ่มเมนู/แถบเลื่อนลายลูกกวาด · ฉากหลังเรืองแดงอุ่น ๆ
+           ตกแต่ง: หิมะเกาะกรอบ Deadline/Schedule/Quiz · หน้าต่างห้อง Quiz เป็นคืนหิมะตก · หมวกซานต้าบนวงล้อ · ต้นคริสต์มาส + กล่องของขวัญบนโต๊ะครู
+           ลูกเล่น: รถเลื่อนซานต้าบินผ่าน HERO และฉากอวกาศ (ครั้งเดียว) · ป้ายแขวนนับถอยหลัง + แตะให้หิมะตก · ปุ่มหิมะตก/ของขวัญคำศัพท์ท้ายเว็บ
+           ไม่มีแอนิเมชันวนซ้ำเพิ่ม — ทุกอย่างเล่นครั้งเดียว/เมื่อกด แล้วหยุด */
+        html.xmas .bg-fixed-layer { box-shadow: inset 0 0 220px rgba(185,28,28,.32); }
+        html.xmas ::selection { background: #dc2626; color: #fff; }
+        html.xmas body .hero-card.ai-hero .hc-bunt, html.xmas #sec-links.bb-wall .bh-bunt, html.xmas .cb-bunt, html.xmas body nav.top-nav .nav-pill .nv-bunt, html.xmas .qb-flags { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 52' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q600 22 1200 6' fill='none' stroke='%23fde047' stroke-width='2.5'/%3E%3Cpath d='M3 6.0 L47 6.0 L25 33.7Z' fill='%23dc2626' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M53 7.2 L97 7.2 L75 34.9Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M103 8.3 L147 8.3 L125 36.0Z' fill='%2316a34a' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M153 9.3 L197 9.3 L175 37.0Z' fill='%23ffffff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='175' cy='19.0' r='3.2' fill='%23dc2626'/%3E%3Cpath d='M203 10.2 L247 10.2 L225 37.9Z' fill='%23dc2626' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M253 11.0 L297 11.0 L275 38.7Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M303 11.6 L347 11.6 L325 39.3Z' fill='%2316a34a' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M353 12.2 L397 12.2 L375 39.9Z' fill='%23ffffff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='375' cy='21.9' r='3.2' fill='%23dc2626'/%3E%3Cpath d='M403 12.6 L447 12.6 L425 40.3Z' fill='%23dc2626' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M453 13.0 L497 13.0 L475 40.7Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M503 13.2 L547 13.2 L525 40.9Z' fill='%2316a34a' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M553 13.3 L597 13.3 L575 41.0Z' fill='%23ffffff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='575' cy='23.0' r='3.2' fill='%23dc2626'/%3E%3Cpath d='M603 13.3 L647 13.3 L625 41.0Z' fill='%23dc2626' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M653 13.2 L697 13.2 L675 40.9Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M703 13.0 L747 13.0 L725 40.7Z' fill='%2316a34a' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M753 12.6 L797 12.6 L775 40.3Z' fill='%23ffffff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='775' cy='22.3' r='3.2' fill='%23dc2626'/%3E%3Cpath d='M803 12.2 L847 12.2 L825 39.9Z' fill='%23dc2626' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M853 11.6 L897 11.6 L875 39.3Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M903 11.0 L947 11.0 L925 38.7Z' fill='%2316a34a' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M953 10.2 L997 10.2 L975 37.9Z' fill='%23ffffff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='975' cy='19.9' r='3.2' fill='%23dc2626'/%3E%3Cpath d='M1003 9.3 L1047 9.3 L1025 37.0Z' fill='%23dc2626' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M1053 8.3 L1097 8.3 L1075 36.0Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M1103 7.2 L1147 7.2 L1125 34.9Z' fill='%2316a34a' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M1153 6.0 L1197 6.0 L1175 33.7Z' fill='%23ffffff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='1175' cy='15.7' r='3.2' fill='%23dc2626'/%3E%3C/svg%3E") !important; }
+        html.xmas .ci-bunt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40'%3E%3Cpath d='M0 4 H300' stroke='%23fde047' stroke-width='2.5'/%3E%3Cpath d='M3 4 H47 L25 34 Z' fill='%23dc2626' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M53 4 H97 L75 34 Z' fill='%23facc15' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M103 4 H147 L125 34 Z' fill='%2316a34a' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M153 4 H197 L175 34 Z' fill='%23ffffff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M203 4 H247 L225 34 Z' fill='%23dc2626' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M253 4 H297 L275 34 Z' fill='%2316a34a' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+        html.xmas .ft-bunting i:nth-child(4n+1) { --c: #fca5a5; } html.xmas .ft-bunting i:nth-child(4n+2) { --c: #fde68a; }
+        html.xmas .ft-bunting i:nth-child(4n+3) { --c: #86efac; } html.xmas .ft-bunting i:nth-child(4n) { --c: #ffffff; }
+        html.xmas .bb-wall { background: repeating-linear-gradient(45deg, #dc2626 0 14px, #ffffff 14px 28px, #16a34a 28px 42px, #ffffff 42px 56px); }
+        html.xmas body nav.top-nav .nav-pill .nav-link::before { background: repeating-linear-gradient(45deg, #ef4444 0 5px, #ffffff 5px 10px) !important; opacity: 1; }
+        html.xmas body nav.top-nav .nav-pill .nav-prog b { background: repeating-linear-gradient(45deg, #ef4444 0 6px, #ffffff 6px 12px) !important; }
+        html.xmas .xm-s-fb { top: -2px; left: 40px; right: 40px; z-index: 8; } html.xmas .xm-s-cb { top: -8px; left: 30px; right: 30px; } html.xmas .xm-s-qb { top: -6px; left: 30px; right: 30px; }
+        html.xmas .qb-win { background: linear-gradient(90deg, rgba(0,0,0,0) calc(50% - 3px), #fff calc(50% - 3px) calc(50% + 3px), rgba(0,0,0,0) calc(50% + 3px)),
+            linear-gradient(180deg, rgba(0,0,0,0) 48%, #fff 48% 52%, rgba(0,0,0,0) 52%),
+            radial-gradient(ellipse 70% 18% at 30% 100%, #fff 0 60%, rgba(255,255,255,0) 62%), radial-gradient(ellipse 60% 16% at 80% 100%, #f1f5f9 0 60%, rgba(241,245,249,0) 62%),
+            radial-gradient(circle, #fff 0 1.6px, rgba(255,255,255,0) 2.2px) 0 0 / 22px 26px, radial-gradient(circle, rgba(255,255,255,.75) 0 1.2px, rgba(255,255,255,0) 1.8px) 11px 13px / 22px 26px,
+            radial-gradient(circle at 72% 24%, #fef9c3 0 12px, rgba(254,249,195,0) 28px), linear-gradient(180deg, #1e3a8a 0%, #3b5bb5 70%, #93c5fd 100%); }
+        .xm-what, .xm-tree, .xm-gifts, .xm-sleigh, .xm-acts, .xm-gcard { display: none; }
+        html.xmas .xm-what { display: block; position: absolute; z-index: 6; top: -16px; left: 50%; width: 66px; height: 52px; margin-left: -12px; pointer-events: none; transform: rotate(20deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M6 24 C10 12 20 4 32 6 C30 12 31 18 33 24 Z' fill='%23ef4444' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3Crect x='3' y='21.5' width='32' height='8.5' rx='4.2' fill='%23fff' stroke='%23000' stroke-width='1.8'/%3E%3Ccircle cx='33' cy='7' r='4.6' fill='%23fff' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+        html.xmas .xm-tree { display: block; width: 40px; height: 54px; margin-right: 4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 60'%3E%3Cg stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='18' y='48' width='8' height='9' fill='%2392400e'/%3E%3Cpath d='M22 8 L36 26 H28 L40 40 H30 L42 50 H2 L14 40 H4 L16 26 H8 Z' fill='%2316a34a'/%3E%3Cpath d='M22 2 l2 4 4 .5 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -.5z' fill='%23facc15'/%3E%3Ccircle cx='18' cy='24' r='2.4' fill='%23ef4444'/%3E%3Ccircle cx='28' cy='34' r='2.4' fill='%23facc15'/%3E%3Ccircle cx='14' cy='44' r='2.4' fill='%233b82f6'/%3E%3Ccircle cx='30' cy='45' r='2.4' fill='%23ef4444'/%3E%3C/g%3E%3C/svg%3E") center bottom / contain no-repeat; }
+        html.xmas .xm-gifts { display: block; width: 52px; height: 36px; margin-left: 4px; order: 9; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 44'%3E%3Cg stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='2' y='16' width='30' height='26' fill='%23dc2626'/%3E%3Cpath d='M17 16 v26 M2 26 h30' stroke='%23facc15' stroke-width='4'/%3E%3Crect x='2' y='16' width='30' height='26' fill='none'/%3E%3Cpath d='M17 16 q-10 -12 -12 -2 q2 4 12 2 q10 2 12 -2 q-2 -10 -12 2z' fill='%23facc15'/%3E%3Crect x='34' y='24' width='26' height='18' fill='%2316a34a'/%3E%3Cpath d='M47 24 v18' stroke='%23fff' stroke-width='4'/%3E%3Crect x='34' y='24' width='26' height='18' fill='none'/%3E%3Cpath d='M47 24 q-7 -9 -9 -1 q8 3 9 1 q1 2 9 -1 q-2 -8 -9 1z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") center bottom / contain no-repeat; }
+        html.xmas .xm-sleigh { display: block; position: absolute; z-index: 9; left: 0; right: 0; height: 84px; pointer-events: none; visibility: hidden; }
+        html.xmas .xm-sleigh b { position: absolute; left: 0; top: 0; width: 220px; height: 74px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 84'%3E%3Cg stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg fill='%23fde047' stroke='none'%3E%3Ccircle cx='6' cy='52' r='2'/%3E%3Ccircle cx='18' cy='46' r='2.6'/%3E%3Ccircle cx='30' cy='54' r='1.8'/%3E%3Cpath d='M12 34 l2 5 5 1 -4 3 1 5 -4 -3 -4 3 1 -5 -4 -3 5 -1z'/%3E%3C/g%3E%3Cpath d='M44 40 q-6 -16 8 -20 l18 2 q-4 12 -2 18 z' fill='%2316a34a'/%3E%3Ccircle cx='74' cy='34' r='11' fill='%23dc2626'/%3E%3Ccircle cx='78' cy='20' r='7' fill='%23fcd9b6'/%3E%3Cpath d='M72 22 q6 14 12 0 q-2 8 -6 9 q-4 -1 -6 -9z' fill='%23fff'/%3E%3Cpath d='M71 16 q4 -14 16 -6 l-4 6z' fill='%23dc2626'/%3E%3Ccircle cx='88' cy='9' r='3' fill='%23fff'/%3E%3Cpath d='M70 16 h15' stroke-width='3' stroke='%23fff'/%3E%3Cpath d='M40 40 h62 q8 0 10 -12 l6 0 q-2 26 -20 26 h-52 q-8 0 -6 -14z' fill='%23dc2626'/%3E%3Cpath d='M44 44 h56' stroke='%23fde047' stroke-width='2.5'/%3E%3Cpath d='M34 66 h78 q12 0 14 -10' fill='none' stroke='%23b45309' stroke-width='3'/%3E%3Cpath d='M50 54 v12 M96 54 v12' fill='none' stroke='%23b45309' stroke-width='2.5'/%3E%3Cpath d='M114 34 L150 36 M114 34 L198 34' fill='none' stroke='%237c2d12' stroke-width='1.5'/%3E%3Cg fill='%23a16207'%3E%3Cellipse cx='156' cy='40' rx='15' ry='8'/%3E%3Cpath d='M146 46 l-6 12 M152 47 l-2 12 M162 47 l4 11 M167 44 l8 10' fill='none'/%3E%3Ccircle cx='172' cy='31' r='6'/%3E%3Cpath d='M168 26 l-4 -10 M164 20 l-5 -2 M172 25 l2 -10 M174 18 l5 -3' fill='none' stroke='%2378350f'/%3E%3C/g%3E%3Cg fill='%23a16207'%3E%3Cellipse cx='206' cy='38' rx='15' ry='8'/%3E%3Cpath d='M196 44 l-6 12 M202 45 l-2 12 M212 45 l4 11 M217 42 l8 10' fill='none'/%3E%3Ccircle cx='222' cy='29' r='6'/%3E%3Cpath d='M218 24 l-4 -10 M214 18 l-5 -2 M222 23 l2 -10 M224 16 l5 -3' fill='none' stroke='%2378350f'/%3E%3Ccircle cx='228' cy='30' r='3.2' fill='%23ef4444'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+        html.xmas .xm-sleigh.xs-hero { top: 44px; } html.xmas .xm-sleigh.xs-space { top: 8px; }
+        html.xmas .xm-sleigh.xs-go { visibility: visible; animation: xmFly 4.6s linear 1 forwards; }
+        html.xmas .xm-sleigh.xs-go b { animation: xmBob .9s ease-in-out 5 alternate; }
+        @keyframes xmFly { 0% { transform: translateX(-240px); } 100% { transform: translateX(100%); visibility: hidden; } }
+        @keyframes xmBob { from { transform: translateY(-6px) rotate(-4deg); } to { transform: translateY(8px) rotate(3deg); } }
+        html.xmas button.xm-sign { cursor: pointer; font: inherit; }
+        html.xmas button.xm-sign:focus-visible { outline: 3px solid #fde047; outline-offset: 3px; }
+        @media (hover: hover) { html.xmas button.xm-sign:hover { transform: rotate(0deg) translateY(-3px) scale(1.04); } }
+        html.xmas button.xm-sign { transition: transform .25s cubic-bezier(.3,1.5,.5,1); }
+        html.xmas .xm-sign .xm-l3 { display: block; margin-top: 3px; padding: 1px 8px; color: #1f2937; font-size: .6rem; font-weight: 900; background: #fde047; border: 1.5px solid #000; border-radius: 999px; white-space: nowrap; }
+        html.xmas .xm-sign .xm-l3[hidden] { display: none; }
+        html.xmas .xm-acts { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .xm-btn { padding: 6px 14px 7px; color: #fff; font-size: .8rem; font-weight: 900; border: 2.5px solid #000; border-radius: 999px; box-shadow: 3px 4px 0 #000; cursor: pointer; transition: transform .15s; }
+        .xm-btn.snow { background: linear-gradient(180deg, #60a5fa, #2563eb); } .xm-btn.gift { background: linear-gradient(180deg, #f87171, #dc2626); }
+        .xm-btn:hover { transform: translateY(-2px) rotate(-1.5deg); } .xm-btn:active { transform: translateY(2px); box-shadow: 1px 1px 0 #000; } .xm-btn:focus-visible { outline: 3px solid #fde047; outline-offset: 3px; }
+        html.xmas .xm-gcard { position: relative; z-index: 2; display: block; max-width: 420px; margin-top: 12px; padding: 12px 16px 12px; color: #1f2937; background: linear-gradient(180deg, #fff, #fef2f2);
+            border: 3px solid #000; border-radius: 14px; box-shadow: 0 0 0 4px #dc2626, 0 0 0 6px #000, 5px 7px 0 4px rgba(0,0,0,.5); transform: rotate(-1deg); }
+        html.xmas .xm-gcard[hidden] { display: none; }
+        html.xmas .xm-gcard.xm-open { animation: xmOpen .5s cubic-bezier(.3,1.6,.5,1); }
+        .xm-g-tag { display: inline-block; padding: 2px 10px; color: #fff; font-size: .64rem; font-weight: 900; letter-spacing: .1em; background: #16a34a; border: 2px solid #000; border-radius: 999px; }
+        .xm-g-w { margin: 6px 0 0; } .xm-g-w b { font-size: 1.5rem; font-weight: 900; color: #b91c1c; } .xm-g-w i { font-style: normal; font-size: .8rem; font-weight: 800; color: #475569; }
+        .xm-g-m { margin: 0; font-weight: 800; color: #166534; } .xm-g-e { margin: 4px 0 0; font-size: .85rem; font-weight: 600; color: #334155; }
+        @keyframes xmOpen { from { opacity: 0; transform: translateY(14px) scale(.85) rotate(-6deg); } }
+        .xm-fall { position: fixed; inset: 0; z-index: 2147482000; pointer-events: none; overflow: hidden; }
+        .xm-fall i { position: absolute; top: -30px; color: #fff; font-style: normal; line-height: 1; text-shadow: 0 0 2px rgba(30,64,175,.7), 0 1px 0 rgba(0,0,0,.25); animation: xmFall 5s linear 1 backwards; }
+        @keyframes xmFall { from { transform: translate(0, 0) rotate(0); } to { transform: translate(var(--sx), 108vh) rotate(200deg); } }
+        @media (hover: hover) { html.xmas #sec-links .bb-word b:hover::before { animation: xmHat .5s ease-in-out; } }
+        @keyframes xmHat { 30% { transform: rotate(-10deg) translateY(-4px); } 65% { transform: rotate(28deg); } }
+        @media (max-width: 767px) { html.xmas .xm-sleigh b { width: 150px; height: 50px; } html.xmas .xm-sleigh.xs-hero { top: 64px; } html.xmas .xm-what { width: 50px; height: 40px; top: -12px; } }
 </style>
     <!-- ★ Tailwind CSS สำเร็จรูป (3.4.19) แทนตัวคอมไพล์สดแบบ CDN: ไม่ต้องคอมไพล์ในเบราว์เซอร์ทุกครั้งที่เปิดเว็บ/เปิดป๊อปอัป
          และไม่พึ่งเซิร์ฟเวอร์ภายนอก (เดิมถ้า cdn.tailwindcss.com ล่ม ทั้งหน้าจะไม่มีสไตล์)
@@ -10175,6 +10411,10 @@
     <script>if (window.__twCdn) { document.getElementById('tw-static').media = 'not all'; }</script>
 </head>
 <body class="min-h-screen pb-10 overflow-x-hidden relative">
+    <!-- (5 ธ.ค.) หน้าเปิดเว็บ: ตู้กระดานดำ ธงราวหล่นลงมา ชอล์กเขียน "Hello!" ฝุ่นชอล์ก ดาวเด้ง ป้ายชื่อไม้ แล้วบานประตูกระดานเปิดออกสองข้าง (~3 วินาที ครั้งเดียวต่อการเปิดเว็บ) แล้วลบทิ้ง
+         ไม่บังการกด (pointer-events: none) · ข้ามเองเมื่อ: โหมดลื่น / ลดการเคลื่อนไหว / เปิดลิงก์ที่มี # / เคยเห็นแล้วในรอบนี้ -->
+    <div id="chalkIntro" class="ci" aria-hidden="true"><i class="ci-door l"><b class="ci-knob"></b></i><i class="ci-door r"><b class="ci-knob"></b></i><i class="ci-bunt"></i><div class="ci-stage"><p class="ci-kick">★ WELCOME TO ★</p><div class="ci-write"><svg class="ci-svg" viewBox="0 0 360 150" focusable="false"><text class="ci-tx" x="180" y="98" text-anchor="middle">Hello!</text><text class="ci-grain" x="180" y="98" text-anchor="middle">Hello!</text><path class="ci-ul" d="M92 122 q22 10 44 0 t44 0 t44 0 t44 0"/><g transform="translate(32 -12) scale(1.5) rotate(-14 20 16)"><g class="ci-hat"><path d='M6 24 C10 12 20 4 32 6 C30 12 31 18 33 24 Z' fill='#ef4444' stroke='#000' stroke-width='1.8' stroke-linejoin='round'/><rect x='3' y='21.5' width='32' height='8.5' rx='4.2' fill='#fff' stroke='#000' stroke-width='1.8'/><circle cx='33' cy='7' r='4.6' fill='#fff' stroke='#000' stroke-width='1.8'/></g></g></svg><span class="ci-pcw"><i class="ci-pc"></i></span><span class="ci-dust"><i style="--dx:46px;--dy:-38px"></i><i style="--dx:64px;--dy:-6px"></i><i style="--dx:52px;--dy:30px"></i><i style="--dx:18px;--dy:48px"></i><i style="--dx:-14px;--dy:44px"></i><i style="--dx:30px;--dy:-58px"></i><i style="--dx:72px;--dy:18px"></i><i style="--dx:-6px;--dy:-46px"></i></span><span class="ci-pop"><i class="p1">★</i><i class="p2">✦</i><i class="p3">★</i><i class="p4">✸</i><i class="p5">✦</i><i class="p6">★</i></span></div><p class="ci-plate"><b>I AM OAT</b><small>ENGLISH CLASS · ม.4–6</small></p><p class="ci-tag">✏️ Let's learn together!</p></div><i class="ci-tray"></i><span class="ci-snow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    <script>(function(){var c=document.getElementById('chalkIntro');if(!c)return;var skip=document.documentElement.classList.contains('lite')||!!location.hash;try{skip=skip||sessionStorage.getItem('oatIntro')==='1'||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);sessionStorage.setItem('oatIntro','1');}catch(e){}if(skip){c.parentNode.removeChild(c);return;}c.classList.add('ci-go');setTimeout(function(){if(c.parentNode)c.parentNode.removeChild(c);},3250);})();</script>
     <div class="bg-fixed-layer"></div>
     <div class="starfield" aria-hidden="true"></div>
 
@@ -10192,7 +10432,7 @@
                 <h1 class="nav-word"><span class="nw-t">I AM <span class="nav-accent">OAT</span></span> <span class="nv-flag" aria-hidden="true">🇬🇧</span></h1>
             </div>
             <div class="nav-links" role="group" aria-label="ไปยังโซนต่างๆ">
-                <a href="#sec-deadline" class="nav-link" data-sec="sec-deadline" style="--nc:#fde047;" title="Deadline" onclick="return goSec_('sec-deadline')"><span aria-hidden="true">⏰</span><b>DEADLINE</b></a>
+                <a href="#sec-deadline" class="nav-link" data-sec="sec-deadline" style="--nc:#fde047;" title="Deadline" onclick="return goSec_('sec-deadline')"><span aria-hidden="true">⏰</span><b>DEADLINE</b><i class="nv-cnt" id="navDlCnt" aria-hidden="true" hidden></i></a>
                 <a href="#scoreStudentsSection" class="nav-link" data-sec="scoreStudentsSection" style="--nc:#c4b5fd;" title="คะแนน" onclick="return goSec_('scoreStudentsSection')"><span aria-hidden="true">🏆</span><b>SCORES</b></a>
                 <a href="#sec-schedule" class="nav-link" data-sec="sec-schedule" style="--nc:#7dd3fc;" title="ตารางเรียน" onclick="return goSec_('sec-schedule')"><span aria-hidden="true">🗓️</span><b>SCHEDULE</b></a>
                 <a href="#sec-quiz" class="nav-link" data-sec="sec-quiz" style="--nc:#f9a8d4;" title="Quiz" onclick="return goSec_('sec-quiz')"><span aria-hidden="true">🎮</span><b>QUIZ</b></a>
@@ -10226,7 +10466,7 @@
             <span class="ai-word" aria-hidden="true">ENGLISH</span>
             <i class="ai-beam" aria-hidden="true"></i>
             <i class="ai-spk s1" aria-hidden="true"></i><i class="ai-spk s2" aria-hidden="true"></i><i class="ai-spk s3" aria-hidden="true"></i><i class="ai-spk s4" aria-hidden="true"></i><i class="ai-spk s5" aria-hidden="true"></i>
-            <i class="ai-corners" aria-hidden="true"></i><span class="hc-fx" aria-hidden="true"><i class="cb-gc g1"></i><i class="cb-gc g2"></i><i class="cb-gc g3"></i><i class="cb-gc g4"></i><i class="hc-sw s1">✦</i><i class="hc-sw s2">✦</i><i class="hc-sw s3">✦</i><i class="hc-bunt"></i><i class="hc-light l1"></i><i class="hc-light l2"></i><i class="hc-clock"><b></b></i><i class="hc-plane">✈️</i><i class="hc-tw t1">✦</i><i class="hc-tw t2">✦</i><i class="hc-tw t3">✦</i><i class="hc-tw t4">✦</i><i class="hc-chalk c1">A+</i><i class="hc-chalk c2">ABC</i><i class="hc-chalk c3">☺</i><i class="hc-tray"><b class="k1"></b><b class="k2"></b><b class="k3"></b><b class="er"></b></i><i class="hc-dust u1"></i><i class="hc-dust u2"></i><i class="hc-dust u3"></i><i class="hc-dust u4"></i><i class="hc-desk d1">🍎</i><i class="hc-desk d2">📚</i><i class="hc-desk d3">🌏</i><i class="hc-desk d4">✏️</i></span>
+            <i class="ai-corners" aria-hidden="true"></i><i class="xm-lights xm-hl" aria-hidden="true"></i><i class="xm-sleigh xs-hero" id="xmSleighHero" aria-hidden="true"><b></b></i><i class="xm-snow xm-s-hero" aria-hidden="true"></i><span class="hc-fx" aria-hidden="true"><i class="cb-gc g1"></i><i class="cb-gc g2"></i><i class="cb-gc g3"></i><i class="cb-gc g4"></i><i class="hc-sw s1">✦</i><i class="hc-sw s2">✦</i><i class="hc-sw s3">✦</i><i class="hc-bunt"></i><i class="hc-light l1"></i><i class="hc-light l2"></i><i class="hc-clock"><b></b></i><i class="hc-plane">✈️</i><i class="hc-tw t1">✦</i><i class="hc-tw t2">✦</i><i class="hc-tw t3">✦</i><i class="hc-tw t4">✦</i><i class="hc-chalk c1">A+</i><i class="hc-chalk c2">ABC</i><i class="hc-chalk c3">☺</i><i class="hc-tray"><b class="k1"></b><b class="k2"></b><b class="k3"></b><b class="er"></b></i><i class="hc-dust u1"></i><i class="hc-dust u2"></i><i class="hc-dust u3"></i><i class="hc-dust u4"></i><i class="hc-desk d1">🍎</i><i class="hc-desk d2">📚</i><i class="hc-desk d3">🌏</i><i class="hc-desk d4">✏️</i></span>
             <div class="ai-grid">
                 <div class="ai-photo">
                     <i class="ai-burst" aria-hidden="true"></i>
@@ -10254,7 +10494,7 @@
                     <div class="ai-top">
                         <span class="ai-logo hx-in"><img src="https://i.postimg.cc/ydtX6mMS/logo.png" alt="ตราโรงเรียนธนาคารออมสิน" decoding="async" data-img-slot="logo" onerror="if(!window.hubImgErr_||!hubImgErr_(this)){this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27120%27%20height=%27120%27%20viewBox=%270%200%20120%20120%27%3E%3Ccircle%20cx=%2760%27%20cy=%2760%27%20r=%2760%27%20fill=%27%23ffffff%27/%3E%3Ctext%20x=%2760%27%20y=%2764%27%20font-size=%2764%27%20text-anchor=%27middle%27%20dominant-baseline=%27middle%27%3E%F0%9F%8F%AB%3C/text%3E%3C/svg%3E'}"></span>
                         <span class="ai-chip wel hx-in">WELCOME 🏀</span>
-                        <span class="ai-chip live hx-in"><i class="live-dot"></i>ONLINE NOW</span>
+                        <span class="ai-chip live hx-in"><i class="live-dot"></i>ONLINE NOW</span><button type="button" class="xm-sign" onclick="xmSnow_()" title="แตะให้หิมะตก ❄"><b class="xm-l1">MERRY CHRISTMAS</b><b class="xm-l2">&amp; HAPPY NEW YEAR <u class="xm-yr">2027</u></b><small class="xm-l3" id="xmCount"></small></button>
                     </div>
                     <h1 class="ai-title" aria-label="HELLO HUMAN!"><span class="t1 hx-in" data-text="HELLO" aria-hidden="true"><b data-l="H">H</b><b data-l="E">E</b><b data-l="L">L</b><b data-l="L">L</b><b data-l="O">O</b></span> <span class="t2 hx-in" data-text="HUMAN!" aria-hidden="true"><b data-l="H">H</b><b data-l="U">U</b><b data-l="M">M</b><b data-l="A">A</b><b data-l="N">N</b><b data-l="!">!</b></span><span class="wave-hand" aria-hidden="true">👋</span></h1>
                     <div class="ai-name hx-in"><i class="hc-nshine" aria-hidden="true"></i><span class="ai-name-in">T.JAKRAPONG SUTTIPRAPA <span class="hx-flag" aria-hidden="true">🇬🇧</span></span></div>
@@ -10311,6 +10551,7 @@
                  งานแต่ละชิ้น = เที่ยวบิน: FINAL CALL (ส่งวันนี้) / BOARDING (อีก 1–3 วัน) / ON TIME (4–7 วัน) / SCHEDULED (ไกลกว่านั้น) / DELAYED (เลยกำหนด) / TBA (ไม่ระบุวัน)
                  นับถอยหลังแบบ D-DAY / D-3 / +5 บนป้ายพลิก — ลวดลายทั้งหมดเป็นภาพนิ่ง ของที่ขยับมีแค่ไฟกะพริบของงานที่ต้องส่งวันนี้ -->
             <div class="fb-card animate-bounce-up delay-400">
+                <i class="xm-snow xm-s-fb" aria-hidden="true"></i>
                 <i class="fb-dots" aria-hidden="true"></i>
                 <i class="fb-cloud c1" aria-hidden="true"></i><i class="fb-cloud c2" aria-hidden="true"></i>
                 <svg class="fb-route" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><path class="fb-route-line" d="M6 112 C 90 108, 170 70, 268 18"/><g class="fb-plane"><path class="fb-route-plane" transform="translate(262 4) rotate(60 12 12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></g></svg>
@@ -10351,7 +10592,7 @@
                 <i class="rw-valance" aria-hidden="true"></i><i class="rw-drape l" aria-hidden="true"></i><i class="rw-drape r" aria-hidden="true"></i>
                 <span class="rw-kick">🎲 RANDOM PICKER · เกมสุ่ม</span>
                 <div class="rw-stage" id="rwStage">
-                    <i class="rw-rays" aria-hidden="true"></i><i class="rw-orbit o1" aria-hidden="true"></i><i class="rw-orbit o2" aria-hidden="true"></i>
+                    <i class="rw-rays" aria-hidden="true"></i><i class="xm-what" aria-hidden="true"></i><i class="rw-orbit o1" aria-hidden="true"></i><i class="rw-orbit o2" aria-hidden="true"></i>
                     <button type="button" class="rw-rim" id="rwSpin" aria-label="หมุนวงล้อ ลองสุ่มห้องเรียน 1 ห้อง">
                         <svg class="rw-bulbs" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="b1" cx="50" cy="50" r="47.4"/><circle class="b2" cx="50" cy="50" r="47.4"/></svg>
                         <span class="rw-wheel" id="rwWheel" aria-hidden="true"><span class="g4" style="--a:15deg">4/1</span><span class="g4" style="--a:45deg">4/2</span><span class="g4" style="--a:75deg">4/3</span><span class="g4" style="--a:105deg">4/4</span><span class="g5" style="--a:135deg">5/1</span><span class="g5" style="--a:165deg">5/2</span><span class="g5" style="--a:195deg">5/3</span><span class="g5" style="--a:225deg">5/4</span><span class="g6" style="--a:255deg">6/1</span><span class="g6" style="--a:285deg">6/2</span><span class="g6" style="--a:315deg">6/3</span><span class="g6" style="--a:345deg">6/4</span></span>
@@ -10374,6 +10615,7 @@
              มือถือ: แท็บ WORLD 1–3 เลือกดาวทีละดวง (จำชั้นที่เลือกไว้เหมือนเดิม)
              ลวดลายทั้งหมดเป็นภาพนิ่ง — ของที่ขยับมีแค่ดวงจันทร์เด้งเข้าตอนโหลด (ครั้งเดียว) + ดาวกะพริบ + ป้าย "ล่าสุด" -->
         <div id="scoreStudentsSection" class="st-card animate-bounce-up delay-200">
+            <i class="xm-sleigh xs-space" id="xmSleighSpace" aria-hidden="true"><b></b></i>
             <i class="gx-shoot s1" aria-hidden="true"></i><i class="gx-shoot s2" aria-hidden="true"></i>
             <i class="sw-sky" aria-hidden="true"></i>
             <i class="gx-nebula" aria-hidden="true"></i>
@@ -10447,6 +10689,7 @@
              ล่าง: กระดานไม้ก๊อกกรอบไม้ 2 แผ่น ปักหมุดหัวกระดาษสมุด + ตารางเป็นรูปโพลารอยด์ติดเทป + ห้องเรียนเป็นกระดาษโน้ตสีประจำชั้น
              ปุ่ม/ฟังก์ชันเดิมครบ (เลือกชั้น → เลือกห้อง → ดูตาราง / แตะเพื่อดูภาพเต็ม) ลวดลายทั้งหมดเป็นภาพนิ่ง ไม่มีแอนิเมชันวน -->
         <div id="sec-schedule" class="cb-wall">
+            <i class="xm-snow xm-s-cb" aria-hidden="true"></i>
             <div class="cb-time" id="schoolClock">
                 <i class="cb-bunt" aria-hidden="true"></i><i class="cb-doodle" aria-hidden="true"></i><i class="cb-gc g1" aria-hidden="true"></i><i class="cb-gc g2" aria-hidden="true"></i><i class="cb-gc g3" aria-hidden="true"></i><i class="cb-gc g4" aria-hidden="true"></i><span class="cb-chalk" aria-hidden="true">Good morning, class! ☀</span><i class="cb-star s1" aria-hidden="true"></i><i class="cb-star s2" aria-hidden="true"></i><i class="cb-star s3" aria-hidden="true"></i>
                 <div class="cb-clock" aria-hidden="true"><i class="cb-hh" id="scHour"></i><i class="cb-mm" id="scMin"></i><i class="cb-ss" id="scSec"></i></div>
@@ -10554,6 +10797,7 @@
              ลวดลายทั้งหมดเป็นภาพนิ่ง ของที่ขยับมีแค่ไฟรอบป้าย (สลับดวง) + INSERT COIN กะพริบ (opacity ล้วน หยุดเองนอกจอ/โหมดเย็นเครื่อง) -->
         <section id="sec-quiz" class="qb-zone">
           <div class="qb-room">
+            <i class="xm-snow xm-s-qb" aria-hidden="true"></i>
             <span class="qb-fx" aria-hidden="true"><i class="q1-lights"></i><i class="q1-stars l"></i><i class="q1-stars r"></i><i class="q1-shelf"></i><i class="q1-cup"></i><i class="q1-plane p1"></i><i class="q1-plane p2"></i><i class="q1-studs"></i><i class="qb-plane">✈</i><i class="qb-conf c1"></i><i class="qb-conf c2"></i><i class="qb-conf c3"></i><i class="qb-conf c4"></i><i class="qb-conf c5"></i><i class="qb-conf c6"></i><i class="qb-hang h1">⭐</i><i class="qb-hang h2">🌙</i><i class="qb-hang h3">⭐</i><i class="qb-hang h4">☁️</i><span class="qb-clock"><i class="h"></i><i class="m"></i><i class="sx"></i></span><i class="qb-bub b1">A+</i><i class="qb-bub b2">ABC</i><i class="qb-bub b3">100</i></span>
             <div class="qb-abc" aria-hidden="true"><i style="--r:-4deg">A</i><i style="--r:3deg">B</i><i style="--r:-2deg">C</i><i style="--r:4deg">D</i><i style="--r:-3deg">E</i><i style="--r:2deg">F</i><i style="--r:-4deg">G</i><i style="--r:3deg">H</i><i style="--r:-2deg">I</i><i style="--r:4deg">J</i><i style="--r:-3deg">K</i><i style="--r:2deg">L</i><i style="--r:-4deg">M</i><i style="--r:3deg">N</i></div>
             <i class="qb-win l" aria-hidden="true"></i><i class="qb-win r" aria-hidden="true"></i>
@@ -10625,11 +10869,12 @@
              จอใหญ่ = ตู้สูงเรียงกัน / มือถือ-แท็บเล็ต = ตู้ประตูกว้าง (แบบล็อกเกอร์ 2 ชั้น) — ชี้เมาส์แล้วประตูแง้มเห็นของในตู้ (transform ครั้งเดียว ไม่มีแอนิเมชันวน)
              ปุ่ม/ลิงก์เดิมทุกตัว (คงกลุ่ม qa-grid / qa-grid2 ไว้ แต่ให้ตู้ทั้ง 5 เรียงในแถวเดียวกันด้วย display: contents) -->
         <section id="sec-links" class="bb-wall">
+            <i class="xm-snow xm-s-hub" aria-hidden="true"></i>
             <div class="bb-cork">
                 <i class="bb-star" aria-hidden="true"></i>
                 <i class="bb-aplus" aria-hidden="true">A+</i>
                 <span class="bb-note" aria-hidden="true">You can<br>do it! <em>💪</em></span>
-                <i class="bb-tack k1" aria-hidden="true"></i><i class="bb-tack k2" aria-hidden="true"></i><span class="bh-fx" aria-hidden="true"><i class="bh-bunt"></i><i class="bh-hang h1">⭐</i><i class="bh-hang h2">🌟</i><i class="bh-hang h3">⭐</i><i class="bh-plane">✈️</i><i class="bh-tw t1">✦</i><i class="bh-tw t2">✦</i><i class="bh-tw t3">✦</i><i class="bh-tw t4">✦</i><i class="bh-light l1"></i><i class="bh-light l2"></i></span>
+                <i class="bb-tack k1" aria-hidden="true"></i><i class="bb-tack k2" aria-hidden="true"></i><span class="bh-fx" aria-hidden="true"><i class="bh-bunt"></i><i class="xm-lights"></i><i class="xm-lights xm-tw"></i><i class="bh-hang h1">⭐</i><i class="bh-hang h2">🌟</i><i class="bh-hang h3">⭐</i><i class="bh-plane">✈️</i><i class="bh-tw t1">✦</i><i class="bh-tw t2">✦</i><i class="bh-tw t3">✦</i><i class="bh-tw t4">✦</i><i class="bh-light l1"></i><i class="bh-light l2"></i></span>
                 <span class="hb2" aria-hidden="true">
                     <span class="hb2-todo"><b>✏️ TO-DO วันนี้</b><i class="ok">เช็กงานค้าง</i><i class="ok">ส่งงานให้ทัน</i><i>ทบทวนบทเรียน</i></span>
                     <span class="hb2-pola"><span class="hb2-ph"><svg class="hb2-svg" viewBox="0 0 100 79" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="100" height="80" fill="#fdf0cf"/><rect y="62" width="100" height="18" fill="#f5d9a0"/><rect x="10" y="4" width="80" height="35" rx="2" fill="#2f6b4f" stroke="#a0642c" stroke-width="2.6"/><path d="M17 33q9-3 20 0M58 10q9-2.5 18 .5" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="3.2" stroke-linecap="round"/><text x="49" y="23.5" text-anchor="middle" font-family="Kanit,sans-serif" font-weight="800" font-size="12.5" fill="#fffdf2" transform="rotate(-4 49 20)">Hello!</text><path d="M33 28.2q4 2.2 8 0t8 0t8 0t8 0" fill="none" stroke="#fde047" stroke-width="1.5" stroke-linecap="round"/><path d="M19 8.3L20.06 11.04L22.99 11.2L20.71 13.06L21.47 15.9L19 14.3L16.53 15.9L17.29 13.06L15.01 11.2L17.94 11.04Z" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1" stroke-linejoin="round"/><g transform="rotate(8 82 12)"><rect x="76" y="8.5" width="11" height="7" fill="#1e40af" stroke="#0f172a" stroke-width=".6"/><path d="M76 8.5L87 15.5M87 8.5L76 15.5" stroke="#fff" stroke-width="1.5"/><path d="M76 8.5L87 15.5M87 8.5L76 15.5" stroke="#dc2626" stroke-width=".5"/><path d="M81.5 8.5V15.5M76 12H87" stroke="#fff" stroke-width="2.2"/><path d="M81.5 8.5V15.5M76 12H87" stroke="#dc2626" stroke-width="1.2"/><circle cx="76.6" cy="9" r="1.1" fill="#f43f5e" stroke="#0f172a" stroke-width=".5"/></g><rect x="8" y="38.2" width="84" height="3.2" rx="1.2" fill="#7c4a1e"/><rect x="22" y="36.4" width="6" height="1.9" rx=".9" fill="#fff"/><rect x="29.5" y="36.6" width="4" height="1.7" rx=".8" fill="#fda4af"/><rect x="70" y="35.4" width="8" height="2.9" rx=".7" fill="#facc15" stroke="#1f2937" stroke-width=".6"/><rect x="70" y="37.2" width="8" height="1.1" fill="#475569"/><path d="M5.5 80V67Q5.5 60.2 12 60.2H20Q26.5 60.2 26.5 67V80Z" fill="#ef4444" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M12.8 60.4L16 64L19.2 60.4" fill="#fff" stroke="#1f2937" stroke-width=".8" stroke-linejoin="round"/><circle cx="16" cy="52" r="7.2" fill="#f9d3b0" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M8.6 51.8C8 42.4 24 42.4 23.4 51.8C21.4 48.6 17.5 47.6 14.5 48.8C12.2 49.6 10 50.6 8.6 51.8Z" fill="#1f2937" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><circle cx="13.2" cy="52.9" r="1" fill="#1f2937"/><circle cx="18.8" cy="52.9" r="1" fill="#1f2937"/><circle cx="11.4" cy="55.4" r="1.35" fill="#fb7185" fill-opacity=".5"/><circle cx="20.6" cy="55.4" r="1.35" fill="#fb7185" fill-opacity=".5"/><path d="M13.5 55.5Q16 58 18.5 55.5" fill="none" stroke="#1f2937" stroke-width="1" stroke-linecap="round"/><path d="M24.6 54V48.5A8.4 8.4 0 0 1 41.4 48.5V54Q41.4 56.1 39.4 56.1H26.6Q24.6 56.1 24.6 54Z" fill="#4a2c17" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M22.5 80V64.5Q22.5 57.7 29 57.7H37Q43.5 57.7 43.5 64.5V80Z" fill="#3b82f6" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M29.8 57.9L33 61.5L36.2 57.9" fill="#fff" stroke="#1f2937" stroke-width=".8" stroke-linejoin="round"/><circle cx="33" cy="49.5" r="7.2" fill="#f1c193" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M25.7 49.1A7.3 7.3 0 0 1 40.3 49.1Q36.6 45.7 33 46.3Q29.4 45.7 25.7 49.1Z" fill="#4a2c17" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><circle cx="30.2" cy="50.4" r="1" fill="#1f2937"/><circle cx="35.8" cy="50.4" r="1" fill="#1f2937"/><circle cx="28.4" cy="52.9" r="1.35" fill="#fb7185" fill-opacity=".5"/><circle cx="37.6" cy="52.9" r="1.35" fill="#fb7185" fill-opacity=".5"/><path d="M30.4 52.8Q33 57.1 35.6 52.8Z" fill="#be123c" stroke="#1f2937" stroke-width=".8" stroke-linejoin="round"/><path d="M36.2 42.9l2.6 1.4l-2.6 1.4z M41.4 42.9l-2.6 1.4l2.6 1.4z" fill="#f472b6" stroke="#1f2937" stroke-width=".7" stroke-linejoin="round"/><circle cx="41" cy="46" r="3.3" fill="#1f2937" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><circle cx="59" cy="46" r="3.3" fill="#1f2937" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M39.5 80V62.5Q39.5 55.7 46 55.7H54Q60.5 55.7 60.5 62.5V80Z" fill="#22c55e" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M46.8 55.9L50 59.5L53.2 55.9" fill="#fff" stroke="#1f2937" stroke-width=".8" stroke-linejoin="round"/><circle cx="50" cy="47.5" r="7.2" fill="#fbdcc0" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M42.7 47.1A7.3 7.3 0 0 1 57.3 47.1Q53.6 43.7 50 44.3Q46.4 43.7 42.7 47.1Z" fill="#1f2937" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><circle cx="47.2" cy="48.4" r="1" fill="#1f2937"/><circle cx="52.8" cy="48.4" r="1" fill="#1f2937"/><circle cx="45.4" cy="50.9" r="1.35" fill="#fb7185" fill-opacity=".5"/><circle cx="54.6" cy="50.9" r="1.35" fill="#fb7185" fill-opacity=".5"/><path d="M47.4 50.8Q50 55.1 52.6 50.8Z" fill="#be123c" stroke="#1f2937" stroke-width=".8" stroke-linejoin="round"/><circle cx="43.6" cy="44.9" r="1.1" fill="#facc15" stroke="#1f2937" stroke-width=".6"/><circle cx="56.4" cy="44.9" r="1.1" fill="#facc15" stroke="#1f2937" stroke-width=".6"/><path d="M56.5 80V64.5Q56.5 57.7 63 57.7H71Q77.5 57.7 77.5 64.5V80Z" fill="#fb923c" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M63.8 57.9L67 61.5L70.2 57.9" fill="#fff" stroke="#1f2937" stroke-width=".8" stroke-linejoin="round"/><circle cx="67" cy="49.5" r="7.2" fill="#e8b088" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M59.6 50C58.8 39.7 75.2 39.7 74.4 50C73.6 46.9 70 44.9 64.8 45.1C62.4 46.5 60.6 48.1 59.6 50Z" fill="#6b3f1d" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><circle cx="64.2" cy="50.4" r="2.3" fill="#fff" fill-opacity=".55" stroke="#1f2937" stroke-width=".9"/><circle cx="69.8" cy="50.4" r="2.3" fill="#fff" fill-opacity=".55" stroke="#1f2937" stroke-width=".9"/><path d="M66.5 50.4H67.5" stroke="#1f2937" stroke-width=".9"/><circle cx="64.2" cy="50.4" r="1" fill="#1f2937"/><circle cx="69.8" cy="50.4" r="1" fill="#1f2937"/><circle cx="62.4" cy="52.9" r="1.35" fill="#fb7185" fill-opacity=".5"/><circle cx="71.6" cy="52.9" r="1.35" fill="#fb7185" fill-opacity=".5"/><path d="M64.5 53Q67 55.5 69.5 53" fill="none" stroke="#1f2937" stroke-width="1" stroke-linecap="round"/><path d="M75.4 62V51A8.6 8.6 0 0 1 92.6 51V62Z" fill="#2b1a10" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M73.5 80V67Q73.5 60.2 80 60.2H88Q94.5 60.2 94.5 67V80Z" fill="#a855f7" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M80.8 60.4L84 64L87.2 60.4" fill="#fff" stroke="#1f2937" stroke-width=".8" stroke-linejoin="round"/><path d="M92.6 65Q96 60 94.2 52.8" fill="none" stroke="#1f2937" stroke-width="4.6" stroke-linecap="round"/><path d="M92.6 65Q96 60 94.2 52.8" fill="none" stroke="#a855f7" stroke-width="2.8" stroke-linecap="round"/><circle cx="94.2" cy="51" r="2.4" fill="#f7cfa8" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><circle cx="84" cy="52" r="7.2" fill="#f7cfa8" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><path d="M76.7 51.6A7.3 7.3 0 0 1 91.3 51.6Q87.6 48.2 84 48.8Q80.4 48.2 76.7 51.6Z" fill="#2b1a10" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/><circle cx="81.2" cy="52.9" r="1" fill="#1f2937"/><circle cx="86.8" cy="52.9" r="1" fill="#1f2937"/><circle cx="79.4" cy="55.4" r="1.35" fill="#fb7185" fill-opacity=".5"/><circle cx="88.6" cy="55.4" r="1.35" fill="#fb7185" fill-opacity=".5"/><path d="M81.5 55.5Q84 58 86.5 55.5" fill="none" stroke="#1f2937" stroke-width="1" stroke-linecap="round"/><path d="M77.4 48.6Q84 42.4 90.6 48.6" fill="none" stroke="#ef4444" stroke-width="1.6" stroke-linecap="round"/><path d="M0 0H44L0 36Z" fill="#fff" fill-opacity=".14"/></svg></span><small>English Class ♡</small></span>
@@ -10708,17 +10953,21 @@
             <i class="tn-rings" aria-hidden="true"></i>
             <i class="tn-clip" aria-hidden="true"></i>
             <i class="tn-mug" aria-hidden="true"></i>
+            <i class="tn-pen" aria-hidden="true"></i><i class="tn-hlr" aria-hidden="true"></i><i class="tn-wt" aria-hidden="true"></i>
+            <span class="tn-plane" aria-hidden="true"><svg viewBox="0 0 150 60"><path class="tr" d="M4 52 C 40 58, 60 20, 104 26"/><path class="pl" d="M104 14 L146 22 L112 40 L114 28 Z M114 28 L146 22"/></svg></span>
+            <span class="tn-date" aria-hidden="true">Date: <u id="tnDate">วันนี้</u></span>
+            <span class="tn-post" aria-hidden="true"><b>อย่าลืม! 📌</b><i class="ok">เช็กงานค้าง</i><i class="ok">กรอกคะแนน</i><i>อัปเดต Deadline</i></span>
             <div class="tn-head">
                 <span class="tn-tape">👨‍🏫 โหมดครู · ปุ่มจัดการข้อมูลต้องใช้รหัสครู</span>
-                <h2 class="tn-title font-black"><span class="tn-hl">TEACHER TOOLS</span><i class="tn-check" aria-hidden="true">✓</i></h2>
+                <h2 class="tn-title font-black"><span class="tn-hl">TEACHER TOOLS</span><i class="tn-check" aria-hidden="true">✓</i><span class="tn-stamp" aria-hidden="true">CHECKED<small>KRU OAT ✓</small></span></h2>
                 <span class="tn-doodle d1" aria-hidden="true">☆</span><span class="tn-doodle d2" aria-hidden="true">☺</span><span class="tn-doodle d3" aria-hidden="true">✎ to-do list</span>
             </div>
             <div class="tn-grid">
-                <button type="button" onclick="openUploadPopup()" class="tn-note n1 is-open"><span class="tn-ico" aria-hidden="true">📤</span><span class="tn-lab">UPLOAD</span><span class="tn-sub">ส่งงาน · ไม่ต้องใส่รหัส</span></button>
-                <button type="button" onclick="checkAdminScores()" class="tn-note n2"><span class="tn-ico" aria-hidden="true">🤖</span><span class="tn-lab">OVERRIDE</span><span class="tn-sub">คะแนนทุกห้อง</span></button>
-                <button type="button" onclick="openQuizAdmin()" class="tn-note n3"><span class="tn-ico" aria-hidden="true">🎲</span><span class="tn-lab">QUIZ</span><span class="tn-sub">จัดการเกมควิซ</span></button>
-                <button type="button" onclick="openDeadlineAdmin()" class="tn-note n4"><span class="tn-ico" aria-hidden="true">📅</span><span class="tn-lab">DEADLINE</span><span class="tn-sub">กำหนดส่งงาน</span></button>
-                <button type="button" onclick="openDashboard()" class="tn-note n5"><span class="tn-ico" aria-hidden="true">📊</span><span class="tn-lab">DASHBOARD</span><span class="tn-sub">ภาพรวมวันนี้</span></button>
+                <button type="button" onclick="openUploadPopup()" class="tn-note n1 is-open"><i class="tn-stk" style="--sc:#facc15" aria-hidden="true">★</i><i class="tn-tab" aria-hidden="true">ทุกคน</i><span class="tn-ico" aria-hidden="true">📤</span><span class="tn-lab">UPLOAD</span><span class="tn-sub">ส่งงาน · ไม่ต้องใส่รหัส</span></button>
+                <button type="button" onclick="checkAdminScores()" class="tn-note n2"><i class="tn-stk" style="--sc:#f9a8d4" aria-hidden="true">♥</i><i class="tn-tab" aria-hidden="true">เฉพาะครู</i><span class="tn-ico" aria-hidden="true">🤖</span><span class="tn-lab">OVERRIDE</span><span class="tn-sub">คะแนนทุกห้อง</span></button>
+                <button type="button" onclick="openQuizAdmin()" class="tn-note n3"><i class="tn-stk" style="--sc:#86efac" aria-hidden="true">✓</i><i class="tn-tab" aria-hidden="true">เฉพาะครู</i><span class="tn-ico" aria-hidden="true">🎲</span><span class="tn-lab">QUIZ</span><span class="tn-sub">จัดการเกมควิซ</span></button>
+                <button type="button" onclick="openDeadlineAdmin()" class="tn-note n4"><i class="tn-stk" style="--sc:#fca5a5" aria-hidden="true">!</i><i class="tn-tab" aria-hidden="true">เฉพาะครู</i><span class="tn-ico" aria-hidden="true">📅</span><span class="tn-lab">DEADLINE</span><span class="tn-sub">กำหนดส่งงาน</span></button>
+                <button type="button" onclick="openDashboard()" class="tn-note n5"><i class="tn-stk" style="--sc:#7dd3fc" aria-hidden="true">☺</i><i class="tn-tab" aria-hidden="true">เฉพาะครู</i><span class="tn-ico" aria-hidden="true">📊</span><span class="tn-lab">DASHBOARD</span><span class="tn-sub">ภาพรวมวันนี้</span></button>
             </div>
         </section>
 
@@ -10726,14 +10975,17 @@
              ลวดลายทั้งหมดเป็นภาพนิ่ง วาดครั้งเดียว ไม่มีแอนิเมชันวนซ้ำ จึงไม่กินเครื่อง -->
         <footer id="sec-footer" class="ft">
             <div class="ft-board">
+                <i class="xm-snow xm-s-ft" aria-hidden="true"></i>
                 <div class="ft-slate">
+                    <i class="xm-lights ft-xl" aria-hidden="true"></i><i class="xm-lights xm-tw ft-xl" aria-hidden="true"></i>
                     <div class="ft-bunting" aria-hidden="true"><i class="x2">★</i><i class="x1">★</i><i>E</i><i>N</i><i>G</i><i>L</i><i>I</i><i>S</i><i>H</i><i class="bang">!</i><i class="cl hrt">♥</i><i class="cl">C</i><i class="cl">L</i><i class="cl">A</i><i class="cl">S</i><i class="cl">S</i><i class="x1">★</i><i class="x2">★</i></div>
                     <i class="ft-hello" aria-hidden="true">Hello, class!</i>
                     <svg class="ft-doodle dd1" viewBox="0 0 150 64" aria-hidden="true"><text x="2" y="50" font-size="46">ABC</text><path d="M128 8 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z"/></svg>
-                    <svg class="ft-doodle dd2" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25"/><path d="M20 24 v3 M40 24 v3 M18 36 q12 12 24 0"/></svg>
+                    <svg class="xm-sman" viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="70" r="24"/><circle cx="40" cy="32" r="16"/><path d="M33 29 v2 M47 29 v2 M34 38 q6 5 12 0 M40 33 l12 3 -12 1 M18 52 l-12 -10 M62 52 l12 -10 M40 60 v1 M40 70 v1 M40 80 v1 M26 18 h28 M30 18 v-12 h20 v12"/></svg><i class="xm-flk f1" aria-hidden="true">❄</i><i class="xm-flk f2" aria-hidden="true">❄</i><i class="xm-flk f3" aria-hidden="true">✻</i><i class="xm-flk f4" aria-hidden="true">❄</i><svg class="ft-doodle dd2" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25"/><path d="M20 24 v3 M40 24 v3 M18 36 q12 12 24 0"/></svg>
                     <svg class="ft-doodle dd3" viewBox="0 0 120 50" aria-hidden="true"><path d="M6 36 C 30 6, 60 50, 92 22 M80 18 l13 3 -4 12"/></svg>
                     <div class="ft-grid">
                         <div class="ft-main">
+                            <p class="xm-chalk" aria-hidden="true">🎄 <span class="xm-c1">Merry Christmas</span> <span class="xm-c2">&amp; Happy New Year <u class="xm-yr">2027</u>!</span> ❄️</p>
                             <p class="ft-kick">✎ TODAY'S LESSON · บทเรียนวันนี้</p>
                             <h2 class="ft-title"><span class="c1">SEE YOU</span> <span class="c2">IN CLASS!</span></h2>
                             <p class="ft-msg">ตั้งใจเรียน ส่งงานให้ครบ แล้วเจอกันในห้องนะครับ 😊</p>
@@ -10744,6 +10996,9 @@
                                 <a href="#sec-quiz" class="ft-link" onclick="return goSec_('sec-quiz')"><span aria-hidden="true">🎮</span>Quiz</a>
                                 <a href="#sec-links" class="ft-link" onclick="return goSec_('sec-links')"><span aria-hidden="true">🔗</span>ทางลัด</a>
                             </div>
+                            <p class="ft-quote"><span class="ft-q-tag">💬 QUOTE OF THE DAY · คำคมประจำวัน</span><span class="ft-q-en" id="qotdEn">“Practice makes progress.”</span><small class="ft-q-th" id="qotdTh">ฝึกบ่อย ๆ แล้วจะเก่งขึ้นเรื่อย ๆ</small><button type="button" class="ft-q-btn" onclick="nextQuote_()">🔀 สุ่มคำคมใหม่</button></p>
+                            <div class="xm-acts"><button type="button" class="xm-btn snow" onclick="xmSnow_()">❄️ ทำให้หิมะตก</button><button type="button" class="xm-btn gift" id="xmGiftBtn" onclick="xmGift_()" aria-expanded="false" aria-controls="xmGiftCard">🎁 เปิดของขวัญคำศัพท์</button></div>
+                            <div class="xm-gcard" id="xmGiftCard" hidden><span class="xm-g-tag">🎄 CHRISTMAS WORD</span><p class="xm-g-w"><b id="xmGw">reindeer</b> <i id="xmGp">n.</i></p><p class="xm-g-m" id="xmGm">กวางเรนเดียร์</p><p class="xm-g-e" id="xmGe">“Santa's reindeer can fly.”</p></div>
                         </div>
                         <div class="ft-note">
                             <span class="ft-tape" aria-hidden="true"></span>
@@ -10762,9 +11017,9 @@
             </div>
             <!-- (21 ต.ค.) แถบเครดิต = "โต๊ะครู" หน้ากระดานดำ: ป้ายชื่อทองเหลืองบนฐานไม้ + กระดาษโน้ตลิขสิทธิ์ + ปุ่มกลับขึ้นบน + ของบนโต๊ะ (ภาพนิ่ง) -->
             <div class="ft-bar">
-                <span class="ft-props l" aria-hidden="true"><i class="ft-lamp"><b></b></i><i class="ft-books">📚</i><i class="ft-cup">✏️</i></span>
+                <span class="ft-props l" aria-hidden="true"><i class="xm-gifts"></i><i class="ft-lamp"><b></b></i><i class="ft-books">📚</i><i class="ft-cup">✏️</i></span>
                 <i class="ft-spk k1" aria-hidden="true"></i><i class="ft-spk k2" aria-hidden="true"></i><i class="ft-spk k3" aria-hidden="true"></i><i class="ft-spk k4" aria-hidden="true"></i><i class="ft-spk k5" aria-hidden="true"></i>
-                <span class="ft-props r" aria-hidden="true"><i class="ft-paper">A+</i><i class="ft-trophy">🏆</i><i class="ft-mug">☕</i><i class="ft-apple">🍎</i></span>
+                <span class="ft-props r" aria-hidden="true"><i class="xm-tree"></i><i class="ft-paper">A+</i><i class="ft-trophy">🏆</i><i class="ft-mug">☕</i><i class="ft-apple">🍎</i></span>
                 <div class="ft-id">
                     <i class="ft-shine" aria-hidden="true"></i>
                     <svg class="ft-laurel l" viewBox="0 0 64 128" aria-hidden="true" focusable="false"><defs><linearGradient id="ftGoldL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M51.8 126.2 L48.7 124.6 L45.6 122.9 L42.7 120.9 L39.8 118.9 L37.1 116.6 L34.5 114.2 L32.1 111.7 L29.8 109.0 L27.7 106.2 L25.7 103.3 L23.9 100.3 L22.3 97.2 L20.8 94.0 L19.6 90.7 L18.5 87.3 L17.6 83.9 L16.9 80.5 L16.4 77.0 L16.1 73.5 L16.0 70.0 L16.1 66.5 L16.4 63.0 L16.9 59.5 L17.6 56.1 L18.5 52.7 L19.6 49.3 L20.8 46.0 L22.3 42.8 L23.9 39.7 L25.7 36.7 L27.7 33.8 L29.8 31.0 L32.1 28.3 L34.5 25.8 L37.1 23.4 L39.8 21.1 L42.7 19.1 L45.6 17.1 L48.7 15.4 L51.8 13.8"/></g><g fill="url(#ftGoldL)" stroke="#000" stroke-width="1.6"><ellipse cx="38.8" cy="124.3" rx="10.7" ry="4.5" transform="rotate(-182 38.8 124.3)"/><ellipse cx="44.6" cy="116.2" rx="10.7" ry="4.5" transform="rotate(-106 44.6 116.2)"/><ellipse cx="23.9" cy="109.5" rx="10.1" ry="4.2" transform="rotate(-164 23.9 109.5)"/><ellipse cx="32.0" cy="103.6" rx="10.1" ry="4.2" transform="rotate(-88 32.0 103.6)"/><ellipse cx="14.3" cy="90.8" rx="9.6" ry="4.0" transform="rotate(-146 14.3 90.8)"/><ellipse cx="23.8" cy="87.7" rx="9.6" ry="4.0" transform="rotate(-70 23.8 87.7)"/><ellipse cx="11.0" cy="70.0" rx="9.1" ry="3.8" transform="rotate(-128 11.0 70.0)"/><ellipse cx="21.0" cy="70.0" rx="9.1" ry="3.8" transform="rotate(-52 21.0 70.0)"/><ellipse cx="14.3" cy="49.2" rx="8.5" ry="3.6" transform="rotate(-110 14.3 49.2)"/><ellipse cx="23.8" cy="52.3" rx="8.5" ry="3.6" transform="rotate(-34 23.8 52.3)"/><ellipse cx="23.9" cy="30.5" rx="8.0" ry="3.3" transform="rotate(-92 23.9 30.5)"/><ellipse cx="32.0" cy="36.4" rx="8.0" ry="3.3" transform="rotate(-16 32.0 36.4)"/><ellipse cx="38.8" cy="15.7" rx="7.5" ry="3.1" transform="rotate(-74 38.8 15.7)"/><ellipse cx="44.6" cy="23.8" rx="7.5" ry="3.1" transform="rotate(2 44.6 23.8)"/></g></svg><svg class="ft-laurel r" viewBox="0 0 64 128" aria-hidden="true" focusable="false"><defs><linearGradient id="ftGoldR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M51.8 126.2 L48.7 124.6 L45.6 122.9 L42.7 120.9 L39.8 118.9 L37.1 116.6 L34.5 114.2 L32.1 111.7 L29.8 109.0 L27.7 106.2 L25.7 103.3 L23.9 100.3 L22.3 97.2 L20.8 94.0 L19.6 90.7 L18.5 87.3 L17.6 83.9 L16.9 80.5 L16.4 77.0 L16.1 73.5 L16.0 70.0 L16.1 66.5 L16.4 63.0 L16.9 59.5 L17.6 56.1 L18.5 52.7 L19.6 49.3 L20.8 46.0 L22.3 42.8 L23.9 39.7 L25.7 36.7 L27.7 33.8 L29.8 31.0 L32.1 28.3 L34.5 25.8 L37.1 23.4 L39.8 21.1 L42.7 19.1 L45.6 17.1 L48.7 15.4 L51.8 13.8"/></g><g fill="url(#ftGoldR)" stroke="#000" stroke-width="1.6"><ellipse cx="38.8" cy="124.3" rx="10.7" ry="4.5" transform="rotate(-182 38.8 124.3)"/><ellipse cx="44.6" cy="116.2" rx="10.7" ry="4.5" transform="rotate(-106 44.6 116.2)"/><ellipse cx="23.9" cy="109.5" rx="10.1" ry="4.2" transform="rotate(-164 23.9 109.5)"/><ellipse cx="32.0" cy="103.6" rx="10.1" ry="4.2" transform="rotate(-88 32.0 103.6)"/><ellipse cx="14.3" cy="90.8" rx="9.6" ry="4.0" transform="rotate(-146 14.3 90.8)"/><ellipse cx="23.8" cy="87.7" rx="9.6" ry="4.0" transform="rotate(-70 23.8 87.7)"/><ellipse cx="11.0" cy="70.0" rx="9.1" ry="3.8" transform="rotate(-128 11.0 70.0)"/><ellipse cx="21.0" cy="70.0" rx="9.1" ry="3.8" transform="rotate(-52 21.0 70.0)"/><ellipse cx="14.3" cy="49.2" rx="8.5" ry="3.6" transform="rotate(-110 14.3 49.2)"/><ellipse cx="23.8" cy="52.3" rx="8.5" ry="3.6" transform="rotate(-34 23.8 52.3)"/><ellipse cx="23.9" cy="30.5" rx="8.0" ry="3.3" transform="rotate(-92 23.9 30.5)"/><ellipse cx="32.0" cy="36.4" rx="8.0" ry="3.3" transform="rotate(-16 32.0 36.4)"/><ellipse cx="38.8" cy="15.7" rx="7.5" ry="3.1" transform="rotate(-74 38.8 15.7)"/><ellipse cx="44.6" cy="23.8" rx="7.5" ry="3.1" transform="rotate(2 44.6 23.8)"/></g></svg>
@@ -13785,6 +14040,12 @@
         function updateDeadlineUrgentBadge_(count) {
             const badge = document.getElementById('deadlineUrgentBadge');
             if (!badge) return;
+            // (5 ธ.ค.) ตัวเลขเดียวกันขึ้นบนปุ่ม DEADLINE ของแถบเมนูด้วย — เห็นตั้งแต่ยังไม่เลื่อนลงมา
+            var nb = document.getElementById('navDlCnt'), nl = nb && nb.parentNode;
+            if (nb) {
+                if (!count || count <= 0) { nb.hidden = true; if (nl) nl.title = 'Deadline'; }
+                else { var t = count > 9 ? '9+' : String(count); if (nb.hidden || nb.textContent !== t) { nb.textContent = t; nb.hidden = false; nb.classList.remove('nv-pop'); void nb.offsetWidth; nb.classList.add('nv-pop'); if (nl) { nl.classList.remove('nv-urg'); void nl.offsetWidth; nl.classList.add('nv-urg'); } } if (nl) nl.title = 'Deadline · งานด่วน/ใกล้ถึง ' + count + ' งาน'; }
+            }
             if (!count || count <= 0) { badge.classList.add('hidden'); return; }
             badge.textContent = count > 9 ? '9+' : String(count);
             badge.classList.remove('hidden');
@@ -14594,6 +14855,50 @@
             var n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
             return WOTD_[((n % WOTD_.length) + WOTD_.length) % WOTD_.length];
         }
+
+        // (5 ธ.ค.) ลูกเล่นคริสต์มาส — ทำงานเฉพาะ html.xmas: นับถอยหลังบนป้าย · รถเลื่อนซานต้าบินผ่าน (ครั้งเดียว) · ปุ่มหิมะตก (หยุดเอง) · ของขวัญคำศัพท์
+        (function () {
+            var R = document.documentElement;
+            window.xmSnow_ = function () {
+                if (document.querySelector('.xm-fall')) return;
+                var lite = R.classList.contains('lite'), n = lite ? 16 : 34, box = document.createElement('div'), h = '';
+                box.className = 'xm-fall'; box.setAttribute('aria-hidden', 'true');
+                for (var i = 0; i < n; i++) {
+                    var sz = 8 + Math.random() * 14, g = Math.random() < .55 ? '❄' : '•';
+                    h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + sz.toFixed(0) + 'px;animation-delay:' + (Math.random() * 2.6).toFixed(2) + 's;animation-duration:' + (3.6 + Math.random() * 2.6).toFixed(2) + 's;--sx:' + (Math.random() * 60 - 30).toFixed(0) + 'px">' + g + '</i>';
+                }
+                box.innerHTML = h; document.body.appendChild(box);
+                setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 9800);
+            };
+            var W_ = [["reindeer", "n.", "กวางเรนเดียร์", "Santa's reindeer can fly."], ["sleigh", "n.", "เลื่อนหิมะ", "Santa rides a big red sleigh."], ["ornament", "n.", "ของประดับ (ต้นคริสต์มาส)", "We hang ornaments on the tree."], ["wreath", "n.", "พวงหรีดประดับประตู", "There is a wreath on the door."], ["chimney", "n.", "ปล่องไฟ", "Santa comes down the chimney."], ["stocking", "n.", "ถุงเท้ายาวใส่ของขวัญ", "My stocking is full of candy."], ["snowman", "n.", "ตุ๊กตาหิมะ", "Let's build a snowman!"], ["present", "n.", "ของขวัญ", "I wrapped a present for my mom."], ["carol", "n.", "เพลงคริสต์มาส", "We sing carols together."], ["gingerbread", "n.", "ขนมปังขิง", "I made a gingerbread house."], ["candy cane", "n.", "ลูกอมรูปไม้เท้า", "The candy cane is red and white."], ["celebrate", "v.", "เฉลิมฉลอง", "We celebrate the new year with friends."], ["decorate", "v.", "ตกแต่ง", "Let's decorate the classroom."], ["wish", "v./n.", "ปรารถนา / คำอวยพร", "I wish you a merry Christmas."], ["jolly", "adj.", "ร่าเริง สนุกสนาน", "Santa is a jolly man."], ["festive", "adj.", "ครึกครื้นแบบเทศกาล", "The school looks so festive!"], ["countdown", "n.", "การนับถอยหลัง", "The New Year countdown starts at 11:59."], ["resolution", "n.", "ปณิธานปีใหม่", "My New Year's resolution is to read more."], ["fireworks", "n.", "ดอกไม้ไฟ", "We watched the fireworks at midnight."], ["grateful", "adj.", "รู้สึกขอบคุณ", "I am grateful for my teachers."]], wi = -1;
+            window.xmGift_ = function () {
+                var c = document.getElementById('xmGiftCard'), b = document.getElementById('xmGiftBtn'); if (!c) return;
+                wi = (wi + 1 + Math.floor(Math.random() * (W_.length - 1))) % W_.length; var w = W_[wi];
+                document.getElementById('xmGw').textContent = w[0]; document.getElementById('xmGp').textContent = w[1];
+                document.getElementById('xmGm').textContent = w[2]; document.getElementById('xmGe').textContent = '“' + w[3] + '”';
+                c.hidden = false; c.classList.remove('xm-open'); void c.offsetWidth; c.classList.add('xm-open');
+                if (b) { b.textContent = '🎁 เปิดกล่องใหม่'; b.setAttribute('aria-expanded', 'true'); }
+            };
+            if (!R.classList.contains('xmas')) return;
+            try {
+                var d = new Date(), m = d.getMonth(), day = d.getDate(), t = '', el = document.getElementById('xmCount');
+                var mid = new Date(d.getFullYear(), m, day);
+                if (m === 11 && day < 25) t = 'เหลืออีก ' + Math.round((new Date(d.getFullYear(), 11, 25) - mid) / 864e5) + ' วัน ถึงคริสต์มาส 🎄';
+                else if (m === 11 && day === 25) t = 'วันนี้วันคริสต์มาส! 🎅';
+                else if (m === 11) t = 'เหลืออีก ' + Math.round((new Date(d.getFullYear() + 1, 0, 1) - mid) / 864e5) + ' วัน ถึงปีใหม่ 🎉';
+                else if (m === 0 && day === 1) t = 'สวัสดีปีใหม่! 🎉';
+                if (el) { el.textContent = t; el.hidden = !t; }
+            } catch (e) {}
+            var still = R.classList.contains('lite') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+            if (still) return;
+            function fly(id) { var e = document.getElementById(id); if (e && !e.classList.contains('xs-go')) e.classList.add('xs-go'); }
+            setTimeout(function () { fly('xmSleighHero'); }, document.getElementById('chalkIntro') ? 3300 : 1200);
+            var sp = document.getElementById('xmSleighSpace');
+            if (sp && 'IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { fly('xmSleighSpace'); io.disconnect(); } }); }, { threshold: .45 });
+                io.observe(sp.parentNode);
+            }
+        })();
         window.sayWotd_ = function () {
             try {
                 var w = wotdToday_(), ss = window.speechSynthesis;
@@ -14653,6 +14958,31 @@
             document.querySelectorAll('.tk-wotd-w').forEach(function (b) { b.textContent = w[0].toUpperCase(); });
             document.querySelectorAll('.tk-wotd-m').forEach(function (s) { s.textContent = w[2]; });
             if ($('ftYear')) $('ftYear').textContent = String(d.getFullYear() + 543);
+
+            // (5 ธ.ค.) คำคมประจำวัน (เปลี่ยนวันละครั้ง ไม่ตรงจังหวะกับคำศัพท์) · วันที่บนสมุดครู · ข้อความเทศกาลตามวันที่
+            try {
+                var QOTD_ = [["Practice makes progress.", "ฝึกบ่อย ๆ แล้วจะเก่งขึ้นเรื่อย ๆ"], ["Mistakes help you learn.", "ความผิดพลาดช่วยให้เราเรียนรู้"], ["Small steps every day.", "ก้าวเล็ก ๆ ทุกวัน ก็พาไปถึงเป้าหมายได้"], ["Believe you can, and you're halfway there.", "เชื่อว่าทำได้ ก็สำเร็จไปครึ่งทางแล้ว"], ["Don't stop until you're proud.", "อย่าเพิ่งหยุด จนกว่าจะภูมิใจในตัวเอง"], ["Every expert was once a beginner.", "คนเก่งทุกคน เคยเป็นมือใหม่มาก่อน"], ["Dream big. Work hard.", "ฝันให้ไกล แล้วลงมือทำให้เต็มที่"], ["You are capable of amazing things.", "เธอทำเรื่องยอดเยี่ยมได้แน่นอน"], ["Try your best. Forget the rest.", "ทำให้ดีที่สุด เรื่องอื่นปล่อยวาง"], ["Done is better than perfect.", "ทำให้เสร็จ ดีกว่ารอให้สมบูรณ์แบบ"], ["Read a little every day.", "อ่านนิดหน่อยทุกวัน"], ["Ask questions. Stay curious.", "กล้าถาม และอยากรู้อยู่เสมอ"], ["Hard work beats talent.", "ความขยันชนะพรสวรรค์"], ["Be kind to yourself and others.", "ใจดีกับตัวเอง และกับคนอื่น"], ["One word a day, 365 words a year.", "วันละคำ ปีหนึ่งได้ 365 คำ"], ["Success is the sum of small efforts.", "ความสำเร็จ คือผลรวมของความพยายามเล็ก ๆ"], ["Today is a good day to learn something new.", "วันนี้เหมาะจะเรียนรู้สิ่งใหม่"], ["Your only limit is you.", "ขีดจำกัดเดียว คือตัวเราเอง"], ["Speak English, even if it's not perfect.", "พูดภาษาอังกฤษไปเลย ไม่ต้องสมบูรณ์แบบ"], ["It always seems impossible until it's done.", "ทุกอย่างดูเป็นไปไม่ได้ จนกว่าจะทำสำเร็จ"], ["Keep going. You're doing great.", "ไปต่อเลย เธอทำได้ดีมาก"], ["Good things take time.", "สิ่งดี ๆ ต้องใช้เวลา"], ["Make today count.", "ทำให้วันนี้มีความหมาย"], ["Progress, not perfection.", "พัฒนาขึ้นก็พอ ไม่ต้องสมบูรณ์แบบ"], ["The more you read, the more you know.", "ยิ่งอ่านมาก ยิ่งรู้มาก"], ["Never give up on your dreams.", "อย่ายอมแพ้ต่อความฝัน"], ["Learn from yesterday. Live for today.", "เรียนรู้จากเมื่อวาน ใช้ชีวิตเพื่อวันนี้"], ["Great things never come from comfort zones.", "สิ่งยิ่งใหญ่ ไม่ได้เกิดในเซฟโซน"], ["You've got this!", "เธอทำได้อยู่แล้ว!"], ["Teamwork makes the dream work.", "ร่วมมือกัน ฝันก็เป็นจริง"], ["Be brave. Make mistakes. Learn.", "กล้าลอง กล้าผิด แล้วเรียนรู้"]];
+                var qn = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) + 11, q = QOTD_[((qn % QOTD_.length) + QOTD_.length) % QOTD_.length];
+                if ($('qotdEn')) { $('qotdEn').textContent = '“' + q[0] + '”'; $('qotdTh').textContent = q[1]; }
+                var qi = ((qn % QOTD_.length) + QOTD_.length) % QOTD_.length;
+                window.nextQuote_ = function () {
+                    qi = (qi + 1 + Math.floor(Math.random() * (QOTD_.length - 1))) % QOTD_.length;
+                    var box = document.querySelector('.ft-quote'); if (!box) return;
+                    $('qotdEn').textContent = '“' + QOTD_[qi][0] + '”'; $('qotdTh').textContent = QOTD_[qi][1];
+                    box.classList.remove('q-new'); void box.offsetWidth; box.classList.add('q-new');
+                };
+                if ($('tnDate')) $('tnDate').textContent = d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
+                if (document.documentElement.classList.contains('xmas')) {
+                    var mo = d.getMonth(), yr = mo === 11 ? d.getFullYear() + 1 : d.getFullYear(), ny = mo === 0 || d.getDate() >= 26;
+                    document.querySelectorAll('.xm-yr').forEach(function (u) { u.textContent = String(yr); });
+                    if (ny) {
+                        document.querySelectorAll('.xm-l1').forEach(function (e) { e.textContent = 'HAPPY NEW YEAR'; });
+                        document.querySelectorAll('.xm-l2').forEach(function (e) { e.textContent = yr + ' 🎉'; });
+                        document.querySelectorAll('.xm-c1').forEach(function (e) { e.textContent = 'Happy New Year'; });
+                        document.querySelectorAll('.xm-c2').forEach(function (e) { e.textContent = yr + '! 🎉'; });
+                    }
+                }
+            } catch (e) {}
             if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance === 'undefined') { if ($('wotdSay')) $('wotdSay').hidden = true; }
 
             // ระหว่างเลื่อน: เส้นความคืบหน้า / วงรอบปุ่มกลับขึ้นบน / ไฮไลต์โซนบนแถบเมนู
