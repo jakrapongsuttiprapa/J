@@ -6999,10 +6999,10 @@
             background: linear-gradient(90deg, #f9a8d4 0 58%, #cbd5e1 58% 70%, #94a3b8 70% 78%, #cbd5e1 78%); box-shadow: 0 4px 0 0 #000; }
         .qb-pencil::after { content: ''; position: absolute; right: -26px; top: -3px; bottom: -3px; width: 28px; background: #000;
             clip-path: polygon(0 0, 100% 50%, 0 100%); }
-        .qb-tri { position: relative; z-index: 1; font-size: .75rem; }
+        .qb-tri { position: static; font-size: .75rem; }   /* (9 ธ.ค.) static: ให้ปลายไม้ดินสอวัดตำแหน่งจากตัวดินสอ ไม่ใช่จากลูกศร ▶ */
         .qb-pt { position: relative; z-index: 1; }
         @media (hover: hover) { .qb-book:hover .qb-pencil { transform: translateX(8px); } }
-        .qb-pencil > .qb-tri::before { content: ''; position: absolute; right: -40px; top: 50%; width: 22px; height: 28px; margin-top: -14px;
+        .qb-pencil > .qb-tri::before { content: ''; position: absolute; right: -20px; top: 50%; width: 20px; height: 34px; margin-top: -17px; z-index: 1;
             background: linear-gradient(90deg, #fcd9a8 0 64%, #374151 64%); clip-path: polygon(0 0, 100% 50%, 0 100%); }
         /* โต๊ะ */
         .qb-desk { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; margin: 34px -26px 0; padding: 0 34px; color: #fde68a; }
@@ -7026,7 +7026,7 @@
             .qb-label { padding: 36px 6px 10px; margin-top: 26px; } .qb-ico { width: 54px; height: 54px; margin-left: -27px; top: -28px; font-size: 1.6rem; }
             .qb-big { font-size: 2rem; } .qb-lv { font-size: .6rem; letter-spacing: .1em; } .qb-small { font-size: .64rem; padding: 1px 7px; }
             .qb-pencil { height: 34px; margin: 2px 20px 2px 18px; font-size: .78rem; letter-spacing: .08em; } .qb-pencil::before { left: -18px; width: 18px; } .qb-pencil::after { right: -20px; width: 22px; }
-            .qb-pencil > .qb-tri::before { right: -32px; width: 17px; height: 22px; margin-top: -11px; }
+            .qb-pencil > .qb-tri::before { right: -15px; width: 15px; height: 26px; margin-top: -13px; }
             .qb-desk { height: 54px; margin: 30px -12px 0; padding: 0 16px; } .qb-desk b { display: none; } .qb-ruler { width: 120px; }
             .qb-room { background-size: 100% 54px, 100% 8px, auto, auto, auto !important; background-position: 0 100%, 0 calc(100% - 54px), 0 0, 0 0, 0 0 !important; }
         }
