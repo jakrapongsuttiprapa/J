@@ -10822,6 +10822,15 @@
         html body nav.top-nav .nav-pill .nav-brand { border-radius: 20px 14px 14px 20px !important; }   /* ป้ายไม้ด้านซ้ายมนรับโลโก้สี่เหลี่ยม (เดิมโค้งกลมรับเหรียญ) */
         .nav-logo-img { display: block; width: 100%; height: 100%; border-radius: 10px; object-fit: cover; border: 2px solid #fde68a; box-sizing: border-box; }
 
+        /* (10 ธ.ค.) ลื่นขึ้น: กล่องที่มีของขยับวนอยู่ข้างใน ให้เบราว์เซอร์รู้ว่า "ของข้างในไม่ล้นออกนอกกล่อง"
+           → ไม่ต้องแยกชั้นภาพ (layer) ให้ของรอบ ๆ อีกเป็นร้อยชั้น (ทดสอบแล้วว่าไม่มีอะไรล้นกรอบ หน้าตาเหมือนเดิม) */
+        #schoolClock, .cb-clock, .bb-cork, #sec-footer, .ai-chip.live, .gx-sys, .qb-chalk, .qb-title { contain: paint; }
+        /* (10 ธ.ค.) ลดของขยับวนที่แทบมองไม่เห็น: ฝุ่นลอย (จุดเล็ก ๆ) ทั้งเว็บ + ประกายดาวใน HERO ที่ซ้อนกันเกิน — ลดชั้นภาพ/งานการ์ดจอ หน้าตาแทบไม่ต่าง */
+        html body .hc-dust, html body .sx2-dust, html body .qb-dust, html body .gx-dust,
+        html body .ai-spk.s4, html body .ai-spk.s5, html body .hc-tw.t3, html body .hc-tw.t4, html body .hc-sw.s3 { display: none !important; }
+        /* จุดดาวเล็กที่วิ่งวนรอบปุ่มห้อง 12 จุด (SCORE STUDENTS) — ทำให้ต้องแยกชั้นภาพหมวก/ปุ่มห้องอีก ~20 ชั้น */
+        html body #scoreStudentsSection .sx2-orb { display: none !important; }
+
 </style>
     <!-- ★ Tailwind CSS สำเร็จรูป (3.4.19) แทนตัวคอมไพล์สดแบบ CDN: ไม่ต้องคอมไพล์ในเบราว์เซอร์ทุกครั้งที่เปิดเว็บ/เปิดป๊อปอัป
          และไม่พึ่งเซิร์ฟเวอร์ภายนอก (เดิมถ้า cdn.tailwindcss.com ล่ม ทั้งหน้าจะไม่มีสไตล์)
@@ -15391,12 +15400,20 @@
                     var host = el.offsetParent; if (!host || host.querySelector(':scope > xm-d.xp-th2[data-for]')) return;
                     var h = document.createElement('xm-d'); h.className = 'xp xp-hat xp-th2'; h.setAttribute('aria-hidden', 'true'); h.setAttribute('data-for', sel); host.appendChild(h); hats.push([el, h]);
                 }); });
-                function placeHats() { hats.forEach(function (x) { var el = x[0], h = x[1], host = h.parentNode, pic = el.classList.contains('fb-pict'), r = pic ? el.getBoundingClientRect() : firstRect(el); if (!r || !r.width) { h.style.display = 'none'; return; }
-                    // (9 ธ.ค.) DEADLINE: หมวกอยู่บนมุมไอคอนเครื่องบิน (เดิมอยู่บนตัว D แล้วไปทับป้าย DEPARTURES)
-                    if (pic) { var hr0 = host.getBoundingClientRect(), s0 = Math.max(24, Math.min(40, r.height * .58)); h.style.display = ''; h.style.width = s0 + 'px'; h.style.height = (s0 * .8) + 'px'; h.style.left = (r.left - hr0.left - host.clientLeft - s0 * .32) + 'px'; h.style.top = (r.top - hr0.top - host.clientTop - s0 * .5) + 'px'; return; }
-                    var hr = host.getBoundingClientRect(), sz = Math.max(22, Math.min(44, r.height * .62));
-                    h.style.display = ''; h.style.width = sz + 'px'; h.style.height = (sz * .8) + 'px';
-                    h.style.left = (r.left - hr.left - host.clientLeft - sz * .3) + 'px'; h.style.top = (r.top - hr.top - host.clientTop + r.height * .2 - sz * .6) + 'px'; }); }
+                // (10 ธ.ค.) อ่านตำแหน่งทุกหมวกก่อน แล้วค่อยเขียนทีเดียว (เดิมอ่าน-เขียนสลับกัน → เบราว์เซอร์ต้องคำนวณเลย์เอาต์ทั้งหน้าซ้ำทีละหมวก = กระตุกตอนโหลด)
+                function placeHats() {
+                    var W = [];
+                    hats.forEach(function (x) {
+                        var el = x[0], h = x[1], host = h.parentNode, pic = el.classList.contains('fb-pict'), r = pic ? el.getBoundingClientRect() : firstRect(el);
+                        if (!r || !r.width || !host) { W.push([h, null]); return; }
+                        var hr = host.getBoundingClientRect(), cl = host.clientLeft, ct = host.clientTop, sz, L, T;
+                        // DEADLINE: หมวกอยู่บนมุมไอคอนเครื่องบิน (ไม่ทับป้าย DEPARTURES)
+                        if (pic) { sz = Math.max(24, Math.min(40, r.height * .58)); L = r.left - hr.left - cl - sz * .32; T = r.top - hr.top - ct - sz * .5; }
+                        else { sz = Math.max(22, Math.min(44, r.height * .62)); L = r.left - hr.left - cl - sz * .3; T = r.top - hr.top - ct + r.height * .2 - sz * .6; }
+                        W.push([h, [sz, L, T]]);
+                    });
+                    W.forEach(function (w) { var h = w[0], v = w[1]; if (!v) { h.style.display = 'none'; return; } h.style.display = ''; h.style.width = v[0] + 'px'; h.style.height = (v[0] * .8) + 'px'; h.style.left = v[1] + 'px'; h.style.top = v[2] + 'px'; });
+                }
                 var ph = null; function schedHats() { clearTimeout(ph); ph = setTimeout(placeHats, 180); }
                 setTimeout(placeHats, 2600); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(placeHats, 300); });
                 window.addEventListener('resize', schedHats, { passive: true });
