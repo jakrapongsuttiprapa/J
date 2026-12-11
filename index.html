@@ -27,6 +27,8 @@
     <link rel="preconnect" href="https://i.postimg.cc">
 
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- (10 ธ.ค.) ฟอนต์หัวกลมเฉพาะตัวอักษร 0 ร ม ส บนป้ายสถานะ — Kanit ตัวหนาทำให้ "ร" ดูเหมือนตัว s (ไฟล์เล็กมาก โหลดแค่ 4 ตัวอักษร) -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@800&text=0%E0%B8%A3%E0%B8%A1%E0%B8%AA&display=swap" rel="stylesheet">
     <script>
         /* ★ สวิตช์เทียบหน้าตา: เปิดเว็บด้วย ?tw=cdn เพื่อกลับไปใช้ Tailwind แบบ CDN เดิมชั่วคราว
            (ใช้ตอนสงสัยว่า CSS สำเร็จรูปทำให้หน้าตาเพี้ยน — ปกติไม่ต้องใช้) */
@@ -10831,6 +10833,104 @@
         /* จุดดาวเล็กที่วิ่งวนรอบปุ่มห้อง 12 จุด (SCORE STUDENTS) — ทำให้ต้องแยกชั้นภาพหมวก/ปุ่มห้องอีก ~20 ชั้น */
         html body #scoreStudentsSection .sx2-orb { display: none !important; }
 
+        /* ===================================================================
+           (10 ธ.ค.) ตรวจ 0 · ร · มส — ปรับใหม่ "อ่านง่าย เข้าใจทันที"
+           สีประจำสถานะ (ใช้เหมือนกันทุกหน้า): 0 = ส้ม · ร = เหลือง · มส = แดงชมพู   (ตัวอักษรเข้มบนพื้นอ่อน อ่านชัด)
+           ตัวอักษรสถานะใช้ฟอนต์หัวกลม Sarabun → "ร" ไม่ดูเหมือนตัว s แบบ Kanit ตัวหนา
+           =================================================================== */
+        .rx-g, .rx-chips i, .rx-tile b { font-family: 'Sarabun', Thonburi, Tahoma, 'Kanit', sans-serif; font-weight: 800; }
+
+        /* ---------- การ์ดหน้าเว็บ ---------- */
+        .bb-desc.rx-chips { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; }
+        .rx-chips i { display: inline-grid; place-items: center; min-width: 20px; height: 18px; padding: 0 4px; font-style: normal; font-size: .74rem; line-height: 1; border: 1.5px solid #000; border-radius: 6px; }
+        .rx-chips i.z { color: #7c2d12; background: #fdba74; } .rx-chips i.r { color: #713f12; background: #fde047; } .rx-chips i.ms { color: #881337; background: #fda4af; }
+        .rx-chips em { margin-left: 3px; font-style: normal; font-weight: 600; color: #4b5563; }
+        @media (max-width: 1099px) { .rx-chips em { display: none; } }
+
+        /* ---------- หน้าเลือกห้อง ---------- */
+        .rx-legend { display: grid; grid-template-columns: 1fr; gap: 7px; margin: 2px 0 12px; text-align: left; }
+        .rx-mean { display: flex; gap: 10px; align-items: center; padding: 7px 12px 8px 9px; background: #fffdf7; border: 2.5px solid #000; border-radius: 14px; box-shadow: 3px 4px 0 rgba(0,0,0,.55); }
+        .rx-mean .rx-g { flex: none; display: grid; place-items: center; width: 40px; height: 40px; font-size: 1.15rem; line-height: 1; border: 2.5px solid #000; border-radius: 11px; box-shadow: 2px 2px 0 #000; }
+        .rx-mean.z .rx-g { color: #7c2d12; background: #fdba74; } .rx-mean.r .rx-g { color: #713f12; background: #fde047; } .rx-mean.ms .rx-g { color: #881337; background: #fda4af; }
+        .rx-mean.z { border-top: 6px solid #f97316; } .rx-mean.r { border-top: 6px solid #eab308; } .rx-mean.ms { border-top: 6px solid #e11d48; }
+        .rx-mt { min-width: 0; display: flex; flex-wrap: wrap; column-gap: 8px; align-items: baseline; line-height: 1.35; }
+        .rx-mt b { font-size: .98rem; font-weight: 900; color: #111827; }
+        .rx-mt small { font-size: .76rem; font-weight: 700; color: #4b5563; }
+        .rx-mt em { width: 100%; margin-top: 1px; font-size: .76rem; font-style: normal; font-weight: 800; color: #14532d; }
+        html body .swal2-container .swal2-popup.rs-pop.rx-pick .rx-lead { margin: 2px 0 8px; font-size: .95rem; font-weight: 700; color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,.4); }
+        html body .swal2-container .swal2-popup.rs-pop.rx-pick .rx-lead b { color: #fde047; }
+        html body .swal2-container .swal2-popup.rs-pop.rx-pick .rx-lead::before { content: '✏️ '; }
+        .rx-steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 12px 0 2px; padding: 0; list-style: none; }
+        .rx-steps li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 5px; font-size: .78rem; font-weight: 800; color: #1f2937; background: #fffdf7; border: 2px solid #000; border-radius: 999px; box-shadow: 2px 2px 0 rgba(0,0,0,.5); }
+        .rx-steps li b { display: grid; place-items: center; width: 20px; height: 20px; font-size: .72rem; color: #fff; background: #16a34a; border-radius: 50%; }
+        .rx-steps li + li::before { content: '→'; margin: 0 4px 0 -2px; color: #9ca3af; }
+        html body .swal2-container .swal2-popup.rs-pop.rx-pick .rs-legend, html body .swal2-container .swal2-popup.rs-pop.rx-pick .rs-foot, html body .swal2-container .swal2-popup.rs-pop.rx-pick .rs-lead { display: none !important; }
+        @media (max-width: 560px) {
+            .rx-legend { gap: 6px; } .rx-mean { padding: 6px 9px 7px 7px; } .rx-mean .rx-g { width: 36px; height: 36px; } .rx-mt { column-gap: 6px; }
+            .rx-steps { gap: 4px; } .rx-steps li { padding: 3px 9px 3px 4px; font-size: .72rem; gap: 4px; } .rx-steps li b { width: 18px; height: 18px; } .rx-steps li + li::before { display: none; }
+        }
+
+        /* ---------- หน้ารายชื่อ ---------- */
+        .rx-sum { padding: 12px 12px 8px; margin-bottom: 12px; color: #fff; background: linear-gradient(180deg, #1e293b, #0f172a); border: 3px solid #000; border-radius: 16px; box-shadow: 4px 5px 0 #000; }
+        .rx-sum-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+        .rx-sum .rx-room { display: inline-block; padding: 3px 12px 4px; font-weight: 900; color: #000; border: 2.5px solid #000; border-radius: 999px; box-shadow: 2px 2px 0 #000; }
+        .rx-total { font-size: .9rem; font-weight: 700; color: #e5e7eb; } .rx-total b { font-size: 1.35rem; font-weight: 900; color: #fde047; }
+        .rx-fs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .rx-f { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 8px 10px; text-align: left; cursor: pointer;
+            color: #111827; background: #fffdf7; border: 2.5px solid #000; border-radius: 12px; box-shadow: 0 3px 0 #000; font-family: 'Kanit', sans-serif; transition: transform .12s, box-shadow .12s; }
+        .rx-f .rx-g { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; font-size: 1.05rem; border: 2px solid #000; border-radius: 10px; }
+        .rx-f b { font-size: 1.35rem; font-weight: 900; line-height: 1; } .rx-f i { font-size: .72rem; font-style: normal; font-weight: 800; color: #4b5563; line-height: 1.2; }
+        .rx-f.z .rx-g { color: #7c2d12; background: #fdba74; } .rx-f.r .rx-g { color: #713f12; background: #fde047; } .rx-f.ms .rx-g { color: #881337; background: #fda4af; }
+        .rx-f.on { transform: translateY(2px); box-shadow: 0 1px 0 #000, 0 0 0 3px #fde047; }
+        .rx-f.zero { opacity: .45; cursor: default; box-shadow: none; }
+        .rx-f:not(.zero):hover { transform: translateY(-1px); }
+        .rx-tip { margin: 8px 0 0; font-size: .7rem; font-weight: 600; color: #94a3b8; text-align: center; }
+        .rx-list { display: flex; flex-direction: column; gap: 12px; padding: 0 6px 8px 0; text-align: left; }
+        .rx-card { position: relative; padding: 12px 12px 12px 16px; background: #fff; border: 2.5px solid #000; border-radius: 16px; box-shadow: 4px 5px 0 #000; overflow: hidden; animation: rxIn .35s ease-out backwards; animation-delay: calc(var(--i) * 40ms); }
+        .rx-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; }
+        .rx-card.z::before { background: #f97316; } .rx-card.r::before { background: #eab308; } .rx-card.ms::before { background: #e11d48; } .rx-card.x::before { background: #64748b; }
+        .rx-card[hidden] { display: none; }
+        @keyframes rxIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .rx-head { display: flex; gap: 12px; align-items: center; }
+        .rx-tile { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 66px; height: 62px; border: 2.5px solid #000; border-radius: 14px; box-shadow: 2px 3px 0 #000; }
+        .rx-tile b { font-size: 1.7rem; line-height: 1; } .rx-tile small { margin-top: 3px; font-size: .56rem; font-weight: 800; line-height: 1.1; text-align: center; }
+        .rx-card.z .rx-tile { color: #7c2d12; background: #fdba74; } .rx-card.r .rx-tile { color: #713f12; background: #fde047; } .rx-card.ms .rx-tile { color: #881337; background: #fda4af; } .rx-card.x .rx-tile { color: #1f2937; background: #e2e8f0; }
+        .rx-card.x .rx-tile b { font-size: 1rem; }
+        .rx-who { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .rx-name { font-size: 1.08rem; font-weight: 900; line-height: 1.25; color: #111827; overflow-wrap: anywhere; }
+        .rx-subj { display: inline-flex; gap: 4px; align-items: center; font-size: .8rem; font-weight: 600; color: #475569; }
+        .rx-why { display: flex; flex-direction: column; gap: 2px; margin: 10px 0 0; padding: 8px 10px; font-size: .82rem; line-height: 1.35; border-radius: 10px; }
+        .rx-card.z .rx-why { background: #fff7ed; } .rx-card.r .rx-why { background: #fefce8; } .rx-card.ms .rx-why { background: #fff1f2; } .rx-card.x .rx-why { background: #f8fafc; }
+        .rx-why-t { font-weight: 800; color: #1f2937; } .rx-do { font-weight: 800; color: #166534; } .rx-raw { font-size: .72rem; font-weight: 600; color: #64748b; }
+        .rx-note { margin-top: 8px; padding: 8px 10px; font-size: .86rem; font-weight: 700; line-height: 1.4; color: #1f2937; background: #fef9c3; border: 2px dashed #ca8a04; border-radius: 10px; }
+        .rx-note-t { display: block; margin-bottom: 2px; font-size: .72rem; font-weight: 900; color: #92400e; }
+        .rx-btn { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding: 8px 10px; text-align: left; cursor: pointer; color: #fff; background: linear-gradient(180deg, #1e3a8a, #172554); border: 2.5px solid #000; border-radius: 12px; box-shadow: 0 3px 0 #000; font-family: 'Kanit', sans-serif; transition: transform .12s; }
+        .rx-btn:hover { transform: translateY(-1px); } .rx-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+        .rx-btn-ico { display: grid; place-items: center; width: 34px; height: 34px; font-size: 1.1rem; background: #fff; border: 2px solid #000; border-radius: 9px; }
+        .rx-btn-t { flex: 1; font-size: .92rem; font-weight: 900; line-height: 1.2; } .rx-btn-t small { display: block; font-size: .72rem; font-weight: 600; color: #bfdbfe; }
+        .rx-btn-go { display: grid; place-items: center; width: 30px; height: 30px; font-size: 1.3rem; font-weight: 900; line-height: 1; color: #000; background: #fde047; border: 2px solid #000; border-radius: 50%; }
+        .rx-btn:focus-visible, .rx-f:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
+        @media (max-width: 420px) {
+            .rx-fs { gap: 6px; } .rx-f { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 7px 4px; row-gap: 2px; } .rx-f .rx-g { grid-row: auto; width: 32px; height: 32px; }
+            .rx-tile { width: 58px; height: 56px; } .rx-tile b { font-size: 1.45rem; } .rx-name { font-size: 1rem; }
+        }
+        html.lite body .rx-card { animation: none; }
+        @media (prefers-reduced-motion: reduce) { .rx-card { animation: none; } }
+
+        /* (10 ธ.ค.) หน้าคะแนนเทอม 1 (จากการ์ดตรวจ 0·ร·มส): แฟ้มกู้เกรดอยู่บนสุด + บอกคะแนนที่ได้/ที่ต้องได้ทุกข้อ */
+        .rs-plan { margin-bottom: 14px; }
+        .rs-howto { margin: 8px 0 2px; padding: 7px 10px; font-size: .8rem; font-weight: 700; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 2px solid #93c5fd; border-radius: 10px; }
+        .rs-howto b { color: #b91c1c; }
+        .rs-todo-t { display: flex; flex-direction: column; gap: 1px; }
+        .rs-todo-m { font-size: .7rem; font-weight: 600; color: #475569; line-height: 1.3; }
+        .rs-todo-m b { font-weight: 900; color: #0f172a; }
+        .rs-todo li.bad .rs-todo-m b:first-child { color: #b91c1c; }
+        .dt-got b.rx-g { font-family: 'Sarabun', Thonburi, Tahoma, 'Kanit', sans-serif; }
+        @media (min-width: 1100px) {
+            .dt-pop.rs-dt.hz-task .swal2-html-container > .rs-plan { grid-column: 1 / -1; grid-row: 2; }
+            .dt-pop.rs-dt.hz-task .swal2-html-container > .dt-hero, .dt-pop.rs-dt.hz-task .swal2-html-container > .dt-sec.exam { grid-row: 3; }
+        }
+
 </style>
     <!-- ★ Tailwind CSS สำเร็จรูป (3.4.19) แทนตัวคอมไพล์สดแบบ CDN: ไม่ต้องคอมไพล์ในเบราว์เซอร์ทุกครั้งที่เปิดเว็บ/เปิดป๊อปอัป
          และไม่พึ่งเซิร์ฟเวอร์ภายนอก (เดิมถ้า cdn.tailwindcss.com ล่ม ทั้งหน้าจะไม่มีสไตล์)
@@ -11333,8 +11433,8 @@
                     <span class="bb-in">
                         <span class="bb-ico" aria-hidden="true">⚠️</span>
                         <span class="bb-kick2">🚨 เช็กด่วน</span>
-                        <span class="bb-name">ตรวจ 0 · ร · มส</span>
-                        <span class="bb-desc">ดูรายชื่อที่ต้องตามงาน</span>
+                        <span class="bb-name">ตรวจ 0 · <span class="rx-g">ร</span> · มส</span>
+                        <span class="bb-desc rx-chips"><i class="z">0</i><i class="r">ร</i><i class="ms">มส</i><em>ใครต้องตามงาน?</em></span>
                     </span>
                     <span class="bb-cta"><span class="bb-ct">VERIFY STATUS <span class="bb-ce" aria-hidden="true">🔍</span></span><i class="bb-go" aria-hidden="true"></i></span>
                 </button>
@@ -12487,10 +12587,22 @@
             return m ? m[0] : (t.charAt(0).toUpperCase() || '?');
         }
 
+        // ★ (10 ธ.ค.) ความหมายของแต่ละสถานะ + สิ่งที่ต้องทำ (ใช้ทั้งหน้าเลือกห้องและหน้ารายชื่อ)
+        var RX_INFO_ = {
+            z:  { g: '0',  t: 'ไม่ผ่าน',        d: 'คะแนนไม่ถึงเกณฑ์', act: 'สอบแก้ตัว / ทำงานแก้ตามที่ครูกำหนด', ico: '📉' },
+            r:  { g: 'ร',  t: 'รอการตัดสิน',    d: 'งานหรือสอบยังไม่ครบ', act: 'ตามส่งงาน / สอบที่ค้างให้ครบ', ico: '⏳' },
+            ms: { g: 'มส', t: 'ไม่มีสิทธิ์สอบ', d: 'เวลาเรียนไม่ถึง 80%', act: 'ติดต่อครูประจำวิชาโดยด่วน', ico: '🚫' },
+            x:  { g: '!',  t: 'ต้องติดตาม',     d: '', act: 'ติดต่อครูประจำวิชา', ico: '📌' }
+        };
+        function rxKind_(st) { st = String(st || ''); return st.indexOf('มส') !== -1 ? 'ms' : (st.indexOf('ร') !== -1 ? 'r' : (st.indexOf('0') !== -1 ? 'z' : 'x')); }
+
         window.checkStudentStatus = function() {
-            // ★ (21 ต.ค.) แผงควบคุม RESCUE HQ: ไฟสถานะ 0·ร·มส + แผงเหล็กของแต่ละชั้น + ปุ่มห้องแบบคีย์ 3 มิติ (ปุ่ม/รหัสห้อง/ลำดับการทำงานเหมือนเดิม)
-            let html = '<p class="rs-lead">เลือกห้องเพื่อตรวจนักเรียนที่ติด</p>';
-            html += '<div class="rs-legend"><span class="rs-lamp z"><b>0</b><i>ไม่ผ่าน</i></span><span class="rs-lamp r"><b>ร</b><i>รอการตัดสิน</i></span><span class="rs-lamp ms"><b>มส</b><i>ไม่มีสิทธิ์สอบ</i></span></div>';
+            // ★ (10 ธ.ค.) หน้าเลือกห้องแบบอ่านง่าย: ① ป้ายความหมาย 0 / ร / มส + สิ่งที่ต้องทำ ② ปุ่มห้องตามชั้น ③ ขั้นตอน 3 ขั้น
+            let html = '<div class="rx-legend">' + ['z', 'r', 'ms'].map(function (k) {
+                var f = RX_INFO_[k];
+                return '<div class="rx-mean ' + k + '"><span class="rx-g" aria-hidden="true">' + f.g + '</span><span class="rx-mt"><b>' + f.t + '</b><small>' + f.d + '</small><em>👉 ' + f.act + '</em></span></div>';
+            }).join('') + '</div>';
+            html += '<p class="rx-lead"><b>เลือกห้องของตัวเอง</b> แล้วใส่รหัสห้อง</p>';
             [['4', 'g4', 'GRADE 10'], ['5', 'g5', 'GRADE 11'], ['6', 'g6', 'GRADE 12']].forEach(function(g, gi) {
                 html += '<div class="rs-mod ' + g[1] + '"><span class="rs-lvl"><b>ม.' + g[0] + '</b><i>' + g[2] + '</i></span><div class="wd-keys">';
                 for (let r = 1; r <= 4; r++) {
@@ -12499,9 +12611,9 @@
                 }
                 html += '</div></div>';
             });
-            html += '<p class="rs-foot"><i aria-hidden="true"></i>กดห้อง แล้วใส่รหัสห้องเพื่อดูรายชื่อ</p>';
-            fireSwal({ title: rsHead_('RESCUE HQ · ศูนย์กู้เกรด', 'ตรวจ 0 · ร · มส', true), html: html, showConfirmButton: false, showCloseButton: true,
-                customClass: { popup: popupClass_('pp-pop wd-pop rs-pop rs-pick'), title: 'font-black' } });
+            html += '<ol class="rx-steps" aria-label="ขั้นตอน"><li><b>1</b>เลือกห้อง</li><li><b>2</b>ใส่รหัสห้อง</li><li><b>3</b>ดูงานที่ต้องตาม</li></ol>';
+            fireSwal({ title: rsHead_('RESCUE HQ · ศูนย์กู้เกรด', 'ตรวจ 0 · <span class="rx-g">ร</span> · มส', true), html: html, showConfirmButton: false, showCloseButton: true,
+                customClass: { popup: popupClass_('pp-pop wd-pop rs-pop rs-pick rx-pick'), title: 'font-black' } });
         };
 
         // ★ แก้ความปลอดภัย: เดิมเช็ครหัสในเบราว์เซอร์เอง (if (result.value === room)) ก่อนค่อยดึงข้อมูลแบบไม่มีรหัสเลย
@@ -12533,47 +12645,54 @@
                 .catch(function(err) { fireSwal({ title: 'ERROR', text: 'ดึงข้อมูลไม่สำเร็จ ลองใหม่นะ', icon: 'error' }); });
         };
 
-        window.filterStatusList_ = function(q) {
-            q = (q || '').toString().trim().toLowerCase(); let shown = 0;
-            document.querySelectorAll('#slList .sl-card').forEach(function(c) { const hit = !q || c.getAttribute('data-q').indexOf(q) !== -1; c.hidden = !hit; if (hit) shown++; });
+        // (10 ธ.ค.) กรองรายชื่อ: พิมพ์ชื่อ + แตะป้ายสถานะ (ทั้งหมด / 0 / ร / มส) ใช้ร่วมกันได้
+        window.__rxQ = ''; window.__rxK = '';
+        function rxApply_() {
+            let shown = 0;
+            document.querySelectorAll('#slList .rx-card').forEach(function(c) {
+                const hit = (!window.__rxQ || c.getAttribute('data-q').indexOf(window.__rxQ) !== -1) && (!window.__rxK || c.getAttribute('data-k') === window.__rxK);
+                c.hidden = !hit; if (hit) shown++;
+            });
+            document.querySelectorAll('.rx-f').forEach(function(b) { const on = (b.getAttribute('data-k') || '') === window.__rxK; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
             const none = document.getElementById('slNoMatch'); if (none) none.hidden = shown > 0;
-        };
+        }
+        window.filterStatusList_ = function(q) { window.__rxQ = (q || '').toString().trim().toLowerCase(); rxApply_(); };
+        window.filterStatusKind_ = function(k) { window.__rxK = (window.__rxK === k ? '' : k); rxApply_(); };
         window.renderStudentStatusPopup = function(students, room) {
             window.statusList = students; window.statusRoom = room;
             if (students.length === 0) {
                 // ★ (21 ต.ค.) ไม่มีใครติด = ALL CLEAR ธีมเขียว (ไซเรนเขียว + เหรียญ + ตรายาง)
                 fireSwal({ title: rsHead_('ALL CLEAR · ม.' + escapeHtml(room), 'เคลียร์ทั้งห้อง!', true),
                     html: '<div class="rs-clear"><span class="rs-okstamp" aria-hidden="true">CLEAR</span><div class="rs-medal" aria-hidden="true">🎉</div>' +
-                        '<p class="rs-clear-h">ไม่มีใครติด 0 · ร · มส เลย!</p><p class="rs-clear-p">ห้อง ม.' + escapeHtml(room) + ' เคลียร์หมดทุกคน เยี่ยมมาก</p></div>',
+                        '<p class="rs-clear-h">ไม่มีใครติด 0 · <span class="rx-g">ร</span> · มส เลย!</p><p class="rs-clear-p">ห้อง ม.' + escapeHtml(room) + ' เคลียร์หมดทุกคน เยี่ยมมาก</p></div>',
                     showConfirmButton: true, confirmButtonText: 'ปิด', showCloseButton: true, buttonsStyling: false,
                     customClass: { popup: popupClass_('pp-pop rs-pop rs-ok'), title: 'font-black', confirmButton: 'bg-black text-white font-black py-2 px-8 rounded-xl border-4 border-black mt-4' }});
                 return;
             }
-            // ★ (21 ต.ค.) กระดานภารกิจ RESCUE: จอนับจำนวน (ประเภทที่ไม่มีใครติด ไฟดับ) + ค้นหาชื่อ + แฟ้มรายคน (ตัวอักษรย่อ / ตรายาง / โพสต์อิท)
-            const kindOf = function(st) { st = String(st || ''); return st.indexOf('มส') !== -1 ? 'ms' : (st.indexOf('ร') !== -1 ? 'r' : (st.indexOf('0') !== -1 ? 'z' : 'x')); };
-            const cnt = { z: 0, r: 0, ms: 0 };
-            students.forEach(function(std) { const k = kindOf(std.status); if (cnt[k] !== undefined) cnt[k]++; });
-            const stat = function(k, label) { return '<div class="sl-stat ' + k + (cnt[k] ? '' : ' zero') + '"><b>' + cnt[k] + '</b><i>' + label + '</i></div>'; };
-            let html = '<div class="rs-board"><div class="rs-board-top"><span class="rs-room" style="background:' + gradeTheme_(room).grad + ';">ม.' + escapeHtml(room) + '</span>' +
-                '<span class="rs-total"><b>' + students.length + '</b>คนต้องตามงาน</span></div>';
-            html += '<div class="sl-stats">' + stat('z', 'ติด 0') + stat('r', 'ติด ร') + stat('ms', 'ติด มส') + '</div></div>';
-            if (students.length > 4) html += '<label class="pp-search"><span aria-hidden="true">🔎</span><input type="search" placeholder="พิมพ์ชื่อเพื่อค้นหา" aria-label="ค้นหาชื่อ" oninput="filterStatusList_(this.value)" autocomplete="off"></label>';
-            html += '<div class="sl-list" id="slList">';
+            // ★ (10 ธ.ค.) หน้ารายชื่อแบบอ่านง่าย: แผงสรุป (แตะเพื่อกรอง) → การ์ดรายคน = ป้ายสถานะใหญ่ + ชื่อ/วิชา + ความหมาย/สิ่งที่ต้องทำ + โน้ตครู + ปุ่มดูคะแนนเทอม 1
+            window.__rxQ = ''; window.__rxK = '';
+            const cnt = { z: 0, r: 0, ms: 0, x: 0 };
+            students.forEach(function(std) { cnt[rxKind_(std.status)]++; });
+            const fbtn = function(k) { const f = RX_INFO_[k]; return '<button type="button" class="rx-f ' + k + (cnt[k] ? '' : ' zero') + '" data-k="' + k + '" aria-pressed="false" onclick="filterStatusKind_(\'' + k + '\')"' + (cnt[k] ? '' : ' disabled') + '><span class="rx-g" aria-hidden="true">' + f.g + '</span><b>' + cnt[k] + '</b><i>' + f.t + '</i></button>'; };
+            let html = '<div class="rx-sum"><div class="rx-sum-top"><span class="rx-room" style="background:' + gradeTheme_(room).grad + ';">ม.' + escapeHtml(room) + '</span>' +
+                '<span class="rx-total"><b>' + students.length + '</b> คนต้องตามงาน</span></div>';
+            html += '<div class="rx-fs">' + fbtn('z') + fbtn('r') + fbtn('ms') + '</div><p class="rx-tip">แตะป้ายเพื่อดูเฉพาะกลุ่ม · แตะซ้ำเพื่อดูทั้งหมด</p></div>';
+            if (students.length > 4) html += '<label class="pp-search rx-search"><span aria-hidden="true">🔎</span><input type="search" placeholder="พิมพ์ชื่อตัวเองเพื่อค้นหา" aria-label="ค้นหาชื่อ" oninput="filterStatusList_(this.value)"></label>';
+            html += '<div class="rx-list" id="slList">';
             students.forEach(function(std, idx) {
-                const k = kindOf(std.status), st = String(std.status === undefined || std.status === null ? '' : std.status).trim();
-                html += '<div class="sl-card sl-' + k + (std.note ? ' rs-n' : '') + '" style="--i:' + Math.min(idx, 10) + ';" data-q="' + escapeHtml(String(std.name || '').toLowerCase()) + '">';
-                // ลำดับในโค้ด: วงกลมตัวย่อ (ลอยซ้าย) → ตรายาง (ลอยขวา) → ชื่อ/วิชา — ของที่ลอยต้องมาก่อนข้อความถึงจะหลบกันได้
-                html += '<div class="sl-top"><span class="rs-ava" aria-hidden="true">' + escapeHtml(rsInitial_(std.name)) + '</span>' +
-                    '<span class="sl-badge' + (st.length > 3 ? ' long' : '') + '"><b>' + escapeHtml(st || '-') + '</b>' + (RS_MEAN_[k] ? '<small>' + RS_MEAN_[k] + '</small>' : '') + '</span>' +
-                    '<span class="rs-id"><span class="sl-name">' + escapeHtml(std.name) + '</span><span class="sl-subj"><span aria-hidden="true">📘</span>' + escapeHtml(std.subject) + '</span></span></div>';
-                if (std.note) html += '<div class="sl-note"><span class="sl-note-tag">📝 สิ่งที่ต้องทำ</span>' + escapeHtml(std.note) + '</div>';
-                // ★ ปุ่มดูคะแนนเทอม 1 — ให้นักเรียนที่ติด 0/ร/มส เห็นว่าต้องตามงานไหนบ้าง
-                html += '<button type="button" onclick="openTerm1Scores(' + idx + ')" class="sl-btn"><span class="sl-btn-ico" aria-hidden="true">📊</span><span class="sl-btn-txt">ดูคะแนนเทอม 1<small>เช็กว่าต้องตามงานไหน</small></span><span class="pp-go" aria-hidden="true"></span></button>';
-                html += '</div>';
+                const k = rxKind_(std.status), f = RX_INFO_[k], st = String(std.status === undefined || std.status === null ? '' : std.status).trim();
+                const raw = st && st !== f.g ? '<span class="rx-raw">สถานะในระบบ: ' + escapeHtml(st) + '</span>' : '';
+                html += '<article class="rx-card ' + k + '" style="--i:' + Math.min(idx, 10) + ';" data-k="' + k + '" data-q="' + escapeHtml(String(std.name || '').toLowerCase()) + '">' +
+                    '<div class="rx-head"><span class="rx-tile" aria-label="สถานะ ' + escapeHtml(st || f.t) + '"><b>' + escapeHtml(k === 'x' ? (st || '!') : f.g) + '</b><small>' + f.t + '</small></span>' +
+                    '<span class="rx-who"><span class="rx-name">' + escapeHtml(std.name) + '</span><span class="rx-subj"><span aria-hidden="true">📘</span>' + escapeHtml(std.subject || '-') + '</span></span></div>' +
+                    '<p class="rx-why"><span class="rx-why-t">' + f.ico + ' ' + f.t + (f.d ? ' — ' + f.d : '') + '</span><span class="rx-do">👉 ' + f.act + '</span>' + raw + '</p>';
+                if (std.note) html += '<div class="rx-note"><span class="rx-note-t">📝 ครูฝากบอก</span>' + escapeHtml(std.note) + '</div>';
+                html += '<button type="button" onclick="openTerm1Scores(' + idx + ')" class="rx-btn"><span class="rx-btn-ico" aria-hidden="true">📊</span><span class="rx-btn-t">ดูคะแนนเทอม 1<small>เช็กว่าต้องตามงานไหนบ้าง</small></span><span class="rx-btn-go" aria-hidden="true">›</span></button>';
+                html += '</article>';
             });
             html += '<p class="pp-none" id="slNoMatch" hidden>ไม่พบชื่อที่ค้นหา 🙈</p></div>';
-            fireSwal({ title: rsHead_('RESCUE LIST · ม.' + escapeHtml(room), 'ติด 0 · ร · มส', true), html: html, showConfirmButton: false, showCloseButton: true,
-                customClass: { popup: popupClass_('pp-pop wd-pop rs-pop rs-list'), title: 'font-black' } });
+            fireSwal({ title: rsHead_('RESCUE LIST · ม.' + escapeHtml(room), 'ติด 0 · <span class="rx-g">ร</span> · มส', true), html: html, showConfirmButton: false, showCloseButton: true,
+                customClass: { popup: popupClass_('pp-pop wd-pop rs-pop rs-list rx-listpop'), title: 'font-black' } });
         };
 
 
@@ -12590,10 +12709,12 @@
         function rsPlan_(cells) {
             var n = { pass: 0, r: 0, none: 0 }, todo = [];
             cells.forEach(function (c) { n[c.st] = (n[c.st] || 0) + 1; if (c.st !== 'pass') todo.push(c); });
+            todo.sort(function (a, b) { return (a.st === 'r' ? 0 : 1) - (b.st === 'r' ? 0 : 1); });   // (10 ธ.ค.) ไม่ผ่านขึ้นก่อน แล้วค่อยยังไม่มีคะแนน
             var total = cells.length, seg = function (k, cls) { return n[k] ? '<i class="' + cls + '" style="flex-grow:' + n[k] + ';"></i>' : ''; };
             var h = '<div class="rs-plan"><span class="rs-clip" aria-hidden="true"></span><div class="rs-paper">';
             h += '<div class="rs-plan-top"><p class="rs-plan-h"><span aria-hidden="true">🛟</span> งานที่ต้องตามให้ครบ</p>' +
                 (todo.length ? '<span class="rs-plan-n"><b>' + todo.length + '</b>รายการ</span>' : '<span class="rs-plan-n ok">ครบแล้ว ✓</span>') + '</div>';
+            if (todo.length) h += '<p class="rs-howto">✍️ ทำให้ครบทุกข้อ <b>เริ่มจากข้อสีแดง (ไม่ผ่าน)</b> ก่อน แล้วแจ้งครูประจำวิชาให้ตรวจ</p>';
             h += '<div class="rs-prog-h"><span>ความคืบหน้า' + TERM1_LABEL + '</span><b>ผ่านแล้ว ' + n.pass + '/' + total + ' ช่อง</b></div>';
             h += '<div class="rs-prog" style="--n:' + Math.max(total, 1) + ';" role="img" aria-label="ผ่าน ' + n.pass + ' ช่อง ไม่ผ่าน ' + n.r + ' ช่อง ยังไม่มีคะแนน ' + n.none + ' ช่อง จากทั้งหมด ' + total + ' ช่อง">' +
                 '<span class="rs-prog-in">' + seg('pass', 'ok') + seg('r', 'bad') + seg('none', 'none') + '</span></div>';
@@ -12601,7 +12722,10 @@
             if (todo.length) {
                 h += '<ol class="rs-todo">' + todo.map(function (c) {
                     var bad = c.st === 'r';
-                    return '<li class="' + (bad ? 'bad' : 'none') + '"><span class="rs-box" aria-hidden="true"></span><span class="rs-todo-t">' + escapeHtml(c.name) + '</span><em>' + (bad ? 'ไม่ผ่าน' : 'ยังไม่มีคะแนน') + '</em></li>';
+                    var gv = String(c.got === undefined || c.got === null ? '' : c.got).trim(), mx = String(c.max === undefined || c.max === null ? '' : c.max).trim(), ps = String(c.pass === undefined || c.pass === null ? '' : c.pass).trim();
+                    var gHtml = isRMark_(gv) ? '<span class="rx-g">ร</span>' : escapeHtml(gv);
+                    var meta = (bad && gv !== '' ? 'ได้ <b>' + gHtml + '</b>' + (mx ? '/' + escapeHtml(mx) : '') : (mx ? 'เต็ม ' + escapeHtml(mx) : '')) + (ps && ps !== '-' ? ' · ต้องได้ <b>' + escapeHtml(ps) + '</b> ขึ้นไป' : '');
+                    return '<li class="' + (bad ? 'bad' : 'none') + '"><span class="rs-box" aria-hidden="true"></span><span class="rs-todo-t">' + escapeHtml(c.name) + (meta ? '<small class="rs-todo-m">' + meta + '</small>' : '') + '</span><em>' + (bad ? 'ไม่ผ่าน' : 'ยังไม่มีคะแนน') + '</em></li>';
                 }).join('') + '</ol>';
             } else {
                 h += '<div class="rs-allclear"><span class="rs-okstamp">ALL CLEAR</span><p>✅ ไม่มีงานค้างในคะแนน' + TERM1_LABEL + '</p></div>';
@@ -12949,7 +13073,7 @@
                 '<div class="dt-rmain">' + (tag ? '<span class="dt-rtag" aria-hidden="true">' + tag + '</span>' : '') +
                 '<p class="dt-rname">' + escapeHtml(name) + '</p>' +
                 '<p class="dt-rmeta">เต็ม ' + escapeHtml(max) + ' · ผ่าน ' + escapeHtml(pass) + '</p></div>' +
-                '<span class="dt-got"><b>' + escapeHtml(got) + '</b><i>/' + escapeHtml(max) + '</i></span>' +
+                '<span class="dt-got"><b' + (isRMark_(got) ? ' class="rx-g"' : '') + '>' + escapeHtml(got) + '</b><i>/' + escapeHtml(max) + '</i></span>' +
                 '<span class="dt-stat ' + statusClass + '">' + escapeHtml(label) + '</span>' +
                 '<span class="dt-mbar" aria-hidden="true"><i style="width:' + pct.toFixed(1) + '%;"></i>' + mark + '</span></div>';
         }
@@ -13400,7 +13524,7 @@
             const ringColor = rFlag ? '#f59e0b' : (inProg ? '#0ea5e9' : (grade === '4' ? '#f59e0b' : (grade === '3.5' || grade === '3' ? '#10b981' : (grade === '2.5' || grade === '2' ? '#0ea5e9' : '#94a3b8'))));
             let html = '<div class="dt-chips"><span class="dt-chip">เลขที่ ' + escapeHtml(std.no) + '</span>' +
                 (window.currentRoomName && !(ctx && ctx.data) ? '<span class="dt-chip" style="background:' + gradeTheme_(window.currentRoomName).grad + ';">ห้อง ม.' + escapeHtml(window.currentRoomName) + '</span>' : '') +
-                (ctx && ctx.badge ? '<span class="dt-chip dark">' + escapeHtml(ctx.badge) + '</span>' : '') + '</div>';
+                (ctx && ctx.badge ? '<span class="dt-chip dark">' + escapeHtml(ctx.badge) + '</span>' : '') + '</div>' + (ctx && ctx.chase ? '<!--rsplan-->' : '');
             // วงแหวนคะแนนรวม + เกรด
             html += '<div class="dt-hero ' + gradeBoxClass + '" style="--rc:' + ringColor + ';"><span class="dt-rays" aria-hidden="true"></span><span class="dt-confetti" aria-hidden="true"></span><span class="dt-stripe" aria-hidden="true"></span><span class="dt-holo" aria-hidden="true"></span>';
             if (grade === "4") {
@@ -13446,11 +13570,12 @@
                 const cells = [];
                 std.scores.forEach(function (s) {
                     if (!s.task || String(s.task).trim() === '') return;
-                    cells.push({ name: String(s.task).trim(), st: taskResult_(s).state });
+                    cells.push({ name: String(s.task).trim(), st: taskResult_(s).state, got: s.score, max: s.maxScore, pass: s.passScore });
                 });
-                cells.push({ name: 'กลางภาค', st: midRes.state });
-                cells.push({ name: 'ปลายภาค', st: finRes.state });
-                html += rsPlan_(cells);
+                cells.push({ name: 'กลางภาค', st: midRes.state, got: midHas ? midGotData : '', max: midMax, pass: midPassData });
+                cells.push({ name: 'ปลายภาค', st: finRes.state, got: finHas ? finGotData : '', max: finMax, pass: finPassData });
+                // (10 ธ.ค.) แฟ้มกู้เกรดย้ายขึ้นบนสุด (ต่อจากป้ายเลขที่) — สิ่งที่นักเรียนต้องรู้ก่อน = ต้องตามงานอะไรบ้าง
+                html = html.replace('<!--rsplan-->', rsPlan_(cells));
             }
             // ② คะแนนสอบ (กลางภาค · ปลายภาค)
             const examBad = (midHas && midRes.state === 'r' ? 1 : 0) + (finHas && finRes.state === 'r' ? 1 : 0);
