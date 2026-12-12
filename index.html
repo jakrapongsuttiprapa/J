@@ -11457,7 +11457,7 @@
             html body .swal2-container .swal2-popup.sw-pop.pp-pop.hz-plist .pp-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; max-height: max(280px, min(60vh, calc(100vh - 430px))); }
         }
         /* ===== (12 ธ.ค.) ③ หน้ากำลังโหลด: จอกว้างแนวนอน = 2 ฝั่ง (เวที O A T ใหญ่ + คำศัพท์ | ชื่อหน้า + แถบโหลด + เคล็ดลับ) ===== */
-        .ld-scene, .ld-tip { display: none; }
+        .ld-scene, .ld-tip, .ld-row, .ld-cd, .ld-rdeco { display: none; }
         @media (min-width: 900px) and (orientation: landscape) {
             html body .swal2-container .swal2-popup.ld-pop { width: min(840px, 94vw) !important; min-height: 470px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; align-content: center; }
             html body .swal2-container .swal2-popup.ld-pop > :not(.ld-scene) { grid-column: 2 !important; }
@@ -11479,15 +11479,54 @@
             html body .swal2-container .swal2-popup.ld-pop .ld-ttl { font-size: 1.7rem !important; }
             html body .swal2-container .swal2-popup.ld-pop > .swal2-html-container .ld-bar { height: 28px !important; margin: 18px 26px 0 !important; }
             html body .swal2-container .swal2-popup.ld-pop > .swal2-html-container .ld-wait { margin-top: 12px !important; font-size: 1.02rem !important; }
-            html body .swal2-container .swal2-popup.ld-pop .ld-tip { display: flex; flex-direction: column; gap: 3px; position: relative; z-index: 2; margin: 22px 28px 10px; padding: 14px 18px 15px; text-align: left;
-                background: #fffdf7; border: 2.5px solid #000; border-radius: 12px; box-shadow: 3px 4px 0 #000; transform: rotate(-1deg); }
-            html body .swal2-container .swal2-popup.ld-pop .ld-tip b { font-size: .7rem; font-weight: 900; letter-spacing: .12em; color: #92400e; }
-            html body .swal2-container .swal2-popup.ld-pop .ld-tip span { font-size: 1rem; font-weight: 800; line-height: 1.4; color: #1f2937; }
         }
 
         /* ===== (12 ธ.ค.) บัค: ปุ่มปิด (X) ของหน้ารายชื่อ / ภาพรวมห้อง / คะแนนรายคน ถูกมุมโค้ง + มุมทองบัง → ขยับเข้ามาในกรอบ + อยู่บนสุด ===== */
         html body .swal2-container.swal2-container .swal2-popup.sw-pop.swal2-popup .swal2-close.swal2-close.swal2-close { margin: 16px 16px -56px 0 !important; position: relative; z-index: 9 !important; }
         @media (max-width: 599px) { html body .swal2-container.swal2-container .swal2-popup.sw-pop.swal2-popup .swal2-close.swal2-close.swal2-close { margin: 12px 12px -48px 0 !important; } }
+        /* ===== (12 ธ.ค.) หน้าโหลดจอกว้าง รอบ 2: ฝั่งซ้าย = สปอตไลต์ + พระจันทร์ + เมืองหิมะ · ฝั่งขวา = ปฏิทินฉีกวันนี้ + โน้ตเคล็ดลับกระดาษเหลือง + นับถอยหลังเทศกาล + รางชอล์ก — ภาพนิ่งล้วน ===== */
+        @media (min-width: 900px) and (orientation: landscape) {
+            .ld-scene .ld-spot { position: absolute; z-index: 0; top: -30px; width: 150px; height: 340px; pointer-events: none; transform-origin: 50% 0;
+                background: linear-gradient(180deg, rgba(254,249,195,.34), rgba(254,249,195,.08) 70%, rgba(254,249,195,0)); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+            .ld-scene .ld-spot.a { left: 4%; transform: rotate(-26deg); } .ld-scene .ld-spot.b { right: 4%; transform: rotate(26deg); }
+            .ld-scene .ld-moon { position: absolute; z-index: 0; left: 30px; top: 92px; width: 42px; height: 42px; border-radius: 50%;
+                background: radial-gradient(circle at 64% 36%, rgba(0,0,0,0) 0 9px, rgba(0,0,0,0) 9px), radial-gradient(circle at 36% 34%, #fffbeb, #fde68a 62%, #f59e0b);
+                box-shadow: inset -7px -5px 0 rgba(180,83,9,.25), 0 0 0 7px rgba(253,230,138,.12), 0 0 26px 6px rgba(253,230,138,.3); }
+            .ld-scene .ld-town { position: absolute; z-index: 0; left: 6px; right: 6px; bottom: 6px; height: 60px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V44l18-12 18 12v-8h10v-10l16-12 16 12v18l14-10 14 10V30l22-16 22 16v14l12-8 12 8V34l18-14 18 14v10l14-10 14 10v-6h10V24l20-14 20 14v20l14-10 14 10V36l16-12 16 12v34z' fill='%23332c78'/%3E%3Crect y='62' width='400' height='8' fill='%23e0e7ff'/%3E%3Cpath d='M0 44l18-12 18 12M62 14l16 12M114 30l22-16 22 16M182 34l18-14 18 14M262 24l20-14 20 14M336 36l16-12 16 12' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' opacity='.9'/%3E%3Cg fill='%23fde047'%3E%3Crect x='14' y='50' width='7' height='7'/%3E%3Crect x='72' y='34' width='6' height='7'/%3E%3Crect x='130' y='40' width='7' height='8'/%3E%3Crect x='196' y='44' width='6' height='7'/%3E%3Crect x='276' y='34' width='7' height='8'/%3E%3Crect x='348' y='46' width='6' height='7'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
+            html body .swal2-container .swal2-popup.ld-pop > .ld-scene .ld-word { box-shadow: 4px 5px 0 #000, 0 0 0 4px rgba(253,224,71,.25) !important; }
+            /* แถว ปฏิทิน + โน้ต */
+            html body .swal2-container .swal2-popup.ld-pop .ld-row { display: flex; align-items: center; gap: 14px; position: relative; z-index: 2; margin: 24px 22px 4px; }
+            .ld-cal { flex: 0 0 92px; position: relative; display: flex; flex-direction: column; align-items: center; padding: 20px 0 8px; overflow: hidden;
+                background: #fffdf7; border: 2.5px solid #000; border-radius: 10px; box-shadow: 3px 4px 0 #000; transform: rotate(-5deg); }
+            .ld-cal::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 15px; background: linear-gradient(180deg, #ef4444, #b91c1c); border-bottom: 2.5px solid #000; }
+            .ld-cal .lk-ring { position: absolute; top: 4px; left: 18px; right: 18px; height: 7px; background: radial-gradient(circle, #1f2937 0 2.6px, transparent 3px) 0 0 / 14px 7px repeat-x; }
+            .ld-cal .lk-mon { margin-top: 2px; font-size: .68rem; font-weight: 900; letter-spacing: .2em; color: #dc2626; }
+            .ld-cal .lk-day { font-size: 2.3rem; font-weight: 900; line-height: 1; color: #111827; }
+            .ld-cal .lk-wk { margin-top: 2px; font-size: .68rem; font-weight: 800; color: #475569; }
+            html body .swal2-container .swal2-popup.ld-pop .ld-tip { flex: 1 1 auto; display: flex; flex-direction: row; align-items: center; gap: 10px; position: relative; min-width: 0; margin: 0; padding: 18px 14px 13px 12px; text-align: left;
+                background: repeating-linear-gradient(180deg, transparent 0 21px, rgba(37,99,235,.16) 21px 22px), linear-gradient(180deg, #fef9c3, #fde68a); border: 2.5px solid #000; border-radius: 4px; box-shadow: 3px 4px 0 #000; transform: rotate(1.5deg); }
+            .ld-tip .lt-tape { position: absolute; top: -11px; left: 50%; width: 74px; height: 20px; transform: translateX(-50%) rotate(-4deg); background: rgba(255,255,255,.62); border: 1px solid rgba(0,0,0,.18); }
+            html body .swal2-container .swal2-popup.ld-pop .ld-tip .lt-ico { flex: 0 0 auto; font-size: 1.6rem; line-height: 1; }
+            .ld-tip .lt-txt { display: flex; flex-direction: column; gap: 2px; margin: 0; min-width: 0; }
+            html body .swal2-container .swal2-popup.ld-pop .ld-tip .lt-txt b { font-size: .66rem; font-weight: 900; letter-spacing: .16em; color: #b45309; }
+            html body .swal2-container .swal2-popup.ld-pop .ld-tip .lt-txt span { font-size: .9rem; font-weight: 800; line-height: 1.4; color: #1f2937; }
+            html body .swal2-container .swal2-popup.ld-pop .ld-cd { display: block; position: relative; z-index: 2; margin: 14px 0 34px !important; text-align: center; font-size: 1rem; font-weight: 800; color: #fff; text-shadow: 0 0 1px rgba(255,255,255,.7), 1px 2px 0 rgba(0,0,0,.35); }
+            html body .swal2-container .swal2-popup.ld-pop .ld-cd b { padding: 0 6px; font-size: 1.3rem; color: #fde047; border-bottom: 3px dashed rgba(253,224,71,.7); }
+            /* ตกแต่งฝั่งขวา */
+            html body .swal2-container .swal2-popup.ld-pop > .ld-rdeco { display: block; grid-column: 2 !important; grid-row: auto; position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+            .ld-rdeco .ld-dd { position: absolute; font-style: normal; font-weight: 900; color: rgba(255,255,255,.16); font-family: 'Chalkboard SE', 'Comic Sans MS', cursive; }
+            .ld-rdeco .d1 { left: 18px; top: 40%; font-size: 1.7rem; transform: rotate(-12deg); } .ld-rdeco .d2 { right: 16px; top: 33%; font-size: 1.3rem; transform: rotate(10deg); }
+            .ld-rdeco .d3 { left: 22px; bottom: 74px; font-size: 1.6rem; color: rgba(253,224,71,.3); } .ld-rdeco .d4 { right: 22px; bottom: 80px; font-size: 1rem; transform: rotate(-6deg); } .ld-rdeco .d5 { right: 34px; top: 52%; font-size: 1.5rem; color: rgba(249,168,212,.3); }
+            .ld-rdeco .ld-rtray { position: absolute; left: 22px; right: 22px; bottom: 18px; height: 11px; font-style: normal; border: 2px solid #000; border-radius: 3px; background: linear-gradient(180deg, #b45309, #78350f); box-shadow: 0 3px 0 rgba(0,0,0,.45); }
+            .ld-rdeco .rt-ch { position: absolute; bottom: 9px; width: 34px; height: 8px; border: 1.5px solid #000; border-radius: 3px; background: #fff; }
+            .ld-rdeco .rt-ch.a { left: 20px; } .ld-rdeco .rt-ch.b { left: 60px; width: 24px; background: #fde047; transform: rotate(-6deg); } .ld-rdeco .rt-ch.c { left: 90px; width: 28px; background: #f9a8d4; }
+            .ld-rdeco .rt-er { position: absolute; left: 44%; bottom: 9px; width: 58px; height: 17px; border: 2px solid #000; border-radius: 4px; background: linear-gradient(180deg, #a16207 0 45%, #475569 45%); }
+            .ld-rdeco xm-d { position: absolute; display: block; }
+            .ld-rdeco xm-d.rt-cane { right: 70px; bottom: 26px; width: 18px; height: 42px; transform: rotate(14deg); }
+            .ld-rdeco xm-d.rt-gift { right: 26px; bottom: 28px; width: 38px; height: 38px; }
+            .ld-rdeco xm-d.rt-holly { left: 10px; bottom: 22px; width: 40px; height: 28px; transform: rotate(-10deg); }
+        }
+
 </style>
     <!-- ★ Tailwind CSS สำเร็จรูป (3.4.19) แทนตัวคอมไพล์สดแบบ CDN: ไม่ต้องคอมไพล์ในเบราว์เซอร์ทุกครั้งที่เปิดเว็บ/เปิดป๊อปอัป
          และไม่พึ่งเซิร์ฟเวอร์ภายนอก (เดิมถ้า cdn.tailwindcss.com ล่ม ทั้งหน้าจะไม่มีสไตล์)
@@ -12778,16 +12817,33 @@
         //   ข้อความที่ส่งมา (title) เป็น HTML ที่ escape แล้วตามเดิม — ใส่ซ้ำใน data-text ให้ ::after วาดหน้าทอง (กัน " หลุดออกนอก attribute)
         var LD_EMOJI_ = /\s*((?:[\u2300-\u23ff\u2600-\u27bf]|[\ud83c-\ud83e][\udc00-\udfff])\ufe0f?)\s*$/;
         // (12 ธ.ค.) หน้าโหลดบนจอกว้างแนวนอน: ฝั่งซ้าย = เวที O A T (โคลน) + คำศัพท์ · ฝั่งขวา = ชื่อหน้า + แถบโหลด + เคล็ดลับเรียน — จอแคบเหมือนเดิม (CSS ซ่อน)
-        var LD_TIPS_ = ['ทวนคำศัพท์วันละ 5 คำ ดีกว่าอัดทีเดียว 50 คำ', 'ส่งงานตรงเวลา = คะแนนเก็บไม่หาย', 'อ่านโจทย์ให้จบก่อนตอบทุกครั้ง', 'ฟังเพลงภาษาอังกฤษแล้วร้องตาม ช่วยเรื่องการออกเสียง',
+        var LD_TIPS_ = ['ทวนศัพท์วันละ 5 คำ ดีกว่าท่องรวดเดียว 50 คำ', 'ส่งงานตรงเวลา = คะแนนเก็บไม่หาย', 'อ่านโจทย์ให้จบก่อนตอบทุกครั้ง', 'ฟังเพลงภาษาอังกฤษแล้วร้องตาม ช่วยเรื่องการออกเสียง',
             'เจอคำที่ไม่รู้ จดไว้ก่อน แล้วค่อยเปิดดิก', 'นอนให้พอ สมองจำศัพท์ได้ดีขึ้น', 'ติด 0 หรือ ร? รีบคุยกับครูก่อนหมดเทอม', 'ลองพูดภาษาอังกฤษกับเพื่อนวันละ 1 ประโยค'];
+        // ปฏิทินฉีก (วันนี้) + โน้ตเคล็ดลับ + นับถอยหลังเทศกาล (แสดงเฉพาะจอกว้าง)
+        function ldRow_() {
+            var d = new Date(), m = d.getMonth(), dd = d.getDate();
+            var MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], WK = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสฯ', 'ศุกร์', 'เสาร์'];
+            var cd = !document.documentElement.classList.contains('xmas') ? '✨ วันนี้ก็สู้ ๆ นะ' : m === 11 && dd < 25 ? '🎄 อีก <b>' + (25 - dd) + '</b> วันถึงคริสต์มาส' : m === 11 && dd === 25 ? '🎄 <b>Merry Christmas!</b>' : m === 11 ? '🎆 อีก <b>' + (32 - dd) + '</b> วันถึงปีใหม่' : m === 0 && dd <= 10 ? '🎉 <b>Happy New Year!</b>' : '✨ วันนี้ก็สู้ ๆ นะ';
+            return '<div class="ld-row"><div class="ld-cal"><i class="lk-ring"></i><b class="lk-mon">' + MON[m] + '</b><b class="lk-day">' + dd + '</b><span class="lk-wk">วัน' + WK[d.getDay()] + '</span></div>' +
+                '<div class="ld-tip"><i class="lt-tape"></i><span class="lt-ico">💡</span><p class="lt-txt"><b>STUDY TIP</b><span>' + LD_TIPS_[Math.floor(Math.random() * LD_TIPS_.length)] + '</span></p></div></div>' +
+                '<p class="ld-cd">' + cd + '</p>';
+        }
         function ldScene_(pop) {
             if (!pop || pop.querySelector('.ld-scene')) return;
             var st = pop.querySelector('.ld-stage'), wd = pop.querySelector('.ld-word'); if (!st) return;
             var sc = document.createElement('div'); sc.className = 'ld-scene'; sc.setAttribute('aria-hidden', 'true');
             sc.innerHTML = '<i class="ld-sstars"></i><span class="ld-sk">★ NOW LOADING ★</span>';
             sc.appendChild(st.cloneNode(true)); if (wd) sc.appendChild(wd.cloneNode(true));
+            sc.insertAdjacentHTML('afterbegin', '<i class="ld-spot a"></i><i class="ld-spot b"></i><i class="ld-moon"></i><i class="ld-town"></i>');
             sdDeco_(sc, ['sd-tree l-t1', 'xp-gifts l-g1', 'xb-bear2 l-bear'], { ry: '42%', snow: 1 });
             pop.appendChild(sc);
+            // ฝั่งขวา: ตัวชอล์กจาง ๆ บนกระดาน + รางชอล์กไม้ด้านล่าง (ชอล์ก 3 แท่ง + แปรงลบกระดาน + ของขวัญจิ๋วช่วงคริสต์มาส)
+            var xm = document.documentElement.classList.contains('xmas');
+            var rd = document.createElement('div'); rd.className = 'ld-rdeco'; rd.setAttribute('aria-hidden', 'true');
+            rd.innerHTML = '<i class="ld-dd d1">A+</i><i class="ld-dd d2">abc</i><i class="ld-dd d3">☆</i><i class="ld-dd d4">a+b=c</i><i class="ld-dd d5">♪</i>' +
+                '<i class="ld-rtray"><i class="rt-ch a"></i><i class="rt-ch b"></i><i class="rt-ch c"></i><i class="rt-er"></i></i>' +
+                (xm ? '<xm-d class="xp xp-cane rt-cane"></xm-d><xm-d class="xp xp-gift rt-gift"></xm-d><xm-d class="xp xp-holly rt-holly"></xm-d>' : '');
+            pop.appendChild(rd);
         }
         function showLoading_(title) {
             var w = LOADING_WORDS_[Math.floor(Math.random() * LOADING_WORDS_.length)];
@@ -12814,7 +12870,7 @@
                 '<p class="ld-wait"><span class="ld-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>รอแป๊บนึงน้า ✨<span class="ld-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p>' +
                 '<div class="ld-word"><i class="lc-rib"></i><i class="lc-badge">A+</i><span class="ld-word-tag">WORD OF THE MOMENT</span>' +
                     '<span class="ld-word-en">' + w[0] + '</span><span class="ld-word-th">' + w[1] + '</span></div>' +
-                '<div class="ld-tip"><b>💡 STUDY TIP</b><span>' + LD_TIPS_[Math.floor(Math.random() * LD_TIPS_.length)] + '</span></div>';
+                ldRow_();
             fireSwal({
                 title: head,
                 html: html,
