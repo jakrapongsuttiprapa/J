@@ -11410,6 +11410,37 @@
 
         /* ⑦ MacBook (เมาส์/แทร็กแพด): ระหว่างเลื่อนหน้า ปิดการชี้ชั่วคราว → การ์ดไม่เด้ง hover ตามเคอร์เซอร์ระหว่างเลื่อน + ลดงานเช็กตำแหน่งเมาส์ทุกเฟรม (iPad ไม่มีผล) */
         @media (hover: hover) { html.oat-scr .oat-main { pointer-events: none; } }
+        /* ===== (12 ธ.ค.) คะแนนพิเศษจากครู ให้เด่น: กล่องของขวัญแดง-ริบบิ้นทอง + ป้าย +คะแนน, ในสมการเป็นป้ายแดง — แอนิเมชันเล่นครั้งเดียวตอนเปิด ===== */
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; max-width: 600px; margin: 18px auto 4px !important; padding: 12px 14px 12px 12px;
+            text-align: left; color: #fff; border: 3px solid #000; border-radius: 16px; box-shadow: 0 4px 0 #000;
+            background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 10px, transparent 10px 20px), linear-gradient(180deg, #dc2626, #991b1b); }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-shine { position: absolute; inset: 0; border-radius: 13px; overflow: hidden; pointer-events: none; }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-shine::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent);
+            transform: translateX(-120%); animation: rgShine 2.6s ease-in-out .9s 2 both; }
+        @keyframes rgShine { 0%, 15% { transform: translateX(-120%); } 85%, 100% { transform: translateX(320%); } }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-rib { position: absolute; top: 0; bottom: 0; right: 44px; width: 16px; pointer-events: none;
+            background: linear-gradient(90deg, #a16207, #fde047 35%, #facc15 65%, #a16207); border-left: 2px solid #000; border-right: 2px solid #000; }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-bow { position: absolute; top: -19px; right: 33px; font-style: normal; font-size: 28px; line-height: 1; transform: rotate(-8deg); filter: none; pointer-events: none; }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-ic { position: relative; display: grid; place-items: center; width: 50px; height: 50px; font-size: 30px; background: #fff7ed; border: 2.5px solid #000; border-radius: 14px; box-shadow: 2px 2px 0 #000; transform: rotate(-6deg); }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-t { position: relative; display: flex; flex-direction: column; gap: 1px; min-width: 0; margin: 0 !important; line-height: 1.25; }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-t small { font-size: .62rem; font-weight: 900; letter-spacing: .1em; color: #fde68a; }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-t b { font-size: 1.02rem; font-weight: 900; color: #fff; text-shadow: 1px 2px 0 rgba(0,0,0,.45); }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-t span { font-size: .72rem; font-weight: 800; color: #fecaca; }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-pts { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; min-width: 64px; padding: 4px 8px 3px; color: #000;
+            background: linear-gradient(180deg, #fef9c3, #fde047); border: 3px solid #000; border-radius: 12px; box-shadow: 3px 3px 0 #000; transform: rotate(4deg); animation: rgPop .55s cubic-bezier(.3,1.6,.5,1) .35s both; }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-pts b { font-size: 1.75rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+        html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-pts small { font-size: .62rem; font-weight: 900; color: #7c2d12; }
+        @keyframes rgPop { 0% { transform: rotate(4deg) scale(.3); opacity: 0; } 100% { transform: rotate(4deg) scale(1); opacity: 1; } }
+        html body .swal2-container .swal2-popup.rc-pop .rc-eq .bn { display: inline-flex; align-items: center; gap: 3px; align-self: center; padding: 1px 10px 2px 5px; color: #fff; text-shadow: none; font-size: 1.05rem;
+            background: linear-gradient(180deg, #dc2626, #991b1b); border: 2.5px solid #000; border-radius: 999px; box-shadow: 0 0 0 2px #fde047, 2px 3px 0 #000; transform: rotate(-3deg); }
+        html body .swal2-container .swal2-popup.rc-pop .rc-eq .bn em { font-style: normal; font-size: 1.05rem; }
+        @media (max-width: 420px) { html body .swal2-container .swal2-popup.rc-pop .rc-gift { gap: 8px; padding: 10px 10px 10px 9px; }
+            html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-ic { width: 42px; height: 42px; font-size: 24px; }
+            html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-t b { font-size: .92rem; } html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-pts { min-width: 56px; } html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-pts b { font-size: 1.5rem; }
+            html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-rib { right: 38px; } html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-bow { right: 27px; } }
+        html.lite body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-shine::before, html.lite body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-pts { animation: none; }
+        @media (prefers-reduced-motion: reduce) { html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-shine::before, html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-pts { animation: none; } }
+
 </style>
     <!-- ★ Tailwind CSS สำเร็จรูป (3.4.19) แทนตัวคอมไพล์สดแบบ CDN: ไม่ต้องคอมไพล์ในเบราว์เซอร์ทุกครั้งที่เปิดเว็บ/เปิดป๊อปอัป
          และไม่พึ่งเซิร์ฟเวอร์ภายนอก (เดิมถ้า cdn.tailwindcss.com ล่ม ทั้งหน้าจะไม่มีสไตล์)
@@ -13778,10 +13809,15 @@
             var shown = prog ? o.soFar : o.total;
             var f2 = function (v) { v = Math.round((+v || 0) * 100) / 100; return String(v); };
             var eqp = ['<span>' + f2(o.scaledTask) + '</span>', '<i>+</i>', '<span>' + f2(midPart) + '</span>', '<i>+</i>', '<span>' + f2(finPart) + '</span>']
-                .concat(o.bonus > 0 ? ['<i>+</i>', '<span class="bn">🎁 ' + f2(o.bonus) + '</span>'] : [])
+                .concat(o.bonus > 0 ? ['<i>+</i>', '<span class="bn"><em aria-hidden="true">🎁</em>+' + f2(o.bonus) + '</span>'] : [])
                 .concat(['<i>=</i>', '<b>' + (o.rFlag ? 'ร' : f2(sumRaw)) + '</b>'])
                 .concat(!o.rFlag && f2(sumRaw) !== String(shown) ? ['<small>≈ ' + shown + '</small>'] : []).concat(['<small>/ 100</small>']);
-            h += '<p class="rc-eq" aria-label="รวมคะแนน ' + shown + ' จาก 100">' + eqp.map(function (x, k) { return x.replace(/^<(\w+)/, '<$1 style="--i:' + k + '"'); }).join('') + '</p>';
+            if (o.bonus > 0) h += '<div class="rc-gift" role="note" aria-label="คะแนนพิเศษจากครู บวก ' + f2(o.bonus) + ' คะแนน รวมในคะแนนรวมแล้ว">' +
+                '<i class="rg-shine" aria-hidden="true"></i><i class="rg-rib" aria-hidden="true"></i><i class="rg-bow" aria-hidden="true">🎀</i>' +
+                '<span class="rg-ic" aria-hidden="true">🎁</span>' +
+                '<p class="rg-t"><small>BONUS · ของขวัญจากครู</small><b>คะแนนพิเศษจากครู</b><span>บวกเข้าคะแนนรวมให้แล้ว ✓</span></p>' +
+                '<span class="rg-pts" aria-hidden="true"><b>+' + f2(o.bonus) + '</b><small>คะแนน</small></span></div>';
+            h += '<p class="rc-eq" aria-label=""รวมคะแนน ' + shown + ' จาก 100">' + eqp.map(function (x, k) { return x.replace(/^<(\w+)/, '<$1 style="--i:' + k + '"'); }).join('') + '</p>';
             if (o.rFlag) h += '<p class="rc-alert">📌 ติด ร' + (o.rSum.rLabels.length ? ' — ช่องที่ยังไม่ผ่าน: ' + o.rSum.rLabels.map(function (n) { return E(n); }).join(' · ') : '') + '</p>';
             else if (o.rSum.rLabels.length === 0 && o.rSum.scored > 0) h += '<p class="rc-good">✅ ผ่านทุกช่องที่มีคะแนน (' + o.rSum.scored + ' ช่อง)</p>';
             h += '</section>';
