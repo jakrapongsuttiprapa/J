@@ -11441,6 +11441,53 @@
         html.lite body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-shine::before, html.lite body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-pts { animation: none; }
         @media (prefers-reduced-motion: reduce) { html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-shine::before, html body .swal2-container .swal2-popup.rc-pop .rc-gift .rg-pts { animation: none; } }
 
+        /* ===== (12 ธ.ค.) ① ควิซที่ล็อก: กระดาน QUIZ TIME! โชว์รูปปกควิซที่ครูอัปโหลด (ไม่มีรูป/โหลดไม่ขึ้น = กระดานเดิม) ===== */
+        @media (min-width: 900px) and (orientation: landscape) {
+            .ql-board.ql-has-pic { width: 92%; max-height: 250px; margin-top: 18px; padding: 0; background: #0f172a; }
+            .ql-board.ql-has-pic .ql-pic { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+            .ql-board.ql-has-pic .ql-emo, .ql-board.ql-has-pic .ql-s1, .ql-board.ql-has-pic .ql-s2 { display: none; }
+            .ql-board.ql-has-pic .ql-k { position: absolute; z-index: 3; top: -24px; left: 50%; transform: translateX(-50%); padding: 3px 14px 4px; font-size: .74rem; white-space: nowrap;
+                background: #1f5a3d; border: 2.5px solid #000; border-radius: 999px; box-shadow: 2px 3px 0 #000; }
+            .ql-board.ql-has-pic .ql-chalk { z-index: 2; }
+            .ql-board.ql-has-pic xm-d.q-hat { z-index: 4; }
+        }
+        /* ===== (12 ธ.ค.) ② รายชื่อนักเรียน จอคอม/iPad แนวนอน: 3 แถว (ป๊อปอัปกว้างขึ้น) ===== */
+        @media (min-width: 1100px) {
+            html body .swal2-container .swal2-popup.sw-pop.pp-pop.hz-plist { width: min(76rem, 94vw) !important; }
+            html body .swal2-container .swal2-popup.sw-pop.pp-pop.hz-plist .pp-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; max-height: max(280px, min(60vh, calc(100vh - 430px))); }
+        }
+        /* ===== (12 ธ.ค.) ③ หน้ากำลังโหลด: จอกว้างแนวนอน = 2 ฝั่ง (เวที O A T ใหญ่ + คำศัพท์ | ชื่อหน้า + แถบโหลด + เคล็ดลับ) ===== */
+        .ld-scene, .ld-tip { display: none; }
+        @media (min-width: 900px) and (orientation: landscape) {
+            html body .swal2-container .swal2-popup.ld-pop { width: min(840px, 94vw) !important; min-height: 470px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; align-content: center; }
+            html body .swal2-container .swal2-popup.ld-pop > :not(.ld-scene) { grid-column: 2 !important; }
+            html body .swal2-container .swal2-popup.ld-pop > .swal2-html-container > .ld-stage, html body .swal2-container .swal2-popup.ld-pop > .swal2-html-container > .ld-word { display: none !important; }
+            html body .swal2-container .swal2-popup.ld-pop > .ld-scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; position: absolute; z-index: 3; left: 0; top: 0; bottom: 0; width: 50%;
+                padding: 40px 28px 30px; overflow: hidden; pointer-events: none; text-align: center; border-right: 5px solid #000; border-radius: inherit; border-top-right-radius: 0; border-bottom-right-radius: 0;
+                background: radial-gradient(90% 60% at 50% 40%, rgba(139,92,246,.35), rgba(139,92,246,0) 70%), linear-gradient(170deg, #312e81, #1e1b4b 55%, #0f0a2e);
+                box-shadow: inset 0 0 0 3px #fbbf24, inset 0 0 0 6px rgba(0,0,0,.6); }
+            .ld-scene .ld-sstars { position: absolute; inset: 0; z-index: 0; opacity: .8; background:
+                radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1.5px 1.5px at 30% 70%, #fff, transparent), radial-gradient(2px 2px at 58% 12%, #fde68a, transparent), radial-gradient(1.5px 1.5px at 82% 30%, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 90% 78%, #fff, transparent), radial-gradient(2px 2px at 8% 56%, #c4b5fd, transparent), radial-gradient(1.5px 1.5px at 46% 88%, #fff, transparent), radial-gradient(1.5px 1.5px at 70% 52%, #fff, transparent); }
+            .ld-scene .ld-sk { position: relative; z-index: 2; padding: 3px 14px 4px; font-size: .72rem; font-weight: 900; letter-spacing: .14em; color: #000; background: linear-gradient(180deg, #fde68a, #f59e0b); border: 2.5px solid #000; border-radius: 999px; box-shadow: 2px 3px 0 #000; }
+            html body .swal2-container .swal2-popup.ld-pop > .ld-scene .ld-stage { position: relative; z-index: 2; width: 100%; height: 150px !important; margin: 26px 0 24px !important; transform: scale(1.12); transform-origin: 50% 50%; }
+            html body .swal2-container .swal2-popup.ld-pop > .ld-scene .ld-word { position: relative; z-index: 2; width: 74%; margin: 0 0 50px !important; }
+            .ld-scene xm-d { z-index: 1; }
+            .ld-scene xm-d.l-t1 { left: 12px; bottom: 6px; width: 70px; height: 88px; }
+            .ld-scene xm-d.l-g1 { left: 78px; bottom: 8px; width: 52px; height: 36px; }
+            .ld-scene xm-d.xb-bear2.l-bear { left: auto; right: 10px; bottom: 4px; width: 54px; height: 70px; }
+            html body .swal2-container .swal2-popup.ld-pop .ld-ttl { font-size: 1.7rem !important; }
+            html body .swal2-container .swal2-popup.ld-pop > .swal2-html-container .ld-bar { height: 28px !important; margin: 18px 26px 0 !important; }
+            html body .swal2-container .swal2-popup.ld-pop > .swal2-html-container .ld-wait { margin-top: 12px !important; font-size: 1.02rem !important; }
+            html body .swal2-container .swal2-popup.ld-pop .ld-tip { display: flex; flex-direction: column; gap: 3px; position: relative; z-index: 2; margin: 22px 28px 10px; padding: 14px 18px 15px; text-align: left;
+                background: #fffdf7; border: 2.5px solid #000; border-radius: 12px; box-shadow: 3px 4px 0 #000; transform: rotate(-1deg); }
+            html body .swal2-container .swal2-popup.ld-pop .ld-tip b { font-size: .7rem; font-weight: 900; letter-spacing: .12em; color: #92400e; }
+            html body .swal2-container .swal2-popup.ld-pop .ld-tip span { font-size: 1rem; font-weight: 800; line-height: 1.4; color: #1f2937; }
+        }
+
+        /* ===== (12 ธ.ค.) บัค: ปุ่มปิด (X) ของหน้ารายชื่อ / ภาพรวมห้อง / คะแนนรายคน ถูกมุมโค้ง + มุมทองบัง → ขยับเข้ามาในกรอบ + อยู่บนสุด ===== */
+        html body .swal2-container.swal2-container .swal2-popup.sw-pop.swal2-popup .swal2-close.swal2-close.swal2-close { margin: 16px 16px -56px 0 !important; position: relative; z-index: 9 !important; }
+        @media (max-width: 599px) { html body .swal2-container.swal2-container .swal2-popup.sw-pop.swal2-popup .swal2-close.swal2-close.swal2-close { margin: 12px 12px -48px 0 !important; } }
 </style>
     <!-- ★ Tailwind CSS สำเร็จรูป (3.4.19) แทนตัวคอมไพล์สดแบบ CDN: ไม่ต้องคอมไพล์ในเบราว์เซอร์ทุกครั้งที่เปิดเว็บ/เปิดป๊อปอัป
          และไม่พึ่งเซิร์ฟเวอร์ภายนอก (เดิมถ้า cdn.tailwindcss.com ล่ม ทั้งหน้าจะไม่มีสไตล์)
@@ -12730,6 +12777,18 @@
         // ★ (26 ต.ค.) ชุด "GRAND LOADING" (CSS ดูชุด .ld-pop): ป้าย PLEASE WAIT + ชื่อหน้าตัวทองนูน — อีโมจิท้ายชื่อ (⏳ 🚀) ย้ายไปอยู่บนป้าย PLEASE WAIT ไม่โดนระบายทอง
         //   ข้อความที่ส่งมา (title) เป็น HTML ที่ escape แล้วตามเดิม — ใส่ซ้ำใน data-text ให้ ::after วาดหน้าทอง (กัน " หลุดออกนอก attribute)
         var LD_EMOJI_ = /\s*((?:[\u2300-\u23ff\u2600-\u27bf]|[\ud83c-\ud83e][\udc00-\udfff])\ufe0f?)\s*$/;
+        // (12 ธ.ค.) หน้าโหลดบนจอกว้างแนวนอน: ฝั่งซ้าย = เวที O A T (โคลน) + คำศัพท์ · ฝั่งขวา = ชื่อหน้า + แถบโหลด + เคล็ดลับเรียน — จอแคบเหมือนเดิม (CSS ซ่อน)
+        var LD_TIPS_ = ['ทวนคำศัพท์วันละ 5 คำ ดีกว่าอัดทีเดียว 50 คำ', 'ส่งงานตรงเวลา = คะแนนเก็บไม่หาย', 'อ่านโจทย์ให้จบก่อนตอบทุกครั้ง', 'ฟังเพลงภาษาอังกฤษแล้วร้องตาม ช่วยเรื่องการออกเสียง',
+            'เจอคำที่ไม่รู้ จดไว้ก่อน แล้วค่อยเปิดดิก', 'นอนให้พอ สมองจำศัพท์ได้ดีขึ้น', 'ติด 0 หรือ ร? รีบคุยกับครูก่อนหมดเทอม', 'ลองพูดภาษาอังกฤษกับเพื่อนวันละ 1 ประโยค'];
+        function ldScene_(pop) {
+            if (!pop || pop.querySelector('.ld-scene')) return;
+            var st = pop.querySelector('.ld-stage'), wd = pop.querySelector('.ld-word'); if (!st) return;
+            var sc = document.createElement('div'); sc.className = 'ld-scene'; sc.setAttribute('aria-hidden', 'true');
+            sc.innerHTML = '<i class="ld-sstars"></i><span class="ld-sk">★ NOW LOADING ★</span>';
+            sc.appendChild(st.cloneNode(true)); if (wd) sc.appendChild(wd.cloneNode(true));
+            sdDeco_(sc, ['sd-tree l-t1', 'xp-gifts l-g1', 'xb-bear2 l-bear'], { ry: '42%', snow: 1 });
+            pop.appendChild(sc);
+        }
         function showLoading_(title) {
             var w = LOADING_WORDS_[Math.floor(Math.random() * LOADING_WORDS_.length)];
             if (document.documentElement.classList.contains('xmas') && Math.random() < .7) { var XW_ = [['jolly', 'ร่าเริง สนุกสนาน'], ['celebrate', 'เฉลิมฉลอง'], ['wish', 'คำอวยพร'], ['gift', 'ของขวัญ'], ['wonderful', 'ยอดเยี่ยม'], ['grateful', 'รู้สึกขอบคุณ'], ['sparkle', 'เปล่งประกาย'], ['cheerful', 'แจ่มใส'], ['festive', 'บรรยากาศเทศกาล'], ['merry', 'สนุกสนาน รื่นเริง'], ['snowflake', 'เกล็ดหิมะ'], ['reindeer', 'กวางเรนเดียร์']]; w = XW_[Math.floor(Math.random() * XW_.length)]; }
@@ -12754,11 +12813,13 @@
                 '<div class="ld-bar" role="progressbar" aria-label="กำลังโหลด"><div class="ld-bar-fill"><i class="lc-tip" aria-hidden="true">✦</i></div><i class="ld-bar-sheen" aria-hidden="true"></i></div>' +
                 '<p class="ld-wait"><span class="ld-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>รอแป๊บนึงน้า ✨<span class="ld-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p>' +
                 '<div class="ld-word"><i class="lc-rib"></i><i class="lc-badge">A+</i><span class="ld-word-tag">WORD OF THE MOMENT</span>' +
-                    '<span class="ld-word-en">' + w[0] + '</span><span class="ld-word-th">' + w[1] + '</span></div>';
+                    '<span class="ld-word-en">' + w[0] + '</span><span class="ld-word-th">' + w[1] + '</span></div>' +
+                '<div class="ld-tip"><b>💡 STUDY TIP</b><span>' + LD_TIPS_[Math.floor(Math.random() * LD_TIPS_.length)] + '</span></div>';
             fireSwal({
                 title: head,
                 html: html,
                 width: 400,
+                didOpen: function (pop) { try { ldScene_(pop); } catch (e) {} },
                 allowOutsideClick: false,
                 showConfirmButton: false,
                 customClass: { popup: popupClass_('ld-pop'), title: 'font-black' }
@@ -14480,7 +14541,8 @@
             var emo = c.emoji || (/vocab|word|คำศัพท์/.test(nm) ? '📚' : /speak|พูด/.test(nm) ? '🎤' : /listen|ฟัง/.test(nm) ? '🎧' : /read|อ่าน/.test(nm) ? '📖' : /writ|เขียน/.test(nm) ? '✍️' : /tense|grammar|present|past|future|ไวยากรณ์/.test(nm) ? '✏️' : /unit|บท/.test(nm) ? '🧩' : /test|exam|สอบ/.test(nm) ? '📝' : '🎮');
             var sc = document.createElement('div'); sc.className = 'ql-scene'; sc.setAttribute('aria-hidden', 'true');
             sc.innerHTML = '<i class="ql-lights"></i><span class="ql-kick">' + escapeHtml(label) + ' · #' + ((i || 0) + 1) + '</span>' +
-                '<div class="ql-board"><b class="ql-k">QUIZ TIME!</b><span class="ql-emo">' + escapeHtml(emo) + '</span><i class="ql-s1">★</i><i class="ql-s2">✦</i><i class="ql-chalk"></i></div>' +
+                '<div class="ql-board' + (c.imageUrl ? ' ql-has-pic' : '') + '"><b class="ql-k">QUIZ TIME!</b><span class="ql-emo">' + escapeHtml(emo) + '</span><i class="ql-s1">★</i><i class="ql-s2">✦</i><i class="ql-chalk"></i>' +
+                    (c.imageUrl ? '<img class="ql-pic" src="' + escapeHtml(c.imageUrl) + '" alt="" decoding="async" onerror="var b=this.parentNode;if(b)b.classList.remove(\'ql-has-pic\');this.remove();">' : '') + '</div>' +
                 '<p class="ql-name">' + escapeHtml(c.name || '') + '</p>' + (c.subtitle || c.desc ? '<p class="ql-sub">' + escapeHtml(c.subtitle || c.desc) + '</p>' : '') +
                 '<p class="ql-how"><b>🔑</b> ใส่รหัสที่ครูบอกในห้อง แล้วกด <u>ENTER</u></p>';
             sdDeco_(sc, ['sd-tree q-t1', 'xp-gifts q-g1', 'xp-hat q-hat', 'xp-cane q-c1', 'fe-deer2 q-deer'], { ry: '40%', burst: '.ql-emo', snow: 1, sleigh: '40px' });
