@@ -9319,11 +9319,11 @@ html.lite body .fe-radar .sw { animation: none !important; }
 
 /* teacher menu = Teacher Tools notes */
 html body .swal2-container .swal2-popup.mn-pop.mn-tch { width: min(760px, 95vw) !important; }
-.mn-tch .mtn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; margin: 22px 6px 22px; }
+.mn-tch .mtn-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 20px; margin: 22px 6px 22px; }
+.mn-tch .mtn-grid .tn-note { grid-column: span 2; }
+.mn-tch .mtn-grid .tn-note:nth-child(4), .mn-tch .mtn-grid .tn-note:nth-child(5) { grid-column: span 3; }
 .mn-tch .mtn-grid::before { display: none !important; }
 .mn-tch .mtn-grid .tn-note { min-height: 158px; padding: 24px 8px 14px; animation: mtnIn .45s cubic-bezier(.3,1.5,.5,1) backwards; animation-delay: calc(var(--i) * 60ms + .08s); }
-.mn-tch .mtn-grid .tn-note:nth-child(4) { grid-column: 1 / 2; margin-left: 50%; margin-right: -50%; }
-.mn-tch .mtn-grid .tn-note:nth-child(5) { grid-column: 2 / 3; margin-left: 50%; margin-right: -50%; }
 .mn-tch .mtn-grid .tn-ico { width: 60px; height: 60px; font-size: 1.8rem; }
 .mn-tch .mtn-grid .tn-lab { font-size: 1rem; }
 .mn-tch .mtn-grid .tn-sub { font-size: .7rem; }
@@ -9331,8 +9331,11 @@ html body .swal2-container .swal2-popup.mn-pop.mn-tch { width: min(760px, 95vw) 
 html.lite body .mn-tch .mtn-grid .tn-note { animation: none; }
 @media (max-width: 639px) {
  .mn-tch .mtn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; margin: 18px 2px 6px; }
- .mn-tch .mtn-grid .tn-note:nth-child(4), .mn-tch .mtn-grid .tn-note:nth-child(5) { grid-column: auto; margin: 0; }
- .mn-tch .mtn-grid .tn-note:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
+ .mn-tch .mtn-grid .tn-note, .mn-tch .mtn-grid .tn-note:nth-child(4) { grid-column: auto; }
+ .mn-tch .mtn-grid .tn-note:nth-child(5) { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; min-height: 0; padding: 24px 16px 16px; }
+ .mn-tch .mtn-grid .tn-note:nth-child(5) .tn-ico { grid-row: 1 / 3; }
+ .mn-tch .mtn-grid .tn-note:nth-child(5) .tn-lab { align-self: end; margin-top: 0; }
+ .mn-tch .mtn-grid .tn-note:nth-child(5) .tn-sub { align-self: start; }
  .mn-tch .mtn-grid .tn-note { min-height: 138px; padding: 22px 6px 12px; }
  .mn-tch .mtn-grid .tn-ico { width: 50px; height: 50px; font-size: 1.5rem; }
  .mn-tch .mtn-grid .tn-lab { font-size: .86rem; letter-spacing: .03em; } .mn-tch .mtn-grid .tn-sub { font-size: .64rem; }
@@ -9383,6 +9386,140 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
 .swal2-container .swal2-popup.sw-pop.pp-pop.hz-plist .pp-list .pp-row:nth-child(5n+3) { --tg: #86efac; --tl: #f0fdf4; }
 .swal2-container .swal2-popup.sw-pop.pp-pop.hz-plist .pp-list .pp-row:nth-child(5n+4) { --tg: #fde047; --tl: #fefce8; }
 .swal2-container .swal2-popup.sw-pop.pp-pop.hz-plist .pp-list .pp-row:nth-child(5n) { --tg: #c4b5fd; --tl: #f5f3ff; }
+
+/* upload form */
+html body .swal2-container .swal2-popup.pp-pop.tp-pop.tp-form:is(.up-pop, .dlf-pop) .swal2-html-container { padding: 0 18px !important; overflow: visible; }
+.up-form { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; text-align: left; }
+.up-step { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: #fff; font: 800 .92rem/1.2 'Kanit', sans-serif; }
+html body .swal2-container .swal2-popup.pp-pop.tp-pop.tp-form:is(.up-pop, .dlf-pop) .up-step label { color: #fff !important; margin: 0; font-size: .92rem !important; letter-spacing: 0 !important; }
+.up-step small { margin-left: auto; color: #bbf7d0; font-size: .72rem; font-weight: 700; }
+.up-n { display: inline-grid; place-items: center; flex: 0 0 auto; width: 26px; height: 26px; border: 2.5px solid #000; border-radius: 50%; background: #fde047; color: #0f172a; font: 900 .85rem/1 'Kanit', sans-serif; box-shadow: 2px 2px 0 #000; }
+.up-pick { margin-left: auto; padding: 2px 10px; border: 2px dashed rgba(255,255,255,.6); border-radius: 999px; color: #e2e8f0; font-size: .74rem; font-weight: 700; }
+.up-pick.ok { border: 2px solid #000; background: #86efac; color: #052e16; font-weight: 900; }
+.up-in { display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 3px solid #000; border-radius: 14px; background: #fff; box-shadow: 3px 3px 0 #000; }
+.up-in:focus-within { outline: 3px solid #fde047; outline-offset: 2px; }
+html body .swal2-container .swal2-popup.pp-pop.tp-pop.tp-form:is(.up-pop, .dlf-pop) .up-in input { flex: 1; min-width: 0; padding: 11px 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; outline: 0 !important; color: #0f172a !important; font: 700 1rem/1.2 'Kanit', sans-serif !important; }
+.up-rooms { display: flex; flex-direction: column; gap: 6px; }
+.up-row { display: grid; grid-template-columns: 46px repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.up-g { color: #fff; font: 900 .8rem/1 'Kanit', sans-serif; text-align: center; }
+.up-rm { padding: 8px 0; border: 2.5px solid #000; border-radius: 11px; background: #fff; color: #0f172a; font: 800 .9rem/1 'Kanit', sans-serif; box-shadow: 2px 2px 0 #000; cursor: pointer; transition: transform .12s, background-color .12s; -webkit-tap-highlight-color: transparent; }
+.up-row.g4 .up-rm { --rc: #93c5fd; } .up-row.g5 .up-rm { --rc: #86efac; } .up-row.g6 .up-rm { --rc: #fda4af; }
+.up-rm:hover { background: color-mix(in srgb, var(--rc) 35%, #fff); }
+.up-rm.on { background: var(--rc); transform: translateY(-2px); box-shadow: 0 0 0 2px #fde047, 2px 3px 0 2px #000; }
+.up-rm:active { transform: translate(1px, 1px); box-shadow: 0 0 0 #000; }
+.up-rm:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
+.up-drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 10px 12px; border: 3px dashed rgba(255,255,255,.75); border-radius: 16px; background: rgba(255,255,255,.08); color: #fff; text-align: center; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.up-drop:hover, .up-drop.over { background: rgba(253,224,71,.16); border-color: #fde047; }
+.up-drop:focus-within { outline: 3px solid #fde047; outline-offset: 2px; }
+.up-drop.has { padding: 8px 10px; flex-direction: row; justify-content: center; gap: 8px; }
+.up-drop.has .up-drop-ic { font-size: 1.1rem; } .up-drop.has small { display: none; }
+.up-drop.has b::after { content: ' (เปลี่ยนไฟล์)'; font-weight: 600; color: #bbf7d0; }
+.up-file-in { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+.up-drop-ic { font-size: 1.8rem; line-height: 1; }
+html body .swal2-container .swal2-popup.pp-pop.tp-pop.tp-form:is(.up-pop, .dlf-pop) .up-drop b { color: #fff !important; font: 800 .95rem/1.2 'Kanit', sans-serif; }
+.up-drop small { color: #cbd5e1; font-size: .72rem; font-weight: 600; }
+.up-chip { display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 8px; border: 3px solid #000; border-radius: 14px; background: #f0fdf4; box-shadow: 3px 3px 0 #000; }
+.up-chip[hidden] { display: none; }
+.up-chip.bad { background: #fef2f2; } .up-chip.bad small { color: #b91c1c !important; font-weight: 800; }
+.up-chip img { flex: 0 0 auto; width: 44px; height: 44px; object-fit: cover; border: 2px solid #000; border-radius: 8px; background: #fff; }
+.up-chip-ic { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border: 2px solid #000; border-radius: 8px; background: #fff; font-size: 1.4rem; }
+.up-chip-tx { flex: 1; min-width: 0; }
+.up-chip-tx b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #0f172a; font: 800 .88rem/1.25 'Kanit', sans-serif; }
+.up-chip-tx small { color: #15803d; font-size: .72rem; font-weight: 700; }
+.up-chip-x { flex: 0 0 auto; width: 30px; height: 30px; border: 2.5px solid #000; border-radius: 50%; background: #fff; color: #0f172a; font-weight: 900; cursor: pointer; box-shadow: 2px 2px 0 #000; }
+.up-chip-x:hover { background: #fee2e2; }
+@media (max-width: 420px) { .up-row { grid-template-columns: 38px repeat(4, minmax(0, 1fr)); gap: 5px; } .up-rm { font-size: .82rem; padding: 8px 0; } html body .swal2-container .swal2-popup.pp-pop.tp-pop.tp-form:is(.up-pop, .dlf-pop) .swal2-html-container { padding: 0 10px !important; } }
+/* upload receipt */
+.up-rc { position: relative; margin: 6px auto 0; max-width: 360px; padding: 16px 18px 14px; border: 3px solid #000; border-radius: 6px; background: repeating-linear-gradient(180deg, #fffef8 0 27px, #e0f2fe 27px 28px); box-shadow: 4px 5px 0 #000; color: #0f172a; text-align: left; transform: rotate(-1deg); }
+.up-rc::before { content: ''; position: absolute; left: 0; right: 0; top: -9px; height: 9px; background: radial-gradient(circle at 6px 0, transparent 6px, #fffef8 6.5px) 0 0 / 12px 9px repeat-x; }
+.up-rc-h { margin: 0 0 8px; font: 900 .85rem/1.2 'Kanit', sans-serif; letter-spacing: .06em; color: #0369a1; }
+.up-rc dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font: 700 .92rem/1.35 'Kanit', sans-serif; }
+.up-rc dt { color: #64748b; font-weight: 700; } .up-rc dd { margin: 0; font-weight: 900; overflow-wrap: anywhere; }
+.up-rc dd.fn { font-size: .82rem; }
+.up-rc-tip { margin: 10px 0 0; padding-top: 8px; border-top: 2px dashed #94a3b8; color: #475569; font: 700 .76rem/1.35 'Kanit', sans-serif; }
+.up-stamp { position: absolute; right: 10px; top: 30px; padding: 4px 10px; border: 3px solid #16a34a; border-radius: 8px; color: #16a34a; font: 900 1rem/1 'Kanit', sans-serif; font-style: normal; letter-spacing: .04em; transform: rotate(-12deg); opacity: .9; box-shadow: inset 0 0 0 2px rgba(22,163,74,.3); animation: upStamp .45s cubic-bezier(.3,1.6,.5,1) .25s backwards; }
+@keyframes upStamp { from { opacity: 0; transform: rotate(-12deg) scale(2.2); } }
+html.lite body .up-stamp { animation: none; }
+/* student search */
+.pp-search .pp-clr { flex: 0 0 auto; width: 28px; height: 28px; margin-left: 2px; border: 2px solid #000; border-radius: 50%; background: #fde047; color: #0f172a; font: 900 .8rem/1 sans-serif; cursor: pointer; }
+.pp-search .pp-clr[hidden] { display: none; }
+html.xmas .pp-search .pp-clr { margin-right: 34px; position: relative; z-index: 2; }
+.pp-search input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+mark.pp-hl { padding: 0 1px; border-radius: 4px; background: #fde047; color: #0f172a; box-shadow: 0 0 0 1.5px #000; }
+.pp-no.pp-hit { background: #fde047 !important; color: #0f172a !important; }
+.swal2-container .swal2-popup .pp-none[hidden] { display: none !important; }
+.swal2-container .swal2-popup.sw-pop.pp-pop.hz-plist .pp-list .pp-none { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 12px; border: 3px dashed rgba(255,255,255,.55); border-radius: 18px; }
+.pp-none .pp-nf-ic { font-size: 2rem; line-height: 1; }
+.pp-none b { font-size: 1rem; } .pp-none small { font-size: .78rem; font-weight: 600; opacity: .85; }
+
+html body .swal2-container .swal2-popup.up-pop .tp-tag { font-size: 0 !important; }
+html body .swal2-container .swal2-popup.up-pop .tp-tag::after { content: '🎒 สำหรับนักเรียน'; font-size: .66rem; }
+
+/* deadline form */
+.dlf .up-in.ta { align-items: flex-start; padding-top: 9px; }
+html body .swal2-container .swal2-popup.dlf-pop .up-in textarea { flex: 1; min-width: 0; padding: 0 0 8px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; outline: 0 !important; resize: none; color: #0f172a !important; font: 600 .92rem/1.35 'Kanit', sans-serif !important; }
+.dlf-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.dlf-quick button { padding: 7px 0; border: 2.5px solid #000; border-radius: 999px; background: #fef9c3; color: #0f172a; font: 800 .8rem/1 'Kanit', sans-serif; box-shadow: 2px 2px 0 #000; cursor: pointer; }
+.dlf-quick button.on { background: #fde047; box-shadow: 0 0 0 2px #fff, 2px 2px 0 2px #000; }
+.dlf-quick button:active { transform: translate(1px,1px); box-shadow: none; }
+html body .swal2-container .swal2-popup.dlf-pop .dlf-all { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 3px solid #000; border-radius: 14px; background: rgba(255,255,255,.1) !important; color: #fff !important; font: 800 .9rem/1.2 'Kanit', sans-serif !important; cursor: pointer; }
+html body .swal2-container .swal2-popup.dlf-pop .dlf-all input { width: 20px; height: 20px; accent-color: #16a34a; }
+html body .swal2-container .swal2-popup.dlf-pop .dlf-all.on { background: #86efac !important; color: #052e16 !important; box-shadow: 3px 3px 0 #000 !important; }
+.dl-rm { position: relative; text-align: center; }
+.dl-rm input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.dl-rm:focus-within { outline: 3px solid #fde047; outline-offset: 2px; }
+html body .swal2-container .swal2-popup.dlf-pop .dlf-g { padding: 4px 0; border: 2px dashed rgba(255,255,255,.6); border-radius: 10px; background: transparent; color: #fff; font: 900 .66rem/1.1 'Kanit', sans-serif; cursor: pointer; }
+html body .swal2-container .swal2-popup.dlf-pop .dlf-g.on { border: 2px solid #000; background: #fde047; color: #0f172a; }
+.dlf-pv, .qf-pv { margin-bottom: 2px; padding: 8px 10px 10px; border: 2px dashed rgba(255,255,255,.5); border-radius: 16px; background: rgba(0,0,0,.18); }
+.dlf-pv-k { display: block; margin-bottom: 6px; color: #bbf7d0; font: 800 .72rem/1 'Kanit', sans-serif; letter-spacing: .04em; }
+.dlf-pv-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 3px solid #000; border-left-width: 8px; border-radius: 12px; background: #0f172a; color: #f8fafc; }
+.dlf-pv-row.ok { border-left-color: #22c55e; } .dlf-pv-row.soon { border-left-color: #f59e0b; } .dlf-pv-row.over { border-left-color: #ef4444; } .dlf-pv-row.off { opacity: .7; border-style: dashed; }
+.dlf-pv-ic { font-size: 1.3rem; }
+.dlf-pv-tx { flex: 1; min-width: 0; }
+.dlf-pv-tx b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #fde047; font: 800 .95rem/1.3 'Kanit', sans-serif; letter-spacing: .02em; }
+.dlf-pv-tx b i { color: #94a3b8; font-weight: 600; }
+.dlf-pv-tx small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #cbd5e1; font-size: .72rem; }
+.dlf-pv-tx small.m { color: #e2e8f0; font-weight: 700; }
+.dlf-pv-c { flex: 0 0 auto; padding: 3px 9px; border: 2px solid #000; border-radius: 999px; background: #fde047; color: #0f172a; font: 900 .72rem/1.2 'Kanit', sans-serif; }
+.dlf-pv-row.over .dlf-pv-c { background: #ef4444; color: #fff; } .dlf-pv-row.ok .dlf-pv-c { background: #86efac; }
+@media (max-width: 420px) { .dlf-quick button { font-size: .72rem; } .dlf-pv-c { font-size: .64rem; padding: 2px 6px; } }
+/* quiz form */
+.qf-pv-box { display: flex; justify-content: center; pointer-events: none; }
+.qf-pv-box .qh-grid { display: block; width: min(230px, 100%); margin: 0; }
+.qf-pv-box .qh-card { width: 100%; }
+.qf-warn { display: block; margin-top: 6px; color: #fecaca; font-size: .74rem; font-weight: 700; text-align: center; }
+.qf-warn[hidden] { display: none; }
+.qf-emos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin-top: -4px; }
+.qf-emos button { padding: 4px 0; border: 2px solid #000; border-radius: 9px; background: #fff; font-size: 1.05rem; line-height: 1.2; cursor: pointer; box-shadow: 1px 2px 0 #000; }
+.qf-emos button.on { background: #fde047; transform: translateY(-2px); box-shadow: 0 0 0 2px #fff, 1px 2px 0 2px #000; }
+@media (max-width: 520px) { .qf-emos { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* deadline admin filters */
+.ta-filt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 2px 0 12px; }
+.ta-fc { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 4px; border: 2.5px solid #000; border-radius: 999px; background: #fff; color: #0f172a; font: 800 .76rem/1.1 'Kanit', sans-serif; box-shadow: 2px 2px 0 #000; cursor: pointer; white-space: nowrap; }
+.ta-fc b { min-width: 20px; padding: 1px 5px; border-radius: 999px; background: #0f172a; color: #fff; font-size: .7rem; }
+.ta-fc.on { background: #fde047; transform: translateY(-2px); box-shadow: 2px 4px 0 #000; }
+.ta-fc.soon.on { background: #fdba74; } .ta-fc.over.on { background: #fca5a5; } .ta-fc.off.on { background: #cbd5e1; }
+.ta-fc:focus-visible { outline: 3px solid #4338ca; outline-offset: 2px; }
+.ta-list .ta-row[hidden] { display: none !important; }
+.ta-fnone { display: none; margin: 8px 0; padding: 14px; border: 2px dashed rgba(255,255,255,.55); border-radius: 14px; color: #fff; font-weight: 800; text-align: center; }
+.ta-list.empty .ta-fnone { display: block; }
+@media (max-width: 480px) { .ta-filt { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* dashboard bars */
+.ds-rank.ds-bar { position: relative; overflow: hidden; isolation: isolate; }
+.ds-rank.ds-bar .ds-fill { position: absolute; left: 0; top: 0; bottom: 0; z-index: -1; width: var(--w); background: linear-gradient(90deg, rgba(253,224,71,.85), rgba(253,224,71,.45)); border-right: 3px solid rgba(0,0,0,.55); }
+.ds-rank.ds-bar.r1 .ds-fill { background: linear-gradient(90deg, #fbbf24, #fde68a); }
+.ds-rank.ds-bar.r2 .ds-fill { background: linear-gradient(90deg, #cbd5e1, #f1f5f9); }
+.ds-rank.ds-bar.r3 .ds-fill { background: linear-gradient(90deg, #fb923c, #fed7aa); }
+.ds-rank.ds-bar:nth-child(n+4) .ds-fill { background: linear-gradient(90deg, #a5b4fc, #e0e7ff); }
+/* quiz admin rows */
+.ta-thumb.ta-emo { display: grid; place-items: center; background: linear-gradient(145deg, #fde68a, #fb923c); font-size: 1.7rem; line-height: 1; }
+.ta-move { gap: 4px; }
+.ta-mv { width: 38px !important; height: 32px !important; font-size: .9rem; }
+@media (max-width: 480px) { .ta-thumb.ta-emo { font-size: 1.35rem; } .ta-mv { width: 34px !important; height: 30px !important; } }
+
+html body .swal2-container .swal2-popup.pp-pop.tp-pop.tp-form.dlf-pop label.dlf-all.dlf-all.dlf-all { color: #fff !important; }
+html body .swal2-container .swal2-popup.pp-pop.tp-pop.tp-form.dlf-pop label.dlf-all.dlf-all.dlf-all.on { color: #052e16 !important; }
+html body .swal2-container .swal2-popup.pp-pop.tp-pop.tp-form.dlf-pop label.dlf-all.dlf-all.dlf-all > span { color: inherit !important; }
 </style>
     <style id="tw-static">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-inset-3{inset:-.75rem}.inset-0{inset:0}.-bottom-10{bottom:-2.5rem}.-bottom-4{bottom:-1rem}.-left-6{left:-1.5rem}.-right-10{right:-2.5rem}.-right-4{right:-1rem}.-right-6{right:-1.5rem}.-top-4{top:-1rem}.-top-6{top:-1.5rem}.left-0{left:0}.left-10{left:2.5rem}.right-0{right:0}.top-0{top:0}.z-0{z-index:0}.z-10{z-index:10}.z-30{z-index:30}.z-50{z-index:50}.col-span-1{grid-column:span 1/span 1}.col-span-2{grid-column:span 2/span 2}.mx-1{margin-left:.25rem;margin-right:.25rem}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-14{height:3.5rem}.h-16{height:4rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-64{height:16rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[360px\]{max-height:360px}.max-h-\[50vh\]{max-height:50vh}.max-h-\[55vh\]{max-height:55vh}.min-h-screen{min-height:100vh}.w-14{width:3.5rem}.w-16{width:4rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-64{width:16rem}.w-7{width:1.75rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-7xl{max-width:80rem}.max-w-full{max-width:100%}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-rotate-1{--tw-rotate:-1deg}.-rotate-1,.-rotate-12{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-12{--tw-rotate:-12deg}.rotate-12{--tw-rotate:12deg}.rotate-12,.rotate-6{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-6{--tw-rotate:6deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-none{resize:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-\[2\.5rem\]{border-radius:2.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-\[3rem\]{border-radius:3rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-\[3px\]{border-width:3px}.border-\[4px\]{border-width:4px}.border-\[6px\]{border-width:6px}.border-dashed{border-style:dashed}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-gray-400{--tw-border-opacity:1;border-color:rgb(156 163 175/var(--tw-border-opacity,1))}.border-green-300{--tw-border-opacity:1;border-color:rgb(134 239 172/var(--tw-border-opacity,1))}.border-green-500{--tw-border-opacity:1;border-color:rgb(34 197 94/var(--tw-border-opacity,1))}.border-green-600{--tw-border-opacity:1;border-color:rgb(22 163 74/var(--tw-border-opacity,1))}.border-orange-500{--tw-border-opacity:1;border-color:rgb(249 115 22/var(--tw-border-opacity,1))}.border-pink-500{--tw-border-opacity:1;border-color:rgb(236 72 153/var(--tw-border-opacity,1))}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.border-red-700{--tw-border-opacity:1;border-color:rgb(185 28 28/var(--tw-border-opacity,1))}.border-red-800{--tw-border-opacity:1;border-color:rgb(153 27 27/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.bg-\[\#065f46\]{--tw-bg-opacity:1;background-color:rgb(6 95 70/var(--tw-bg-opacity,1))}.bg-\[\#5ee7f2\]{--tw-bg-opacity:1;background-color:rgb(94 231 242/var(--tw-bg-opacity,1))}.bg-\[\#8B4513\]{--tw-bg-opacity:1;background-color:rgb(139 69 19/var(--tw-bg-opacity,1))}.bg-\[\#92400e\]{--tw-bg-opacity:1;background-color:rgb(146 64 14/var(--tw-bg-opacity,1))}.bg-\[\#9a3412\]{--tw-bg-opacity:1;background-color:rgb(154 52 18/var(--tw-bg-opacity,1))}.bg-\[\#eff6ff\]{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-\[\#f0fdf4\]{--tw-bg-opacity:1;background-color:rgb(240 253 244/var(--tw-bg-opacity,1))}.bg-\[\#f8fafc\]{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-\[\#faf5ff\]{--tw-bg-opacity:1;background-color:rgb(250 245 255/var(--tw-bg-opacity,1))}.bg-\[\#fbbf24\]{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-\[\#fde047\]{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.bg-\[\#fef2f2\]{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-\[\#fff7ed\]{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-\[\#fffbeb\]{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/15{background-color:rgba(0,0,0,.15)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-200{--tw-bg-opacity:1;background-color:rgb(191 219 254/var(--tw-bg-opacity,1))}.bg-blue-300{--tw-bg-opacity:1;background-color:rgb(147 197 253/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-cyan-300{--tw-bg-opacity:1;background-color:rgb(103 232 249/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.bg-gray-300{--tw-bg-opacity:1;background-color:rgb(209 213 219/var(--tw-bg-opacity,1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-green-400{--tw-bg-opacity:1;background-color:rgb(74 222 128/var(--tw-bg-opacity,1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-orange-400{--tw-bg-opacity:1;background-color:rgb(251 146 60/var(--tw-bg-opacity,1))}.bg-pink-100{--tw-bg-opacity:1;background-color:rgb(252 231 243/var(--tw-bg-opacity,1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.bg-purple-300{--tw-bg-opacity:1;background-color:rgb(216 180 254/var(--tw-bg-opacity,1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-400{--tw-bg-opacity:1;background-color:rgb(248 113 113/var(--tw-bg-opacity,1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-red-700{--tw-bg-opacity:1;background-color:rgb(185 28 28/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-yellow-300{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.bg-\[url\(\'https\:\/\/i\.postimg\.cc\/L6QjDb2M\/Chat-GPT-Image-May-23-2026-at-07-30-52-PM\.png\'\)\]{background-image:url(https://i.postimg.cc/L6QjDb2M/Chat-GPT-Image-May-23-2026-at-07-30-52-PM.png)}.bg-cover{background-size:cover}.bg-center{background-position:50%}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.object-top{-o-object-position:top;object-position:top}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-10{padding-bottom:2.5rem}.pr-1\.5{padding-right:.375rem}.pt-20{padding-top:5rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[10rem\]{font-size:10rem}.text-\[11px\]{font-size:11px}.text-\[6rem\]{font-size:6rem}.text-\[8rem\]{font-size:8rem}.text-\[9rem\]{font-size:9rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.normal-case{text-transform:none}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#8B4513\]{--tw-text-opacity:1;color:rgb(139 69 19/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61/var(--tw-text-opacity,1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52/var(--tw-text-opacity,1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18/var(--tw-text-opacity,1))}.text-pink-800{--tw-text-opacity:1;color:rgb(157 23 77/var(--tw-text-opacity,1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/85{color:hsla(0,0%,100%,.85)}.underline{text-decoration-line:underline}.placeholder-gray-400::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(156 163 175/var(--tw-placeholder-opacity,1))}.placeholder-gray-400::placeholder{--tw-placeholder-opacity:1;color:rgb(156 163 175/var(--tw-placeholder-opacity,1))}.opacity-0{opacity:0}.opacity-20{opacity:.2}.opacity-25{opacity:.25}.opacity-30{opacity:.3}.opacity-40{opacity:.4}.shadow-\[10px_10px_0_0_rgba\(0\2c 0\2c 0\2c 1\)\]{--tw-shadow:10px 10px 0 0 #000;--tw-shadow-colored:10px 10px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[12px_12px_0_0_rgba\(0\2c 0\2c 0\2c 1\)\]{--tw-shadow:12px 12px 0 0 #000;--tw-shadow-colored:12px 12px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[2px_2px_0_0_rgba\(0\2c 0\2c 0\2c 0\.1\)\]{--tw-shadow:2px 2px 0 0 rgba(0,0,0,.1);--tw-shadow-colored:2px 2px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[2px_2px_0_0_rgba\(0\2c 0\2c 0\2c 1\)\]{--tw-shadow:2px 2px 0 0 #000;--tw-shadow-colored:2px 2px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[3px_3px_0_0_rgba\(0\2c 0\2c 0\2c 1\)\]{--tw-shadow:3px 3px 0 0 #000;--tw-shadow-colored:3px 3px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[4px_4px_0_0_rgba\(0\2c 0\2c 0\2c 0\.1\)\]{--tw-shadow:4px 4px 0 0 rgba(0,0,0,.1);--tw-shadow-colored:4px 4px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[4px_4px_0_0_rgba\(0\2c 0\2c 0\2c 0\.2\)\]{--tw-shadow:4px 4px 0 0 rgba(0,0,0,.2);--tw-shadow-colored:4px 4px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[4px_4px_0_0_rgba\(0\2c 0\2c 0\2c 1\)\]{--tw-shadow:4px 4px 0 0 #000;--tw-shadow-colored:4px 4px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[6px_6px_0_0_rgba\(0\2c 0\2c 0\2c 1\)\]{--tw-shadow:6px 6px 0 0 #000;--tw-shadow-colored:6px 6px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow-\[2px_2px_0_rgba\(0\2c 0\2c 0\2c 0\.35\)\]{--tw-drop-shadow:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}.drop-shadow-\[2px_2px_0_rgba\(0\2c 0\2c 0\2c 0\.35\)\],.drop-shadow-\[2px_2px_0_rgba\(255\2c 255\2c 255\2c 1\)\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[2px_2px_0_rgba\(255\2c 255\2c 255\2c 1\)\]{--tw-drop-shadow:drop-shadow(2px 2px 0 #fff)}.drop-shadow-\[4px_4px_0_rgba\(255\2c 255\2c 255\2c 1\)\]{--tw-drop-shadow:drop-shadow(4px 4px 0 #fff)}.drop-shadow-\[4px_4px_0_rgba\(255\2c 255\2c 255\2c 1\)\],.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.delay-100{transition-delay:.1s}.delay-200{transition-delay:.2s}.delay-300{transition-delay:.3s}.delay-500{transition-delay:.5s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.file\:mr-4::file-selector-button{margin-right:1rem}.file\:rounded-full::file-selector-button{border-radius:9999px}.file\:border-\[3px\]::file-selector-button{border-width:3px}.file\:border-black::file-selector-button{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.file\:bg-yellow-300::file-selector-button{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.file\:px-4::file-selector-button{padding-left:1rem;padding-right:1rem}.file\:py-2::file-selector-button{padding-top:.5rem;padding-bottom:.5rem}.file\:text-sm::file-selector-button{font-size:.875rem;line-height:1.25rem}.file\:font-black::file-selector-button{font-weight:900}.file\:text-black::file-selector-button{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.file\:shadow-\[2px_2px_0_0_rgba\(0\2c 0\2c 0\2c 1\)\]::file-selector-button{--tw-shadow:2px 2px 0 0 #000;--tw-shadow-colored:2px 2px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.file\:transition-all::file-selector-button{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem}.hover\:-translate-y-1:hover,.hover\:-translate-y-2:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-translate-y-2:hover{--tw-translate-y:-0.5rem}.hover\:bg-\[\#047857\]:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-\[\#b45309\]:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.hover\:bg-\[\#c2410c\]:hover{--tw-bg-opacity:1;background-color:rgb(194 65 12/var(--tw-bg-opacity,1))}.hover\:bg-\[\#e0f2fe\]:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-\[\#f0fdf4\]:hover{--tw-bg-opacity:1;background-color:rgb(240 253 244/var(--tw-bg-opacity,1))}.hover\:bg-\[\#fdf2f8\]:hover{--tw-bg-opacity:1;background-color:rgb(253 242 248/var(--tw-bg-opacity,1))}.hover\:bg-\[\#fff7ed\]:hover{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.hover\:bg-green-300:hover{--tw-bg-opacity:1;background-color:rgb(134 239 172/var(--tw-bg-opacity,1))}.hover\:bg-purple-500:hover{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.hover\:bg-red-300:hover{--tw-bg-opacity:1;background-color:rgb(252 165 165/var(--tw-bg-opacity,1))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28/var(--tw-bg-opacity,1))}.hover\:bg-yellow-300:hover{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.hover\:file\:bg-yellow-400::file-selector-button:hover{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-4:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(252 211 77/var(--tw-ring-opacity,1))}.focus\:ring-blue-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(147 197 253/var(--tw-ring-opacity,1))}.focus\:ring-emerald-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(110 231 183/var(--tw-ring-opacity,1))}.focus\:ring-orange-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(253 186 116/var(--tw-ring-opacity,1))}.focus\:ring-purple-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(216 180 254/var(--tw-ring-opacity,1))}.focus\:ring-red-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(252 165 165/var(--tw-ring-opacity,1))}.active\:translate-y-1:active{--tw-translate-y:0.25rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:shadow-\[0_0_0_0_rgba\(0\2c 0\2c 0\2c 1\)\]:active{--tw-shadow:0 0 0 0 #000;--tw-shadow-colored:0 0 0 0 var(--tw-shadow-color)}.active\:shadow-\[0_0_0_0_rgba\(0\2c 0\2c 0\2c 1\)\]:active,.active\:shadow-none:active{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.active\:shadow-none:active{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.active\:file\:translate-y-1::file-selector-button:active{--tw-translate-y:0.25rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:file\:shadow-\[0_0_0_0_rgba\(0\2c 0\2c 0\2c 1\)\]::file-selector-button:active{--tw-shadow:0 0 0 0 #000;--tw-shadow-colored:0 0 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.group:hover .group-hover\:rotate-3{--tw-rotate:3deg}.group:hover .group-hover\:rotate-3,.group:hover .group-hover\:scale-110{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1}.group:hover .group-hover\:scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:opacity-20{opacity:.2}@media (min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-3{padding-top:.75rem;padding-bottom:.75rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}}@media (min-width:768px){.md\:sticky{position:sticky}.md\:mx-0{margin-left:0;margin-right:0}.md\:mb-8{margin-bottom:2rem}.md\:mt-0{margin-top:0}.md\:mt-8{margin-top:2rem}.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:h-80{height:20rem}.md\:w-80{width:20rem}.md\:flex-row-reverse{flex-direction:row-reverse}.md\:justify-start{justify-content:flex-start}.md\:justify-center{justify-content:center}.md\:rounded-\[3rem\]{border-radius:3rem}.md\:p-10{padding:2.5rem}.md\:p-8{padding:2rem}.md\:px-4{padding-left:1rem;padding-right:1rem}.md\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}.md\:pb-2{padding-bottom:.5rem}.md\:pt-4{padding-top:1rem}.md\:text-left{text-align:left}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-7xl{font-size:4.5rem;line-height:1}}@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
     <script>if (window.__twCdn) { document.getElementById('tw-static').media = 'not all'; }</script>
@@ -10741,7 +10878,7 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
             var dn = i < total - 1 ? '<button type="button" class="ta-mv" onclick="' + act.down + '" aria-label="เลื่อน ' + name + ' ลง">▼</button>' : '<span class="ta-mv blank" aria-hidden="true"></span>';
             return '<div class="ta-row' + (c.visible ? '' : ' off') + '">' +
                 '<div class="ta-move">' + up + dn + '</div>' +
-                '<img class="ta-thumb" alt="" loading="lazy" src="' + escapeHtml(c.imageUrl || window.TA_NOIMG_) + '" onerror="this.onerror=null;this.src=window.TA_NOIMG_">' +
+                (c.imageUrl ? '<img class="ta-thumb" alt="" loading="lazy" src="' + escapeHtml(c.imageUrl) + '" onerror="this.onerror=null;var s=document.createElement(\'span\');s.className=\'ta-thumb ta-emo\';s.textContent=' + escapeHtml(JSON.stringify(c.emoji || '🎮')).replace(/"/g, '&quot;') + ';this.replaceWith(s);">' : '<span class="ta-thumb ta-emo" aria-hidden="true">' + escapeHtml(c.emoji || '🎮') + '</span>') +
                 '<div class="ta-main"><p class="ta-name"><b>' + escapeHtml(c.emoji || '🎮') + ' ' + name + '</b>' + tags + '</p>' +
                     '<p class="ta-meta">ลำดับ ' + escapeHtml(c.sortOrder != null ? c.sortOrder : '-') + ' · คลิก ' + escapeHtml(c.clicks != null ? c.clicks : 0) + ' ครั้ง</p></div>' +
                 '<div class="ta-acts"><button type="button" class="ta-btn e" onclick="' + act.edit + '">✏️ แก้</button>' +
@@ -11410,7 +11547,7 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
             let html = '<span class="pp-chip" style="background:' + theme.grad + ';">ห้อง ม.' + escapeHtml(room) + ' · ' + students.length + ' คน</span>';
             html += '<button type="button" onclick="showRoomOverview()" class="pp-big"><span class="pp-big-ico" aria-hidden="true">📊</span>' +
                     '<span class="pp-big-txt"><b>ดูภาพรวมทั้งห้อง</b><small>คะแนน · งาน · เกรด ของทุกคน</small></span><span class="pp-go" aria-hidden="true"></span></button>';
-            html += '<label class="pp-search"><span aria-hidden="true">🔎</span><input type="search" placeholder="พิมพ์ชื่อหรือเลขที่เพื่อค้นหา" oninput="filterStudentList_(this.value)" autocomplete="off"></label>';
+            html += '<label class="pp-search"><span aria-hidden="true">🔎</span><input type="search" id="ppSearchIn" placeholder="พิมพ์ชื่อหรือเลขที่เพื่อค้นหา" oninput="filterStudentList_(this.value)" autocomplete="off"><button type="button" class="pp-clr" id="ppClr" hidden onclick="var i=document.getElementById(\'ppSearchIn\');i.value=\'\';filterStudentList_(\'\');i.focus();" aria-label="ล้างคำค้นหา">✕</button></label>';
             html += '<div class="pp-list" id="ppStudentList">';
             students.forEach(function(std, index) {
                 html += '<button type="button" onclick="showScoreDetail(' + index + ')" class="pp-row" data-q="' + escapeHtml((std.no + ' ' + std.name).toLowerCase()) + '">' +
@@ -11418,18 +11555,32 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
                     '<span class="pp-av" aria-hidden="true">' + ppAv_(std.name) + '</span>' +
                     '<span class="pp-name">' + nameHtml_(std.name) + '</span><span class="pp-arrow" aria-hidden="true"></span></button>';
             });
-            html += '<p class="pp-none" id="ppNoMatch" hidden>ไม่พบชื่อที่ค้นหา 🙈</p></div>';
+            html += '<div class="pp-none" id="ppNoMatch" hidden><span class="pp-nf-ic" aria-hidden="true">🔍</span><b>ไม่พบชื่อ “<span id="ppNoQ"></span>”</b><small>ลองพิมพ์แค่ชื่อจริงบางส่วน นามสกุล หรือเลขที่</small></div></div>';
             fireSwal({ title: swKick_('★ SELECT PLAYER · ' + sw.world + ' ★') + swTtl_('รายชื่อนักเรียน', '👥'), html: html, showConfirmButton: false, showCloseButton: true, focusConfirm: false,
                 customClass: { popup: popupClass_('pp-pop ' + sw.cls), title: 'font-black tracking-widest' } });
         }
+        function ppMarkWord_(el, q) {
+            if (el.__t == null) el.__t = el.textContent;
+            var t = el.__t, lo = t.toLowerCase(), k = q ? lo.indexOf(q) : -1;
+            if (k < 0) { if (el.__m) { el.textContent = t; el.__m = false; } return; }
+            var a = k, b = k + q.length, cm = /[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/;
+            while (a > 0 && cm.test(t.charAt(a))) a--;
+            while (b < t.length && cm.test(t.charAt(b))) b++;
+            el.innerHTML = escapeHtml(t.slice(0, a)) + '<mark class="pp-hl">' + escapeHtml(t.slice(a, b)) + '</mark>' + escapeHtml(t.slice(b)); el.__m = true;
+        }
         window.filterStudentList_ = function(q) {
-            q = (q || '').toString().trim().toLowerCase();
+            var raw = (q || '').toString().trim();
+            q = raw.toLowerCase();
             let shown = 0;
             document.querySelectorAll('#ppStudentList .pp-row').forEach(function(r) {
                 const hit = !q || r.getAttribute('data-q').indexOf(q) !== -1;
                 r.hidden = !hit; if (hit) shown++;
+                if (hit) r.querySelectorAll('.pp-name .nm-w').forEach(function (w) { ppMarkWord_(w, q); });
+                var no = r.querySelector('.pp-no'); if (no) no.classList.toggle('pp-hit', !!q && /^\d+$/.test(q) && no.textContent.trim() === q);
             });
             const none = document.getElementById('ppNoMatch'); if (none) none.hidden = shown > 0;
+            const nq = document.getElementById('ppNoQ'); if (nq) nq.textContent = raw;
+            const clr = document.getElementById('ppClr'); if (clr) clr.hidden = !raw;
         };
 
         
@@ -12227,26 +12378,27 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
         };
 
         window.openUploadPopup = function() {
-            var html = '<form id="uploadFormSwal" class="text-left space-y-4 mt-2">';
-            html += '<div class="grid grid-cols-1 gap-4">';
-            html += '<div><label for="upName" class="block font-black text-sm text-black mb-1 tracking-widest uppercase">ชื่อ-นามสกุล *</label>';
-            html += '<input type="text" id="upName" required class="w-full bg-white border-4 border-black rounded-xl p-3 text-black font-black placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-all shadow-[4px_4px_0_0_rgba(0,0,0,0.1)]" placeholder="ชื่อ-สกุล..."></div>';
-            html += '<div><label for="upClass" class="block font-black text-sm text-black mb-1 tracking-widest uppercase">ระดับชั้น *</label>';
-            html += '<select id="upClass" required class="w-full bg-white border-4 border-black rounded-xl p-3 text-black font-black focus:outline-none focus:ring-4 focus:ring-blue-300 cursor-pointer transition-all shadow-[4px_4px_0_0_rgba(0,0,0,0.1)]">';
-            html += '<option value="" disabled selected class="text-gray-400">เลือกระดับชั้น...</option>';
-            html += '<option value="4/1">ม.4/1</option><option value="4/2">ม.4/2</option><option value="4/3">ม.4/3</option><option value="4/4">ม.4/4</option>';
-            html += '<option value="5/1">ม.5/1</option><option value="5/2">ม.5/2</option><option value="5/3">ม.5/3</option><option value="5/4">ม.5/4</option>';
-            html += '<option value="6/1">ม.6/1</option><option value="6/2">ม.6/2</option><option value="6/3">ม.6/3</option><option value="6/4">ม.6/4</option>';
-            html += '</select></div></div>';
-            html += '<div class="bg-blue-50 border-4 border-black border-dashed rounded-2xl p-6 text-center mt-2 hover:bg-blue-100 transition-colors cursor-pointer relative overflow-hidden group">';
-            html += '<div class="absolute inset-0 bg-blue-200 opacity-0 group-hover:opacity-20 transition-opacity"></div>';
-            html += '<label for="upFile" class="block font-black text-base text-black mb-3 tracking-widest uppercase relative z-10">📸 ATTACH PAYLOAD</label>';
-            html += '<input type="file" id="upFile" required class="w-full text-xs text-gray-600 font-bold file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-[3px] file:border-black file:text-sm file:font-black file:bg-yellow-300 file:text-black hover:file:bg-yellow-400 cursor-pointer relative z-10 file:shadow-[2px_2px_0_0_rgba(0,0,0,1)] file:transition-all active:file:translate-y-1 active:file:shadow-[0_0_0_0_rgba(0,0,0,1)]">';
-            html += '</div></form>';
+            var html = '<form id="uploadFormSwal" class="up-form" onsubmit="return false" novalidate>';
+            html += '<div class="up-step"><span class="up-n">1</span><label for="upName">ชื่อ-นามสกุล</label></div>';
+            html += '<div class="up-in"><span aria-hidden="true">✏️</span><input type="text" id="upName" required autocomplete="name" placeholder="เช่น นายสมชาย ใจดี" maxlength="80"></div>';
+            html += '<div class="up-step"><span class="up-n">2</span><span id="upClassLbl">ระดับชั้น</span><b class="up-pick" id="upClassShow">ยังไม่เลือก</b></div>';
+            html += '<input type="hidden" id="upClass" value="">';
+            html += '<div class="up-rooms" role="radiogroup" aria-labelledby="upClassLbl">';
+            [['4', 'ม.4'], ['5', 'ม.5'], ['6', 'ม.6']].forEach(function (g) {
+                html += '<div class="up-row g' + g[0] + '"><span class="up-g">' + g[1] + '</span>';
+                for (var r = 1; r <= 4; r++) { var v = g[0] + '/' + r; html += '<button type="button" role="radio" aria-checked="false" class="up-rm" data-v="' + v + '" onclick="upPickRoom_(this)">' + v + '</button>'; }
+                html += '</div>';
+            });
+            html += '</div>';
+            html += '<div class="up-step"><span class="up-n">3</span><label for="upFile">แนบไฟล์งาน</label><small>ไม่เกิน 10MB</small></div>';
+            html += '<label class="up-drop" id="upDrop" for="upFile"><input type="file" id="upFile" required class="up-file-in" onchange="upFileChg_(this)"><span class="up-drop-ic" aria-hidden="true">📎</span><b>แตะเพื่อเลือกไฟล์</b><small>รูปภาพ · PDF · Word · PowerPoint</small></label>';
+            html += '<div class="up-chip" id="upChip" hidden><img id="upThumb" alt="" hidden><span class="up-chip-ic" id="upChipIc" aria-hidden="true">📄</span><span class="up-chip-tx"><b id="upFn"></b><small id="upFs"></small></span><button type="button" class="up-chip-x" onclick="upClearFile_()" aria-label="เอาไฟล์ออก">✕</button></div>';
+            html += '</form>';
             fireSwal({
                 title: tpTitle_('📤 DATA UPLOAD'), html: html, showCancelButton: true,
-                confirmButtonText: 'TRANSMIT 🚀', cancelButtonText: 'ABORT', buttonsStyling: false,
-                customClass: { popup: popupClass_('pp-pop tp-pop tp-form'),
+                confirmButtonText: 'ส่งงาน TRANSMIT 🚀', cancelButtonText: 'ยกเลิก', buttonsStyling: false,
+                didOpen: function () { upDropInit_(); }, willClose: function () { upRevoke_(); },
+                customClass: { popup: popupClass_('pp-pop tp-pop tp-form up-pop'),
                     title: 'font-black tracking-widest',
                     confirmButton: 'bg-green-400 hover:bg-green-300 text-black font-black py-3 px-6 rounded-xl mx-2 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[0_0_0_0_rgba(0,0,0,1)] transition-all',
                     cancelButton: 'bg-red-400 hover:bg-red-300 text-black font-black py-3 px-6 rounded-xl mx-2 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[0_0_0_0_rgba(0,0,0,1)] transition-all mt-4 md:mt-0' },
@@ -12254,13 +12406,43 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
                     const name = document.getElementById('upName').value;
                     const sClass = document.getElementById('upClass').value;
                     const fileInput = document.getElementById('upFile');
-                    if (!name || !sClass || fileInput.files.length === 0) { if(typeof Swal !== 'undefined') Swal.showValidationMessage('กรุณากรอกข้อมูลให้ครบถ้วน ❌'); return false; }
+                    if (!name.trim()) { if(typeof Swal !== 'undefined') Swal.showValidationMessage('① กรุณาพิมพ์ชื่อ-นามสกุล ✏️'); var ni = document.getElementById('upName'); if (ni) ni.focus(); return false; }
+                    if (!sClass) { if(typeof Swal !== 'undefined') Swal.showValidationMessage('② กรุณาเลือกห้องเรียน 🏫'); return false; }
+                    if (fileInput.files.length === 0) { if(typeof Swal !== 'undefined') Swal.showValidationMessage('③ กรุณาแนบไฟล์งาน 📎'); return false; }
                     if(fileInput.files[0].size > 10 * 1024 * 1024) { if(typeof Swal !== 'undefined') Swal.showValidationMessage('ไฟล์ใหญ่เกิน 10MB ❌'); return false; }
-                    return { name: name, sClass: sClass, file: fileInput.files[0] };
+                    return { name: name.trim(), sClass: sClass, file: fileInput.files[0] };
                 }
             }).then(function(result) { if (result.isConfirmed) processUploadWork(result.value); });
         };
 
+        var upObjUrl_ = null;
+        function upRevoke_() { if (upObjUrl_) { try { URL.revokeObjectURL(upObjUrl_); } catch (e) {} upObjUrl_ = null; } }
+        function upFmtSize_(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+        window.upPickRoom_ = function (btn) {
+            document.querySelectorAll('.up-rooms .up-rm').forEach(function (b) { var on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+            var v = btn.getAttribute('data-v'); document.getElementById('upClass').value = v;
+            var sh = document.getElementById('upClassShow'); if (sh) { sh.textContent = 'ม.' + v; sh.classList.add('ok'); }
+            if (typeof Swal !== 'undefined' && Swal.resetValidationMessage) Swal.resetValidationMessage();
+        };
+        window.upFileChg_ = function (inp) {
+            var f = inp && inp.files && inp.files[0], chip = document.getElementById('upChip'), drop = document.getElementById('upDrop');
+            upRevoke_();
+            if (!f) { if (chip) chip.hidden = true; if (drop) drop.classList.remove('has'); return; }
+            var big = f.size > 10 * 1024 * 1024, img = /^image\//.test(f.type), th = document.getElementById('upThumb'), ic = document.getElementById('upChipIc');
+            document.getElementById('upFn').textContent = f.name;
+            document.getElementById('upFs').textContent = upFmtSize_(f.size) + (big ? ' · ใหญ่เกิน 10MB ส่งไม่ได้ ❌' : ' · พร้อมส่ง ✓');
+            chip.classList.toggle('bad', big); chip.hidden = false; drop.classList.add('has');
+            if (img && !big) { try { upObjUrl_ = URL.createObjectURL(f); th.src = upObjUrl_; th.hidden = false; ic.hidden = true; } catch (e) { th.hidden = true; ic.hidden = false; } }
+            else { th.hidden = true; th.removeAttribute('src'); ic.hidden = false; ic.textContent = /pdf/i.test(f.type) || /\.pdf$/i.test(f.name) ? '📕' : /\.(docx?|pages)$/i.test(f.name) ? '📘' : /\.(pptx?|key)$/i.test(f.name) ? '📙' : /^video\//.test(f.type) ? '🎬' : '📄'; }
+            if (typeof Swal !== 'undefined' && Swal.resetValidationMessage) Swal.resetValidationMessage();
+        };
+        window.upClearFile_ = function () { var inp = document.getElementById('upFile'); if (inp) inp.value = ''; window.upFileChg_(inp); };
+        function upDropInit_() {
+            var d = document.getElementById('upDrop'), inp = document.getElementById('upFile'); if (!d || !inp) return;
+            ['dragenter', 'dragover'].forEach(function (ev) { d.addEventListener(ev, function (e) { e.preventDefault(); d.classList.add('over'); }); });
+            ['dragleave', 'drop'].forEach(function (ev) { d.addEventListener(ev, function (e) { e.preventDefault(); d.classList.remove('over'); }); });
+            d.addEventListener('drop', function (e) { var fl = e.dataTransfer && e.dataTransfer.files; if (fl && fl.length) { try { inp.files = fl; } catch (x) {} window.upFileChg_(inp); } });
+        }
         async function processUploadWork(data) {
             showLoading_('UPLOADING... 🚀');
             try {
@@ -12272,8 +12454,15 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
                 const formData = { name: data.name, studentClass: data.sClass, fileData: fileData, fileName: data.file.name };
                 callAPI('uploadStudentWork', { data: formData }, { retries: 0 })
                     .then(function(res) {
-                        if(res.success) fireSwal({ icon: 'success', title: 'TRANSMISSION COMPLETE 🎉', buttonsStyling: false,
-                            customClass: { popup: popupClass_(), confirmButton: 'bg-black text-white font-black py-3 px-8 rounded-xl border-4 border-black mt-4' }});
+                        if(res.success) {
+                            var d = new Date(), TM = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+                            var when = d.getDate() + ' ' + TM[d.getMonth()] + ' ' + String(d.getFullYear() + 543).slice(-2) + ' · ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' น.';
+                            var rc = '<div class="up-rc"><i class="up-stamp" aria-hidden="true">ส่งแล้ว ✓</i><p class="up-rc-h">🧾 ใบรับงาน · RECEIPT</p>' +
+                                '<dl><dt>ชื่อ</dt><dd>' + escapeHtml(data.name) + '</dd><dt>ห้อง</dt><dd>ม.' + escapeHtml(data.sClass) + '</dd><dt>ไฟล์</dt><dd class="fn">' + escapeHtml(data.file.name) + '</dd><dt>เวลา</dt><dd>' + when + '</dd></dl>' +
+                                '<p class="up-rc-tip">📸 แคปหน้าจอนี้เก็บไว้เป็นหลักฐานการส่งงานได้เลย</p></div>';
+                            fireSwal({ title: tpTitle_('✅ ส่งงานสำเร็จ!'), html: rc, confirmButtonText: 'เรียบร้อย 👍', buttonsStyling: false,
+                                customClass: { popup: popupClass_('pp-pop tp-pop tp-form up-pop up-done'), confirmButton: 'bg-green-400 hover:bg-green-300 text-black font-black py-3 px-6 rounded-xl mx-2 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)]' }});
+                        }
                         else fireSwal({ icon: 'error', title: 'FAILED ❌', text: res.message });
                     })
                     .catch(function(e) { fireSwal({ icon: 'error', title: 'SYSTEM ERROR ❌', text: e.message }); });
@@ -12427,7 +12616,7 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
             html += '</form>';
             fireSwal({
                 title: tpTitle_(index>=0?'✏️ แก้ไขการ์ด':'➕ เพิ่มการ์ด'), html: html, showCancelButton: true,
-                confirmButtonText: '💾 บันทึก', cancelButtonText: 'ยกเลิก', buttonsStyling: false, width: '34rem',
+                confirmButtonText: '💾 บันทึก', cancelButtonText: 'ยกเลิก', buttonsStyling: false, width: '34rem', didOpen: function () { qfInit_('q', 'game'); },
                 customClass: { popup: popupClass_('pp-pop tp-pop tp-form'), title: 'font-black tracking-widest',
                     confirmButton: 'bg-green-400 hover:bg-green-300 text-black font-black py-3 px-6 rounded-xl mx-2 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[0_0_0_0_rgba(0,0,0,1)] transition-all',
                     cancelButton: 'bg-red-400 hover:bg-red-300 text-black font-black py-3 px-6 rounded-xl mx-2 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[0_0_0_0_rgba(0,0,0,1)] transition-all' },
@@ -12524,6 +12713,32 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
         }
         var QH_CREDIT_ = '<div class="q2-foot" aria-hidden="true"><i class="q1-chalk l"></i><i class="q1-chalk r"></i><i class="q1-shelf"></i><i class="q1-cup"></i><i class="q2-studs"></i></div><p class="qh-credit" aria-hidden="true"><i class="qh-pr l">📚🍎</i>✎ READY, SET, LEARN! ✎<i class="qh-pr r">🏆✏️</i></p>';
 
+        function qfInit_(px, themeKey) {
+            var $ = function (id) { return document.getElementById(px + id); };
+            var nm = $('Name'), emo = $('Emoji'), img = $('Img'), form = nm && nm.closest('form'); if (!form) return;
+            var pv = document.createElement('div'); pv.className = 'qf-pv';
+            pv.innerHTML = '<span class="dlf-pv-k">👀 ตัวอย่างที่นักเรียนจะเห็น</span><div class="qf-pv-box qh-pop"></div><small class="qf-warn" hidden>⚠️ โหลดรูปจากลิงก์นี้ไม่ได้ ลองเช็กลิงก์อีกครั้ง</small>';
+            form.insertBefore(pv, form.firstChild);
+            var picks = document.createElement('div'); picks.className = 'qf-emos'; picks.setAttribute('role', 'group'); picks.setAttribute('aria-label', 'เลือกอีโมจิ');
+            ['🎮', '📖', '📚', '🧠', '🎧', '🎤', '✍️', '⏰', '🏆', '🎄', '🌟', '🚀'].forEach(function (e) { var b = document.createElement('button'); b.type = 'button'; b.textContent = e; b.setAttribute('aria-label', 'ใช้อีโมจิ ' + e); b.addEventListener('click', function () { emo.value = e; upd(); }); picks.appendChild(b); });
+            var row = emo.closest('.grid'); if (row && row.parentNode) row.parentNode.insertBefore(picks, row.nextSibling);
+            var t = null, lastImg = null;
+            function upd() {
+                var pw = $('Pass') ? $('Pass').value.trim() : '';
+                var c = { name: nm.value.trim() || 'ชื่อเกมจะขึ้นตรงนี้', subtitle: ($('Sub') || {}).value || '', emoji: emo.value.trim(), imageUrl: img.value.trim(), hasPassword: !!pw };
+                var th; try { th = quizTheme_(themeKey); } catch (e) { th = quizTheme_('game'); }
+                pv.querySelector('.qf-pv-box').innerHTML = '<div class="qh-grid qh-n1">' + quizCardHtml_(c, th, 'return false', 0) + '</div>';
+                picks.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.textContent === c.emoji); });
+                var warn = pv.querySelector('.qf-warn');
+                if (c.imageUrl !== lastImg) {
+                    lastImg = c.imageUrl; warn.hidden = true;
+                    if (c.imageUrl) { var probe = new Image(); probe.onerror = function () { if (img.value.trim() === c.imageUrl) warn.hidden = false; }; probe.src = c.imageUrl; }
+                }
+            }
+            form.addEventListener('input', function () { clearTimeout(t); t = setTimeout(upd, 160); });
+            form.addEventListener('change', function () { clearTimeout(t); t = setTimeout(upd, 60); });
+            upd();
+        }
         function quizCardHtml_(c, theme, onclickAttr, i) {
             const img = escapeHtml(c.imageUrl || 'data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27600%27%20height=%27400%27%20viewBox=%270%200%20600%20400%27%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20fill=%27%23e0e7ff%27/%3E%3Ctext%20x=%2750%25%27%20y=%2746%25%27%20font-size=%27112%27%20text-anchor=%27middle%27%20dominant-baseline=%27middle%27%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E');
             const locked = !!c.hasPassword;
@@ -12675,7 +12890,7 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
             html += '</form>';
             fireSwal({
                 title: tpTitle_((index>=0?'✏️ แก้ไข Quiz':'➕ เพิ่ม Quiz') + ' (' + (GRADE_LABELS[grade]||grade) + ')'), html: html, showCancelButton: true,
-                confirmButtonText: '💾 บันทึก', cancelButtonText: 'ยกเลิก', buttonsStyling: false, width: '34rem',
+                confirmButtonText: '💾 บันทึก', cancelButtonText: 'ยกเลิก', buttonsStyling: false, width: '34rem', didOpen: function () { qfInit_('gq', grade); },
                 customClass: { popup: popupClass_('pp-pop tp-pop tp-form'), title: 'font-black tracking-widest',
                     confirmButton: 'bg-green-400 hover:bg-green-300 text-black font-black py-3 px-6 rounded-xl mx-2 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[0_0_0_0_rgba(0,0,0,1)] transition-all',
                     cancelButton: 'bg-red-400 hover:bg-red-300 text-black font-black py-3 px-6 rounded-xl mx-2 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[0_0_0_0_rgba(0,0,0,1)] transition-all' },
@@ -13282,7 +13497,12 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
             if (!deadlines || deadlines.length === 0) {
                 html += emptyState_('📋', 'ยังไม่มีกำหนดส่งงาน', 'กดปุ่ม ➕ เพิ่มกำหนดส่งใหม่ ด้านบนเพื่อสร้างอันแรก', 'action');
             } else {
-                html += '<div class="ta-list">';
+                var cN = { all: deadlines.length, soon: 0, over: 0, off: 0 };
+                deadlines.forEach(function (d) { var dd = parseDateLocal(d.dueDate), dy = dd ? Math.floor((dd - today) / 86400000) : null; if (!d.visible) cN.off++; if (dy !== null && dy < 0) cN.over++; else if (dy !== null && dy <= 3) cN.soon++; });
+                html += '<div class="ta-filt" role="tablist" aria-label="กรองรายการ">' + [['all', '📋 ทั้งหมด'], ['soon', '⏰ ใกล้ส่ง'], ['over', '⛔ เลยกำหนด'], ['off', '🙈 ซ่อนอยู่']].map(function (f) {
+                    return '<button type="button" role="tab" class="ta-fc ' + f[0] + (f[0] === 'all' ? ' on' : '') + '" aria-selected="' + (f[0] === 'all') + '" onclick="taFilter_(this,\'' + f[0] + '\')">' + f[1] + ' <b>' + cN[f[0]] + '</b></button>';
+                }).join('') + '</div>';
+                html += '<div class="ta-list" id="dlAdmList" data-f="all">';
                 deadlines.forEach(function(d, i) {
                     const dueDate   = parseDateLocal(d.dueDate);
                     const days      = dueDate ? Math.floor((dueDate - today) / 86400000) : null;
@@ -13302,7 +13522,7 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
                             '<button type="button" class="ta-btn d" onclick="confirmDeleteDeadline(\'' + d.id + '\',\'' + taSafeName_(d.title) + '\')">🗑️ ลบ</button></div>' +
                     '</div>';
                 });
-                html += '</div>';
+                html += '<p class="ta-fnone">ไม่มีรายการในหมวดนี้ 🎉</p></div>';
             }
             html += '</div>';
 
@@ -13310,6 +13530,13 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
                 customClass: { popup: popupClass_('pp-pop tp-pop'), title: 'font-black tracking-widest' } });
         }
 
+        window.taFilter_ = function (btn, f) {
+            var l = document.getElementById('dlAdmList'); if (!l) return;
+            l.setAttribute('data-f', f);
+            btn.parentNode.querySelectorAll('.ta-fc').forEach(function (b) { var on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+            var vis = 0; l.querySelectorAll('.ta-row').forEach(function (r) { var ok = f === 'all' || (f === 'soon' && (r.classList.contains('soon') || r.classList.contains('today'))) || (f === 'over' && r.classList.contains('over')) || (f === 'off' && r.classList.contains('off')); r.hidden = !ok; if (ok) vis++; });
+            l.classList.toggle('empty', vis === 0);
+        };
         window.openDeadlineForm = function(index) {
             const isNew = index < 0;
             const d = isNew
@@ -13320,55 +13547,47 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
             const isAllRooms    = selectedRooms.indexOf('ทุกห้อง') !== -1;
             const roomColors    = { '4': 'bg-orange-100', '5': 'bg-green-100', '6': 'bg-pink-100' };
 
-            let roomChecks = '<div id="dlRoomChecks" class="' + (isAllRooms ? 'opacity-40 pointer-events-none' : '') + '">';
-            roomChecks += '<div class="grid grid-cols-4 gap-1.5">';
-            ['4/1','4/2','4/3','4/4','5/1','5/2','5/3','5/4','6/1','6/2','6/3','6/4'].forEach(function(r) {
-                const checked = selectedRooms.indexOf(r) !== -1 ? 'checked' : '';
-                const bg = roomColors[r.split('/')[0]] || 'bg-gray-100';
-                roomChecks += '<label class="' + bg + ' border-2 border-black rounded-lg p-1.5 flex items-center gap-1 cursor-pointer font-black text-xs">';
-                roomChecks += '<input type="checkbox" class="room-cb w-4 h-4" value="' + r + '" ' + checked + '> ม.' + r + '</label>';
+            let html = '<form id="deadlineForm" class="up-form dlf" onsubmit="return false" novalidate>';
+            html += '<div class="dlf-pv" aria-live="polite"><span class="dlf-pv-k">👀 ตัวอย่างบนกระดาน DEADLINE</span><div class="dlf-pv-row" id="dlPv"></div></div>';
+            html += '<div class="up-step"><span class="up-n">1</span><label for="dlTitle">ชื่องาน / กำหนดการ</label></div>';
+            html += '<div class="up-in"><span aria-hidden="true">📝</span><input id="dlTitle" value="' + escapeHtml(d.title||'') + '" placeholder="เช่น ส่งแบบฝึกหัด Unit 5 หน้า 80-85" maxlength="120"></div>';
+            html += '<div class="up-in ta"><span aria-hidden="true">💬</span><textarea id="dlDesc" rows="2" placeholder="รายละเอียดเพิ่มเติม (ไม่บังคับ) เช่น ทำลงกระดาษ A4">' + escapeHtml(d.description||'') + '</textarea></div>';
+            html += '<div class="up-step"><span class="up-n">2</span><label for="dlDate">วันกำหนดส่ง</label><b class="up-pick" id="dlWhen">ยังไม่เลือก</b></div>';
+            html += '<div class="up-in"><span aria-hidden="true">📅</span><input id="dlDate" type="date" value="' + escapeHtml(d.dueDate||'') + '"></div>';
+            html += '<div class="dlf-quick" role="group" aria-label="เลือกวันลัด"><button type="button" data-add="1">พรุ่งนี้</button><button type="button" data-add="3">+3 วัน</button><button type="button" data-add="7">+7 วัน</button><button type="button" data-fri="1">ศุกร์นี้</button></div>';
+            html += '<div class="up-step"><span class="up-n">3</span><span id="dlRoomLbl">ห้องที่ต้องส่ง</span><b class="up-pick" id="dlRoomShow"></b></div>';
+            html += '<label class="dlf-all"><input type="checkbox" id="dlAllRooms" ' + (isAllRooms ? 'checked' : '') + '><span>🌐 ทุกห้อง (ม.4 – ม.6)</span></label>';
+            html += '<div class="up-rooms" id="dlRoomChecks" role="group" aria-labelledby="dlRoomLbl">';
+            ['4', '5', '6'].forEach(function (g) {
+                html += '<div class="up-row g' + g + '"><button type="button" class="up-g dlf-g" data-g="' + g + '" aria-label="เลือกทั้ง ม.' + g + '">ทั้ง<br>ม.' + g + '</button>';
+                for (var r = 1; r <= 4; r++) { var v = g + '/' + r, on = !isAllRooms && selectedRooms.indexOf(v) !== -1; html += '<label class="up-rm dl-rm' + (on ? ' on' : '') + '"><input type="checkbox" class="room-cb" value="' + v + '"' + (on ? ' checked' : '') + '>' + v + '</label>'; }
+                html += '</div>';
             });
-            roomChecks += '</div></div>';
-
-            let html = '<form id="deadlineForm" class="text-left space-y-3 mt-2">';
-            html += '<div><label for="dlTitle" class="block font-black text-xs text-black mb-1 uppercase tracking-wider">ชื่องาน/กำหนดการ *</label>';
-            html += '<input id="dlTitle" value="' + escapeHtml(d.title||'') + '" placeholder="เช่น ส่งแบบฝึกหัด Unit 5 หน้า 80-85" class="w-full bg-white border-4 border-black rounded-xl p-2.5 font-bold focus:ring-4 focus:ring-amber-300 focus:outline-none shadow-[2px_2px_0_0_rgba(0,0,0,0.1)]"></div>';
-            html += '<div><label for="dlDesc" class="block font-black text-xs text-black mb-1 uppercase tracking-wider">รายละเอียดเพิ่มเติม</label>';
-            html += '<textarea id="dlDesc" rows="2" placeholder="เช่น แบบฝึกหัดประกอบบทเรียน Unit 5 ทำลงกระดาษ A4" class="w-full bg-white border-4 border-black rounded-xl p-2.5 font-bold focus:ring-4 focus:ring-amber-300 focus:outline-none resize-none shadow-[2px_2px_0_0_rgba(0,0,0,0.1)]">' + escapeHtml(d.description||'') + '</textarea></div>';
-            html += '<div><label for="dlDate" class="block font-black text-xs text-black mb-1 uppercase tracking-wider">วันกำหนดส่ง * <span class="text-gray-400 font-normal normal-case">(ปี ค.ศ. เช่น 2026)</span></label>';
-            html += '<input id="dlDate" type="date" value="' + (d.dueDate||'') + '" class="w-full bg-white border-4 border-black rounded-xl p-2.5 font-bold focus:ring-4 focus:ring-amber-300 focus:outline-none cursor-pointer shadow-[2px_2px_0_0_rgba(0,0,0,0.1)]"></div>';
-            html += '<div>';
-            html += '<label class="flex items-center gap-2 font-black text-sm text-black cursor-pointer bg-amber-100 border-4 border-black rounded-xl p-2.5 mb-2 hover:bg-amber-200 transition-colors">';
-            html += '<input type="checkbox" id="dlAllRooms" ' + (isAllRooms?'checked':'') + ' class="w-5 h-5" onchange="toggleDlRoomChecks(this)"> 🌐 ทุกห้อง (ม.4 – ม.6/4)</label>';
-            html += '<label class="block font-black text-xs text-black mb-1 uppercase tracking-wider">หรือเลือกเฉพาะห้อง:</label>';
-            html += roomChecks + '</div>';
-            html += '<label class="flex items-center gap-2 font-black text-sm text-black cursor-pointer bg-white border-4 border-black rounded-xl p-2.5 hover:bg-gray-50 transition-colors">';
-            html += '<input type="checkbox" id="dlVisible" ' + (d.visible?'checked':'') + ' class="w-5 h-5"> แสดงให้นักเรียนเห็น 👁️</label>';
-            html += '<input type="hidden" id="dlId" value="' + (d.id||'') + '">';
+            html += '</div>';
+            html += '<label class="dlf-all vis"><input type="checkbox" id="dlVisible" ' + (d.visible ? 'checked' : '') + '><span>👁️ แสดงให้นักเรียนเห็น</span></label>';
+            html += '<input type="hidden" id="dlId" value="' + escapeHtml(d.id||'') + '">';
             html += '</form>';
 
             fireSwal({
                 title: tpTitle_((isNew ? '➕ เพิ่ม' : '✏️ แก้ไข') + ' Deadline'), html: html,
                 showCancelButton: true, confirmButtonText: '💾 บันทึก', cancelButtonText: 'ยกเลิก',
-                buttonsStyling: false, width: '34rem',
-                customClass: { popup: popupClass_('pp-pop tp-pop tp-form'),
+                buttonsStyling: false, width: '36rem', didOpen: function () { dlfInit_(); },
+                customClass: { popup: popupClass_('pp-pop tp-pop tp-form dlf-pop'),
                     title: 'font-black tracking-widest',
                     confirmButton: 'bg-green-400 hover:bg-green-300 text-black font-black py-3 px-6 rounded-xl mx-2 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[0_0_0_0_rgba(0,0,0,1)] transition-all',
                     cancelButton:  'bg-red-400 hover:bg-red-300 text-black font-black py-3 px-6 rounded-xl mx-2 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-[0_0_0_0_rgba(0,0,0,1)] transition-all' },
                 preConfirm: function() {
                     const title   = document.getElementById('dlTitle').value.trim();
                     const dueDate = document.getElementById('dlDate').value;
-                    if (!title || !dueDate) {
-                        if(typeof Swal!=='undefined') Swal.showValidationMessage('กรุณากรอก ชื่องาน และ วันกำหนดส่ง ❌');
-                        return false;
-                    }
+                    if (!title) { if(typeof Swal!=='undefined') Swal.showValidationMessage('① กรุณาพิมพ์ชื่องาน 📝'); document.getElementById('dlTitle').focus(); return false; }
+                    if (!dueDate) { if(typeof Swal!=='undefined') Swal.showValidationMessage('② กรุณาเลือกวันกำหนดส่ง 📅'); return false; }
                     let rooms;
                     if (document.getElementById('dlAllRooms').checked) {
                         rooms = 'ทุกห้อง';
                     } else {
                         const checked = Array.from(document.querySelectorAll('.room-cb:checked')).map(function(cb) { return cb.value; });
                         if (checked.length === 0) {
-                            if(typeof Swal!=='undefined') Swal.showValidationMessage('กรุณาเลือกอย่างน้อย 1 ห้อง หรือติ๊ก ทุกห้อง ❌');
+                            if(typeof Swal!=='undefined') Swal.showValidationMessage('③ กรุณาเลือกอย่างน้อย 1 ห้อง หรือกด ทุกห้อง 🏫');
                             return false;
                         }
                         rooms = checked.join(',');
@@ -13391,6 +13610,50 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
             });
         };
 
+        function dlfIso_(dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); }
+        function dlfInit_() {
+            var f = document.getElementById('deadlineForm'); if (!f) return;
+            var TD = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'], TM = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+            var all = document.getElementById('dlAllRooms'), date = document.getElementById('dlDate');
+            function rooms() { return Array.prototype.slice.call(f.querySelectorAll('.room-cb:checked')).map(function (c) { return c.value; }); }
+            function sync() {
+                f.querySelectorAll('.dl-rm').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); });
+                f.querySelectorAll('.dlf-g').forEach(function (b) { var cbs = f.querySelectorAll('.up-row.g' + b.getAttribute('data-g') + ' .room-cb'), n = 0; cbs.forEach(function (c) { if (c.checked) n++; }); b.classList.toggle('on', n === cbs.length); });
+                f.querySelectorAll('.dlf-all').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); });
+                var rs = rooms(), sh = document.getElementById('dlRoomShow');
+                sh.textContent = all.checked ? 'ทุกห้อง' : rs.length ? rs.length + ' ห้อง' : 'ยังไม่เลือก'; sh.classList.toggle('ok', all.checked || rs.length > 0);
+                var dv = date.value, dt = dv ? parseDateLocal(dv) : null, wh = document.getElementById('dlWhen'), cnt = '', tone = 'ok';
+                if (dt) {
+                    var t0 = new Date(); t0.setHours(0, 0, 0, 0); var dd = Math.round((dt - t0) / 86400000);
+                    cnt = dd < 0 ? 'เลยกำหนด ' + (-dd) + ' วัน' : dd === 0 ? 'วันนี้! 🔥' : 'อีก ' + dd + ' วัน'; tone = dd < 0 ? 'over' : dd <= 3 ? 'soon' : 'ok';
+                    wh.textContent = 'วัน' + TD[dt.getDay()] + ' ' + dt.getDate() + ' ' + TM[dt.getMonth()] + ' · ' + cnt; wh.classList.add('ok');
+                } else { wh.textContent = 'ยังไม่เลือก'; wh.classList.remove('ok'); }
+                f.querySelectorAll('.dlf-quick button').forEach(function (b) { b.classList.toggle('on', !!dv && b.__v === dv); });
+                var ti = document.getElementById('dlTitle').value.trim(), de = document.getElementById('dlDesc').value.trim(), vis = document.getElementById('dlVisible').checked;
+                document.getElementById('dlPv').className = 'dlf-pv-row ' + tone + (vis ? '' : ' off');
+                document.getElementById('dlPv').innerHTML = '<span class="dlf-pv-ic" aria-hidden="true">✈️</span><span class="dlf-pv-tx"><b>' + (ti ? escapeHtml(ti) : '<i>ชื่องานจะขึ้นตรงนี้</i>') + '</b>' + (de ? '<small>' + escapeHtml(de) + '</small>' : '') +
+                    '<small class="m">📅 ' + (dt ? dt.getDate() + ' ' + TM[dt.getMonth()] + ' ' + String(dt.getFullYear() + 543).slice(-2) : '—') + ' · 🏫 ' + (all.checked ? 'ทุกห้อง' : rs.length ? 'ม.' + rs.join(', ') : '—') + (vis ? '' : ' · 🙈 ซ่อนอยู่') + '</small></span>' +
+                    '<span class="dlf-pv-c">' + (cnt || 'ยังไม่ระบุวัน') + '</span>';
+            }
+            var base = new Date(); base.setHours(0, 0, 0, 0);
+            f.querySelectorAll('.dlf-quick button').forEach(function (b) {
+                var d2 = new Date(base);
+                if (b.getAttribute('data-fri')) { var add = (5 - d2.getDay() + 7) % 7; if (add === 0) { add = 7; b.textContent = 'ศุกร์หน้า'; } d2.setDate(d2.getDate() + add); } else d2.setDate(d2.getDate() + (+b.getAttribute('data-add')));
+                b.__v = dlfIso_(d2);
+                b.addEventListener('click', function () { date.value = b.__v; sync(); if (typeof Swal !== 'undefined') Swal.resetValidationMessage(); });
+            });
+            f.querySelectorAll('.room-cb').forEach(function (c) { c.addEventListener('change', function () { if (c.checked) all.checked = false; sync(); if (typeof Swal !== 'undefined') Swal.resetValidationMessage(); }); });
+            all.addEventListener('change', function () { if (all.checked) f.querySelectorAll('.room-cb').forEach(function (c) { c.checked = false; }); sync(); });
+            f.querySelectorAll('.dlf-g').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var cbs = f.querySelectorAll('.up-row.g' + b.getAttribute('data-g') + ' .room-cb'), allOn = true;
+                    cbs.forEach(function (c) { if (!c.checked) allOn = false; });
+                    cbs.forEach(function (c) { c.checked = !allOn; }); if (!allOn) all.checked = false; sync();
+                });
+            });
+            ['dlTitle', 'dlDesc', 'dlDate', 'dlVisible'].forEach(function (id) { var e = document.getElementById(id); e.addEventListener('input', sync); e.addEventListener('change', sync); });
+            sync();
+        }
         window.toggleDlRoomChecks = function(checkbox) {
             const div = document.getElementById('dlRoomChecks');
             if (checkbox.checked) { div.classList.add('opacity-40','pointer-events-none'); }
@@ -13769,8 +14032,9 @@ html body .swal2-container .swal2-popup.sw-pop.pp-pop.ov-pop.hz-ov .ov-stat i { 
             } else {
                 const medals = ['🥇','🥈','🥉','4️⃣','5️⃣'], tones = ['gold','silver','bronze','',''];
                 html += '<div class="ds-ranks">';
+                var qMax = 1; s.topQuizzes.forEach(function (q) { qMax = Math.max(qMax, +q.clicks || 0); });
                 s.topQuizzes.forEach(function(q, i) {
-                    html += '<div class="ds-rank ' + (tones[i] || '') + '"><span class="ds-q">' + (medals[i]||'•') + ' ' + escapeHtml(q.name) + '</span>' +
+                    html += '<div class="ds-rank ds-bar ' + (tones[i] || '') + ' r' + (i + 1) + '" style="--w:' + Math.max(4, Math.round((+q.clicks || 0) / qMax * 100)) + '%"><i class="ds-fill" aria-hidden="true"></i><span class="ds-q">' + (medals[i]||'•') + ' ' + escapeHtml(q.name) + '</span>' +
                         '<span class="ds-clk">' + escapeHtml(q.clicks) + ' คลิก</span></div>';
                 });
                 html += '</div>';
