@@ -17629,6 +17629,9 @@ var ANN_K = { red: 'ประกาศด่วน', yellow: 'ประกาศ
 var ANN_W = { red: 'URGENT', yellow: 'NOTICE', green: 'GOOD NEWS', blue: 'INFO', purple: 'EVENT' };
 var ANN_IC = ['📢', '⚠️', '📝', '⏰', '🎉', '📚', '🏆', '🚫', '📅', '🧪', '🎤', '💡'];
 var ANN_I = 0, ANN_SHOWN = '', ANN_HOV = false;
+/* กดปิดแล้วซ่อนแค่ชั่วคราว (จำไว้ในหน้านี้เท่านั้น) — รีเฟรชเมื่อไรก็ขึ้นใหม่ */
+var ANN_HIDE = {}, ANN_PDIS = {};
+ls('oatAnnHide', null);
 function fmtDT(s) { var t = annTime(s); if (!isFinite(t)) return ''; var d = new Date(t); return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' น.'; }
 /* datetime-local ("YYYY-MM-DDTHH:mm") is local time — parse it by hand so old Safari doesn't treat it as UTC */
 function annTime(s) { var m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : Date.parse(s); }
@@ -17639,11 +17642,9 @@ function annTeacher() { return !!W.dashboardAdminPw; }
 function annWhy(a, now) {
 now = now || Date.now();
 if (a.until) { var u = annTime(a.until); if (isFinite(u) && u < now) return 'expired'; }
+if (ANN_HIDE[annVer(a)]) return 'hidden';
 var to = String(a.to || 'all'), my = myRoom();
-if (!annTeacher()) {
-if ((lsJ('oatAnnHide') || []).indexOf(annVer(a)) !== -1) return 'hidden';
-if (!(to === 'all' || !my || to === my || to === my.charAt(0))) return 'room';
-}
+if (!annTeacher() && !(to === 'all' || !my || to === my || to === my.charAt(0))) return 'room';
 return '';
 }
 function annActive(c, withHidden) { var now = Date.now(); return annAll(c).filter(function (a) { var w = annWhy(a, now); return !w || (withHidden && w === 'hidden'); }); }
@@ -17686,11 +17687,10 @@ var b = e.target && e.target.closest ? e.target.closest('[data-ann]') : null; if
 var c = W.OAT_CONTENT_ || {}, n = annActive(c).length, k = b.getAttribute('data-ann');
 if (k === 'next') ANN_I = (ANN_I + 1) % Math.max(1, n);
 else if (k === 'prev') ANN_I = (ANN_I - 1 + n) % Math.max(1, n);
-else if (k === 'big') { W.openAnnBig_(ANN_I); return; }
+else if (k === 'big') { var cur = annActive(c)[ANN_I]; W.openAnnBig_(cur ? annVer(cur) : 0); return; }
 else if (k === 'hide') {
-if (annTeacher()) { toast('👨‍🏫 <b>โหมดครู</b><small>ครูเห็นประกาศทุกอันเสมอ — ถ้าจะเอาออก ให้ลบในหน้าแก้ไขประกาศ</small>', 2600); return; }
-var h = lsJ('oatAnnHide') || []; h.push(b.getAttribute('data-v')); lsJ('oatAnnHide', h.slice(-40)); ANN_I = 0;
-toast('🙈 ซ่อนประกาศนี้แล้ว<small>ถ้าครูแก้ไขหรือโพสต์ประกาศใหม่ จะขึ้นอีกครั้ง</small>', 2000);
+ANN_HIDE[b.getAttribute('data-v')] = 1; ANN_I = 0;
+toast('🙈 ซ่อนไว้ก่อน<small>รีเฟรชหน้าเว็บเมื่อไร ประกาศจะกลับมาขึ้นใหม่</small>', 2200);
 }
 annRender(c); tickRender(c);
 });
@@ -17717,25 +17717,26 @@ var ANN_PT = 0, ANN_PN = 0;
 function annSeen() { var s = lsJ('oatAnnSeen'); return Array.isArray(s) ? s : []; }
 function annPopSoon(ms) { clearTimeout(ANN_PT); ANN_PT = setTimeout(annPopCheck, ms || 2500); }
 function annPopCheck() {
-var c = W.OAT_CONTENT_ || {}, seen = annSeen(), L = annActive(c).filter(function (a) { return a.pop && seen.indexOf(annVer(a)) === -1; });
+var c = W.OAT_CONTENT_ || {}, seen = annSeen(), L = annActive(c).filter(function (a) { var v = annVer(a); return a.pop && seen.indexOf(v) === -1 && !ANN_PDIS[v]; });
 if (!L.length || annTeacher()) return;
 var busy = D.hidden || D.getElementById('chalkIntro') || D.body.classList.contains('ct-open') || (typeof Swal !== 'undefined' && Swal.isVisible && Swal.isVisible());
 if (busy) { if (++ANN_PN < 40) annPopSoon(4000); return; }
-ANN_PN = 0;
+ANN_PN = 0; L = L.slice(0, 4);
 var mark = function () { var s = annSeen(); L.forEach(function (a) { var v = annVer(a); if (s.indexOf(v) === -1) s.push(v); }); lsJ('oatAnnSeen', s.slice(-60)); };
+var later = function () { L.forEach(function (a) { ANN_PDIS[annVer(a)] = 1; }); };
 var top = L[0], col = annCol(top);
 fireSwal({ title: sTitle(col === 'red' ? '📢 ประกาศด่วน!' : '📢 ประกาศจากครู', L.length > 1 ? '🔔 มี ' + L.length + ' ประกาศ' : '🔔 อ่านก่อนนะ'),
-html: '<div class="annp">' + L.slice(0, 4).map(function (a) { var cl = annCol(a), u = annUrl(a), left = annLeft(a); return '<div class="annp-c ann-' + cl + '"><span class="annp-ic" aria-hidden="true">' + esc(a.ic || '📢') + '</span><div><p class="annp-k"><b>' + ANN_K[cl] + '</b>' + (a.to && a.to !== 'all' ? '<span>🎯 ม.' + esc(a.to) + '</span>' : '') + (left ? '<span>⏳ ' + esc(left) + '</span>' : '') + '</p><p class="annp-m">' + esc(a.t) + '</p>' + (u ? '<a class="annp-l" href="' + esc(u) + '" target="_blank" rel="noopener">🔗 เปิดลิงก์ประกาศ</a>' : '') + '</div></div>'; }).join('') + '</div>',
+html: '<div class="annp">' + L.map(function (a) { var cl = annCol(a), u = annUrl(a), left = annLeft(a); return '<div class="annp-c ann-' + cl + '"><span class="annp-ic" aria-hidden="true">' + esc(a.ic || '📢') + '</span><div><p class="annp-k"><b>' + ANN_K[cl] + '</b>' + (a.to && a.to !== 'all' ? '<span>🎯 ม.' + esc(a.to) + '</span>' : '') + (left ? '<span>⏳ ' + esc(left) + '</span>' : '') + '</p><p class="annp-m">' + esc(a.t) + '</p>' + (u ? '<a class="annp-l" href="' + esc(u) + '" target="_blank" rel="noopener">🔗 เปิดลิงก์ประกาศ</a>' : '') + '</div></div>'; }).join('') + '</div>',
 showConfirmButton: true, confirmButtonText: '✓ รับทราบแล้ว', showCloseButton: true, width: '34rem', buttonsStyling: false,
 customClass: { popup: popupClass_('pp-pop tp-pop annp-pop'), title: 'font-black tracking-widest', confirmButton: 'annp-ok' },
-didOpen: function () { try { blip(880, 0.12, 'triangle', 0.06); setTimeout(function () { blip(1175, 0.16, 'triangle', 0.05); }, 130); } catch (e) {} },
-willClose: mark });
+didOpen: function () { try { blip(880, 0.12, 'triangle', 0.06); setTimeout(function () { blip(1175, 0.16, 'triangle', 0.05); }, 130); } catch (e) {} }
+}).then(function (r) { if (r && r.isConfirmed) mark(); else later(); }, later);
 }
 
 /* ----- ขึ้นจอใหญ่ (โปรเจกเตอร์) ----- */
 W.openAnnBig_ = function (start) {
-var L = annActive(W.OAT_CONTENT_ || {}); if (!L.length) { toast('📭 ตอนนี้ไม่มีประกาศ', 1500); return; }
-var i = Math.min(start || 0, L.length - 1);
+var L = annActive(W.OAT_CONTENT_ || {}, true); if (!L.length) { toast('📭 ตอนนี้ไม่มีประกาศ', 1500); return; }
+var i = typeof start === 'string' ? Math.max(0, L.map(annVer).indexOf(start)) : Math.min(start || 0, L.length - 1);
 ovOpen({ title: '📢 ประกาศ', sub: 'โหมดจอใหญ่', cls: 'ox-annbig', html: '<div class="anb" id="anbBox"></div>',
 onOpen: function (box) {
 var el = $('#anbBox', box);
@@ -17946,10 +17947,10 @@ return '<div class="ea ea-' + annCol(a) + '" data-i="' + i + '"><div class="ea-t
 '<textarea class="ox-in" data-f="t" rows="2" maxlength="180" placeholder="ข้อความประกาศ เช่น พรุ่งนี้สอบย่อย Unit 3 นำดินสอมาด้วย" aria-label="ข้อความประกาศ">' + esc(a.t || '') + '</textarea>' +
 '<div class="ea-bot"><div class="ea-when"><label>⏳ แสดงถึง <input type="datetime-local" class="ox-in" data-f="until" value="' + esc(a.until || '') + '"></label><div class="ea-q" role="group" aria-label="เลือกเวลาแบบเร็ว">' + QUICK.map(function (q) { return '<button type="button" class="al-ch" data-q="' + q[0] + '">' + q[1] + '</button>'; }).join('') + '</div></div>' +
 '<label>🔗 ลิงก์ (ถ้ามี) <input type="url" class="ox-in" data-f="u" maxlength="300" placeholder="https://..." value="' + esc(a.u || '') + '"></label>' +
-'<label class="ea-pop"><input type="checkbox" data-f="pop"' + (a.pop ? ' checked' : '') + '> 🔔 เด้งป๊อปอัปให้นักเรียนเห็นตอนเปิดเว็บ (คนละ 1 ครั้ง)</label></div><p class="ea-warn" hidden></p></div>';
+'<label class="ea-pop"><input type="checkbox" data-f="pop"' + (a.pop ? ' checked' : '') + '> 🔔 เด้งป๊อปอัปตอนนักเรียนเปิดเว็บ (จนกว่าจะกด “รับทราบแล้ว”)</label></div><p class="ea-warn" hidden></p></div>';
 }
 function body() { return (L.length ? L.map(row).join('') : '<p class="ed-empty">ยังไม่มีประกาศ — กด ➕ เพิ่มประกาศ</p>') + '<div class="ed-acts"><button type="button" class="ox-btn" data-add ' + (L.length >= 5 ? 'disabled' : '') + '>➕ เพิ่มประกาศ</button><button type="button" class="ox-btn gold" data-save>💾 บันทึกประกาศ</button>' + backBtn() + '</div>'; }
-edPop('📢 ประกาศด่วน', '<p class="ed-tip">ขึ้นเป็นแถบเด่นเหนือการ์ดแรก + ตัววิ่ง · เลือกห้องที่จะเห็นได้ · หมดเวลาแล้วซ่อนเอง (สูงสุด 5 ประกาศ) · บันทึกแล้วขึ้นทุกเครื่องภายใน 1 นาที</p><div class="ea-pv"><p class="ea-pvh">👀 ตัวอย่างบนหน้าเว็บ</p><div id="edAnnPrev"></div></div><div id="edAnn">' + body() + '</div>', function (p, say) {
+edPop('📢 ประกาศด่วน', '<p class="ed-tip">ขึ้นเป็นแถบเด่นเหนือการ์ดแรก + ตัววิ่ง · เลือกห้องที่จะเห็นได้ · หมดเวลาแล้วซ่อนเอง (สูงสุด 5 ประกาศ) · บันทึกแล้วขึ้นทุกเครื่องภายใน 1 นาที · นักเรียนกดปิดได้แค่ชั่วคราว รีเฟรชแล้วขึ้นใหม่</p><div class="ea-pv"><p class="ea-pvh">👀 ตัวอย่างบนหน้าเว็บ</p><div id="edAnnPrev"></div></div><div id="edAnn">' + body() + '</div>', function (p, say) {
 var box = p.querySelector('#edAnn'), pv = p.querySelector('#edAnnPrev'), pvT = 0; wireBack(p);
 function read() { $$('.ea', box).forEach(function (r) { var i = +r.getAttribute('data-i'); if (!L[i]) return; $$('[data-f]', r).forEach(function (f) { var k = f.getAttribute('data-f'); L[i][k] = f.type === 'checkbox' ? f.checked : f.value.trim(); }); }); }
 function prev() { read(); var A = L.filter(function (a) { return a.t; }); pv.innerHTML = A.length ? annCard(A[0], 0, A.length, 'prev') : '<p class="ed-empty">พิมพ์ข้อความประกาศ แล้วตัวอย่างจะขึ้นตรงนี้</p>'; $$('.ea', box).forEach(function (r) { var i = +r.getAttribute('data-i'); if (L[i]) r.className = 'ea ea-' + annCol(L[i]); }); }
@@ -17970,7 +17971,7 @@ if (bad) { say('❌ มีประกาศที่หมดเวลาแล
 var items = L.filter(function (a) { return a.t; }).map(function (a) { return { id: a.id || Date.now().toString(36), ic: a.ic || '📢', c: a.c || 'yellow', to: a.to || 'all', t: a.t.slice(0, 180), until: a.until || '', u: /^https?:\/\//i.test(a.u || '') ? a.u.slice(0, 300) : '', pop: !!a.pop }; });
 saveContent('announce', items.length ? { items: items } : null, say).then(function (ok) {
 if (!ok) return;
-var ids = items.map(function (a) { return String(a.id) + ':'; }), h = (lsJ('oatAnnHide') || []).filter(function (v) { return !ids.some(function (x) { return String(v).indexOf(x) === 0 || v === x.slice(0, -1); }); }); lsJ('oatAnnHide', h);
+ANN_HIDE = {};
 ANN_I = 0; annRender(W.OAT_CONTENT_ || {}); tickRender(W.OAT_CONTENT_ || {});
 var room = items.some(function (a) { return a.to && a.to !== 'all'; }), pop = items.some(function (a) { return a.pop; });
 say(items.length ? '✅ บันทึกแล้ว ' + items.length + ' ประกาศ · ขึ้นบนเว็บทันที (เครื่องที่เปิดค้างไว้จะอัปเดตเองภายใน 1 นาที)' + (pop ? ' · มีป๊อปอัปเด้ง' : '') + (room ? ' · ประกาศที่เลือกห้อง จะเห็นเฉพาะห้องนั้น' : '') : '✅ ลบประกาศทั้งหมดแล้ว', 'ok');
